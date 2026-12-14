@@ -1,0 +1,93 @@
+CH['5.9']={
+story:`<p>Put a cup of hot tea on the table. Nobody blows on it, yet the air above it rises in a little plume. Warm air is <b>lighter</b>, so it floats up and cool air slides in to take its place. That is <b>free (natural) convection</b> – no fan, no pump, just gravity and buoyancy. Heat the plate more and watch the plume speed up.</p>`,
+sim:'free',
+secs:[
+{h:'What causes free convection?',n:'Buoyancy',html:`<p><b>Free (natural) convection</b> is fluid motion caused only by <b>density differences</b> that come from temperature differences, in a gravity field. There is no fan or pump.</p>
+<div class="grid"><div class="card"><h3>☕ Cup of tea</h3><p>The air above rises in a plume.</p></div><div class="card"><h3>🔥 Room heater</h3><p>Sets up a circulation: warm air rises, cool air comes back down.</p></div></div>`,
+kid:`<b>Why is h low?</b> Buoyancy is a gentle push, so the air moves slowly. Free convection h for air is only about 2–25 W/m²K.`,
+game:{g:'sort',t:'Free or forced convection?',b:['Free (buoyancy)','Forced (fan/pump)'],i:[['Room radiator in still air',0],['Ceiling fan on',1],['Hot pipe in a quiet basement',0],['CPU cooler with fan',1],['Air rising over a hot road',0],['Hair dryer',1]]}},
+{h:'Grashof and Rayleigh numbers',n:'Gr and Ra',html:`<p>In free convection there is no "speed" to put in Re. Instead we use the <b>Grashof number</b>, which measures the floating force against stickiness.</p>`,
+f:[{f:'Gr = g β ΔT L³ / ν²',p:[['g','gravity = 9.81','m/s²'],['β','volume expansion coefficient = 1/T for gases (T in kelvin!)','1/K'],['ΔT','T<sub>s</sub> − T<sub>∞</sub>','K'],['L','height of a vertical plate (D for a horizontal cylinder)','m'],['ν','kinematic viscosity','m²/s']],w:['Buoyancy per unit volume ≈ ρgβΔT. It creates a velocity V ≈ √(gβΔT L).','Put this V into Re = VL/ν: Re² = gβΔT L³/ν² = Gr.','So Gr plays the role of Re² in free convection.'],k:'L is CUBED in Gr. Doubling the height makes Gr 8 times bigger.'},
+{f:'Ra = Gr × Pr   ·   Nu = C Raⁿ',k:'Laminar/turbulent on a vertical plate is judged by Ra ≈ 10⁹.'}],
+kid:`<b>β trick:</b> air at 27 °C → T = 300 K → β = 1/300 = 0.0033 /K. Using 1/27 is WRONG (that's °C).`,
+game:[{g:'calc',t:'Quick calc: Grashof number',gen:R=>{const L=R(0.2,1.5,0.1),dT=R(20,80,10),Tf=R(300,340,10),n=16e-6,Gr=9.81*(1/Tf)*dT*L**3/n**2;return {q:`A vertical plate ${L} m high, ΔT = ${dT} K, film temperature ${Tf} K, ν = 16 × 10⁻⁶ m²/s. Find Gr.`,a:Gr,u:'',s:`β = 1/${Tf}<br>Gr = 9.81 × (1/${Tf}) × ${dT} × ${L}³/(16×10⁻⁶)² = 9.81 × ${H.fmt(1/Tf)} × ${dT} × ${H.fmt(L**3)}/2.56×10⁻¹⁰ = <b>${H.fmt(Gr)}</b>`,hk:'(16 × 10⁻⁶)² = 256 × 10⁻¹² = 2.56 × 10⁻¹⁰. Don\'t forget to CUBE L.'}}},
+{g:'tf',t:'Truth or trap: Grashof',i:[['Gr is the ratio of inertia to viscous force.',false,'That is Re. Gr = buoyancy/viscous.'],['In natural convection Nu depends on Re.',false,'Nu = f(Gr, Pr).'],['β for air = 1/T with T in kelvin.',true,'Ideal gas.'],['Gr contains L to the power 3.',true,'L³.'],['Ra = Gr × Pr.',true,'Rayleigh.'],['Gr is significant in forced convection only.',false,'Free convection.']]}]},
+{h:'Correlations for free convection',n:'Correlations',html:`<div class="card scroll"><table class="fcard" style="width:100%"><tr><td>Shape (length L)</td><td>Ra range</td><td>Correlation</td></tr>
+<tr><td>Vertical plate (L = height)</td><td>10⁴ – 10⁹ (laminar)</td><td>Nu = 0.59 Ra<sup>1/4</sup></td></tr>
+<tr><td>Vertical plate</td><td>10⁹ – 10¹³ (turbulent)</td><td>Nu = 0.10 Ra<sup>1/3</sup></td></tr>
+<tr><td>Horizontal cylinder (L = D)</td><td>10⁴ – 10⁷</td><td>Nu = 0.48 Ra<sup>1/4</sup></td></tr>
+<tr><td>Horizontal cylinder</td><td>10⁷ – 10¹²</td><td>Nu = 0.125 Ra<sup>1/3</sup></td></tr>
+<tr><td>Hot plate facing up (L = A/P)</td><td>10⁴–10⁷ / 10⁷–10¹¹</td><td>0.54 Ra<sup>1/4</sup> / 0.15 Ra<sup>1/3</sup></td></tr>
+<tr><td>Hot plate facing down</td><td>10⁵ – 10¹⁰</td><td>Nu = 0.27 Ra<sup>1/4</sup></td></tr></table></div>
+<p>Properties at the film temperature; β = 1/T<sub>f</sub> for gases.</p>`,
+kid:`<b>Two magic facts:</b> ① Turbulent (n = 1/3): Ra ∝ L³, so Ra<sup>1/3</sup> ∝ L, and h = Nu·k/L does <b>not depend on L</b>. ② Laminar: h ∝ ΔT<sup>1/4</sup> → doubling ΔT raises h by only 2<sup>1/4</sup> = 1.19 times.<br><b>Air shortcut</b> (laminar vertical plate): h ≈ 1.42 (ΔT/L)<sup>1/4</sup> W/m²K.<br><b>Solved 9.1:</b> pipe D = 0.1 m at 75 °C in air 25 °C → Ra = 3.32 × 10⁶ → Nu = 0.48 × 42.7 = 20.5 → h = 5.74 W/m²K → Q/L = 5.74 × π × 0.1 × 50 = <b>90 W/m</b>.`,
+game:[{g:'match',t:'Match shape to correlation',p:[['Vertical plate, laminar','0.59 Ra<sup>1/4</sup>'],['Vertical plate, turbulent','0.10 Ra<sup>1/3</sup>'],['Horizontal cylinder, 10⁴–10⁷','0.48 Ra<sup>1/4</sup>'],['Hot plate facing down','0.27 Ra<sup>1/4</sup>'],['Hot plate facing up, laminar','0.54 Ra<sup>1/4</sup>']]},
+{g:'calc',t:'Quick calc: h from Ra (vertical plate)',gen:R=>{const e=R(5,8),Ra=R(1,9)*10**e,L=R(0.2,1,0.1),k=0.027,Nu=0.59*Ra**0.25,h=Nu*k/L;return {q:`Vertical plate, L = ${L} m, Ra = ${H.fmt(Ra)}, k = 0.027. Find h.`,a:h,u:'W/m²K',s:`Ra &lt; 10⁹ → laminar → Nu = 0.59 Ra<sup>1/4</sup> = 0.59 × ${H.fmt(Ra**0.25)} = ${H.fmt(Nu)}<br>h = Nu·k/L = ${H.fmt(Nu)} × 0.027/${L} = <b>${H.fmt(h)} W/m²K</b>`,hk:'Fourth root = square root twice. (10⁸)<sup>1/4</sup> = 100. (10⁶)<sup>1/4</sup> = 31.6.'}}}]},
+{h:'Mixed convection: fan + buoyancy',n:'Mixed',html:`<p>If a fan blows gently over a hot surface, both effects act together. The ratio <b>Gr/Re²</b> decides who wins.</p>
+<div class="card scroll"><table class="fcard" style="width:100%"><tr><td>Gr/Re²</td><td>Treat as</td></tr><tr><td>≪ 1</td><td>forced convection (buoyancy negligible)</td></tr><tr><td>≈ 1</td><td>mixed: Nu = f(Re, Gr, Pr)</td></tr><tr><td>≫ 1</td><td>free convection (fan negligible)</td></tr></table></div>`,
+kid:`<b>Example:</b> plate 0.5 m, Gr = 6.4 × 10⁸, air at 0.5 m/s → Re = 15 625, Re² = 2.44 × 10⁸ → Gr/Re² = 2.6 ≈ 1 → <b>mixed</b>. Compare Gr with Re², NOT Re!`,
+game:{g:'sort',t:'What does Gr/Re² tell you?',b:['Forced dominates','Mixed','Free dominates'],i:[['Gr/Re² = 0.01',0],['Gr/Re² = 1',1],['Gr/Re² = 100',2],['Gr/Re² = 2.6',1],['Gr/Re² = 0.0005',0],['Gr/Re² = 5000',2]]}}
+],
+tq:[
+{s:'Oct-2024 · Q182',q:'Which dimensionless parameter is commonly used to characterise the ratio of buoyancy force to viscous force in free convection heat transfer?',o:['Reynolds number','Prandtl number','Nusselt number','Grashof number'],a:3,st:['Gr = gβΔTL³/ν² = buoyancy/viscous.','Reynolds is inertia/viscous (forced convection).'],hk:'Buoyancy → Grashof (both have "g" for gravity).'},
+{s:'Oct-2024 · Q184',q:'In natural convection, Nusselt number is primarily dependent on',o:['Reynolds number','Grashof number','Prandtl number','Peclet number'],a:1,st:['Natural convection: Nu = f(Gr, Pr) = C(Gr·Pr)ⁿ.','The main controlling number is Grashof; Re does not appear.'],hk:'Natural → no fan → no Re. Pick Gr.'},
+{s:'Nov-2024 · Q36',q:'The dimensionless parameter Gr (Grashof number) is significant in heat transfer problems involving',o:['Forced convection only','Neither forced nor free convection','Both forced and free convection','Free convection only'],a:3,st:['Gr measures buoyancy, which drives FREE convection.','(It also appears in mixed convection, but the standard answer is free convection.)'],hk:'Gr = free. Simple.'},
+{s:'CEMPM-2018 · Q145',q:'In free convection, transition from laminar to turbulent is governed by the critical value of',ans:'Prandtl and Grashof number (Rayleigh number)',st:['Ra = Gr·Pr; vertical plate transition near Ra ≈ 10⁹.'],hk:'Free convection transition → Rayleigh (Gr × Pr).'},
+{s:'CEME-2024 · Q24',q:'Nusselt number in natural convection is a function of fluid Prandtl number and',ans:'Grashof number',st:['Nu = f(Gr, Pr).'],hk:'Same idea as Oct-2024 Q184.'},
+{s:'CEME-2024 · Q23',q:'A thin plate 80 cm × 8 cm, horizontal, at 130 °C in a large tank of water at 70 °C. Film temperature and characteristic length?',ans:'100 °C and about 4 cm',d:['chain',{items:['T<sub>f</sub> = (130+70)/2','= 100 °C','L = A/P','= 0.064/1.76 ≈ 3.6 cm']}],st:['T<sub>f</sub> = (130 + 70)/2 = 100 °C.','Horizontal plate: L = A/P = (0.8 × 0.08)/(2 × (0.8 + 0.08)) = 0.064/1.76 = 0.036 m ≈ 4 cm (the key\'s option).'],hk:'Horizontal plate → L = area ÷ perimeter, not the length.'},
+{s:'CTSE 07/2024 · Q62',q:'A vertical cylinder 1.5 m high, 180 mm diameter at 100 °C in air at 20 °C (ν = 18.97 × 10⁻⁶ m²/s). Grashof number?',ans:'2.208 × 10¹⁰',st:['T<sub>f</sub> = 60 °C = 333 K → β = 1/333.','Vertical → L = height = 1.5 m.','Gr = 9.81 × (1/333) × 80 × 1.5³/(18.97 × 10⁻⁶)².','= 9.81 × 0.003 × 80 × 3.375/3.6 × 10⁻¹⁰ = <b>2.21 × 10¹⁰</b>.'],hk:'Vertical cylinder → use the HEIGHT, not the diameter. 1.5³ = 3.375.'},
+{s:'CTSE 07/2024 · Q61',q:'Heat is lost from a 100 mm horizontal steam pipe in air at 30 °C. Nu = 25, k = 0.03 W/mK. h = ?',ans:'7.5 W/m²K',st:['h = Nu·k/D = 25 × 0.03/0.1 = <b>7.5 W/m²K</b>.'],hk:'Nu given → just h = Nu k / D. Air temperature is a distractor.'},
+{s:'CEMPM-2019 · Q140',q:'Same steam-pipe question (Nu = 25, k = 0.03 W/mK, D = 100 mm)',ans:'7.5 W/m²K',st:['h = 25 × 0.03/0.1 = 7.5 W/m²K.'],hk:'Repeated question – memorise 7.5.'}
+],
+mcq:[
+['Free convection is caused by','fan|pump|buoyancy|compressor',2,'Density change.'],
+['Nu in free convection depends on','Re, Pr|Bi, Fo|Gr, Pr|Re, Sc',2,'Buoyancy.'],
+['Gr represents','inertia/viscous|heat/mass|convection/conduction|buoyancy/viscous',3,'Free convection.'],
+['For an ideal gas β equals','1/T|T|R/T|T/R',0,'Kelvin.'],
+['Ra equals','Gr/Pr|Gr·Pr|Re·Pr|Nu/Pr',1,'Rayleigh.'],
+['Laminar free convection exponent n is','⅓|0.8|¼|½',2,'0.59 Ra<sup>¼</sup>.'],
+['Mixed convection occurs when Gr/Re² is about','0|1|1000|10⁻⁶',1,'Comparable.'],
+['Transition on a vertical plate in free convection occurs near Ra =','10⁹|5 × 10⁵|2300|10²',0,'Vertical plate.'],
+['Grashof number contains L to the power','1|3|2|4',1,'L³.'],
+['Heat loss from a room radiator to still air is mainly','forced convection|conduction only|boiling|free convection',3,'No fan.'],
+['Which number replaces Re in free convection correlations?','Pr|Gr|Nu|St',1,'Buoyancy-driven.'],
+['If ΔT doubles (laminar free convection), h increases by','2 times|2<sup>¼</sup> = 1.19 times|4 times|no change',1,'Nu ∝ ΔT<sup>¼</sup>.'],
+['For turbulent free convection (n = ⅓), h is','independent of L|∝ L|∝ L³|∝ 1/L²',0,'L cancels.'],
+['β of air at 27 °C is about','0.037 /K|27 /K|0.0033 /K|0.33 /K',2,'1/300.'],
+['Gr/Re² = 0.01 means','free dominant|mixed|no convection|forced dominant',3,'Buoyancy small.'],
+['Typical h for free convection in air is','2–25 W/m²K|500–1000|10⁴|0.01',0,'Low.'],
+['Vertical plate laminar correlation is','0.59 Ra<sup>¼</sup>|0.10 Ra<sup>⅓</sup>|0.023 Re<sup>0.8</sup>|3.66',0,'10⁴–10⁹.'],
+['Vertical plate turbulent correlation is','0.59 Ra<sup>¼</sup>|0.10 Ra<sup>⅓</sup>|0.48 Ra<sup>¼</sup>|0.27 Ra<sup>¼</sup>',1,'Ra > 10⁹.'],
+['For a horizontal cylinder, the length scale in Gr is','its length|its diameter|its radius squared|A/P',1,'D.'],
+['For a horizontal plate, the length scale is','A/P|its length|its width|its thickness',0,'Area/perimeter.'],
+['For a vertical plate, the length scale is','its height|its width|its thickness|A/P',0,'Height.'],
+['Vertical plate 0.5 m, ΔT = 40, β = 1/300, ν = 16×10⁻⁶. Gr is about','6.4 × 10⁸|6.4 × 10⁶|6.4 × 10¹⁰|640',0,'9.81 × 40 × 0.125/(300 × 2.56×10⁻¹⁰).'],
+['Same plate, Pr = 0.71. Ra is about','4.5 × 10⁸|9 × 10⁸|6.4 × 10⁸|10⁹',0,'Gr × Pr.'],
+['(10⁸)<sup>¼</sup> equals','100|10⁴|10²·⁵|1000',0,'Fourth root.'],
+['Gr plays the role of','Re|Re²|Pr|Nu',1,'Velocity scale from buoyancy.'],
+['Properties in free convection are taken at','film temperature|surface temperature|0 °C|ambient only',0,'Mean.'],
+['Using T in °C for β of air gives','correct answer|a large error|small error|no error',1,'Must be kelvin.'],
+['Air at 0.5 m/s over a 0.5 m plate (ν = 16×10⁻⁶). Re² is about','2.44 × 10⁸|1.56 × 10⁴|2.44 × 10⁴|10⁹',0,'15 625².'],
+['Hot plate facing down correlation is','0.27 Ra<sup>¼</sup>|0.54 Ra<sup>¼</sup>|0.59 Ra<sup>¼</sup>|0.15 Ra<sup>⅓</sup>',0,'Weaker flow.'],
+['A hot plate facing up loses heat ___ a hot plate facing down','more easily than|less easily than|same as|never more than',0,'Plume rises freely.'],
+['Horizontal pipe D = 0.1 m, Nu = 20.5, k = 0.028. h is','5.74 W/m²K|57.4|0.574|20.5',0,'20.5 × 0.028/0.1.'],
+['Same pipe, ΔT = 50 K. Loss per metre is about','90 W/m|900 W/m|9 W/m|45 W/m',0,'5.74 × π × 0.1 × 50.'],
+['Air shortcut for laminar vertical plate: h ≈','1.42(ΔT/L)<sup>¼</sup>|10ΔT|0.023Re<sup>0.8</sup>|kΔT/L',0,'Simplified.'],
+['Free convection velocity scale is','√(gβΔTL)|VL/ν|hL/k|αt/L²',0,'From buoyancy.'],
+['The film temperature of a plate at 130 °C in water at 70 °C is','100 °C|60 °C|200 °C|130 °C',0,'Mean.'],
+['Natural convection needs','gravity|a fan|a pump|vacuum',0,'Buoyancy needs gravity.'],
+['In space (no gravity), free convection','is very strong|does not occur|is same as on earth|becomes forced',1,'No buoyancy.'],
+['Churchill–Chu correlation is for','vertical plates over all Ra|pipes|fins|radiation',0,'Wide range.'],
+['A 1.5 m high vertical cylinder uses L =','1.5 m|0.18 m|0.09 m|A/P',0,'Height.'],
+['Doubling plate height in laminar free convection makes h','larger|smaller (∝ L<sup>−¼</sup>)|same|zero',1,'Nu ∝ L³ᐟ⁴, h ∝ L<sup>−¼</sup>.'],
+['In free convection, which number decides laminar/turbulent?','Re|Ra|Pr alone|Bi',1,'Rayleigh.'],
+['Nu = 25, k = 0.03, D = 0.1 m. h is','7.5 W/m²K|75 W/m²K|0.75 W/m²K|250 W/m²K',0,'25 × 0.03/0.1.'],
+['Free convection h is lower than forced because','buoyancy gives slow velocity|k is lower|Pr is higher|radiation interferes',0,'Gentle push.'],
+['Rayleigh number of 10¹⁰ on a vertical plate means','laminar|turbulent|no flow|forced',1,'Above 10⁹.'],
+['A heater in a room sets up','a circulation loop of rising warm air and sinking cool air|no motion|forced convection|radiation only',0,'Natural loop.'],
+['β (volume expansion coefficient) unit is','1/K|K|m/s|W/mK',0,'Per kelvin.'],
+['(16 × 10⁻⁶)² equals','2.56 × 10⁻¹⁰|2.56 × 10⁻¹²|256 × 10⁻⁶|1.6 × 10⁻¹¹',0,'256 × 10⁻¹².'],
+['Gr/Re² ≫ 1 means','forced dominates|free dominates|mixed|no flow',1,'Buoyancy wins.'],
+['Gr is NOT significant in','free convection|mixed convection|pure forced convection at high speed|natural convection',2,'Buoyancy negligible.'],
+['In free convection, radiation from a surface in air is often','negligible always|about as large as convection|zero|10 times larger always',1,'Both small h values.']
+]};

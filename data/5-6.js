@@ -1,0 +1,100 @@
+CH['5.6']={
+story:`<p>Convection is heat riding on a moving fluid. How good the ride is depends on speed, stickiness (viscosity), the fluid and the shape – lots of things! Engineers squeeze all of these into a few <b>dimensionless numbers</b> (numbers with no units) like Re, Pr and Nu. Speed up the flow below and watch smooth (laminar) flow turn into swirly (turbulent) flow as the Reynolds number grows.</p>`,
+sim:'reynolds',
+secs:[
+{h:'How convection really works',n:'How it works',html:`<p>Right at the wall the fluid <b>does not move</b> (the no-slip rule). So heat enters the fluid there by <b>conduction</b>: q = −k<sub>f</sub>(∂T/∂y) at the wall. The moving fluid then carries it away. Faster or more turbulent flow keeps cold fluid close to the wall, makes the wall gradient steeper, and so increases h.</p>
+<div class="card scroll"><table class="fcard" style="width:100%"><tr><td>Forced convection</td><td>Free (natural) convection</td></tr><tr><td>Flow made by a fan, pump or wind</td><td>Flow made by buoyancy (warm fluid is lighter)</td></tr><tr><td>Nu = f(Re, Pr)</td><td>Nu = f(Gr, Pr) or f(Ra)</td></tr><tr><td>Higher h</td><td>Lower h</td></tr><tr><td>Car radiator, AC coil</td><td>Room heater, hot pipe in still air, tea cup</td></tr></table></div>`,
+kid:`<b>h depends on everything:</b> fluid properties, type of flow, velocity and shape. That's why it is NOT a material property.`,
+game:{g:'sort',t:'Which numbers does Nu depend on?',b:['Re, Pr (forced)','Gr, Pr (free)','Re, Gr, Pr (mixed)','Bi, Fo (transient conduction)'],i:[['Fan blowing over a hot chip',0],['Room heater in still air',1],['Slow flow over a very hot plate where buoyancy also matters',2],['Hot steel ball quenched in oil (inside the ball)',3],['Water pumped through a heated pipe',0],['Hot pipe in a quiet room',1]]}},
+{h:'The dimensionless number family',n:'The numbers',html:`<div class="card scroll"><table class="fcard" style="width:100%"><tr><td>Number</td><td>Formula</td><td>Meaning (kid words)</td><td>Used in</td></tr>
+<tr><td>Reynolds Re</td><td>ρVL/μ = VL/ν</td><td>push of motion ÷ stickiness (inertia ÷ viscous)</td><td>forced; laminar or turbulent?</td></tr>
+<tr><td>Prandtl Pr</td><td>ν/α = μc<sub>p</sub>/k</td><td>how fast momentum spreads ÷ how fast heat spreads</td><td>all convection – fluid property only</td></tr>
+<tr><td>Nusselt Nu</td><td>hL/k<sub>fluid</sub></td><td>convection ÷ conduction in the fluid</td><td>the ANSWER of a correlation</td></tr>
+<tr><td>Grashof Gr</td><td>gβΔTL³/ν²</td><td>floating force ÷ stickiness (buoyancy ÷ viscous)</td><td>free convection</td></tr>
+<tr><td>Rayleigh Ra</td><td>Gr·Pr</td><td>buoyancy × diffusivities</td><td>free convection</td></tr>
+<tr><td>Stanton St</td><td>Nu/(Re·Pr) = h/(ρc<sub>p</sub>V)</td><td>heat moved ÷ heat the flow can carry</td><td>forced convection, analogies</td></tr>
+<tr><td>Peclet Pe</td><td>Re·Pr = VL/α</td><td>heat carried by flow ÷ heat conducted</td><td>forced, small Pr (liquid metals)</td></tr>
+<tr><td>Biot Bi</td><td>hL/k<sub>solid</sub></td><td>inside ÷ surface resistance</td><td>transient conduction</td></tr>
+<tr><td>Fourier Fo</td><td>αt/L²</td><td>dimensionless time</td><td>transient conduction</td></tr></table></div>`,
+f:[{f:'Re = ρVL/μ = VL/ν',p:[['V','fluid speed','m/s'],['L or D','length or pipe diameter','m'],['ν = μ/ρ','kinematic viscosity','m²/s']],k:'Pipe: laminar below 2300, turbulent above ~4000. Flat plate: transition at 5 × 10⁵.'},
+{f:'Pr = ν/α = μ c<sub>p</sub> / k',p:[['Liquid metals','0.004–0.03','δ<sub>t</sub> ≫ δ'],['Gases (air)','≈ 0.7','δ<sub>t</sub> ≈ δ'],['Water','≈ 7 at 20 °C','δ<sub>t</sub> &lt; δ'],['Oils','100 – 100 000','δ<sub>t</sub> ≪ δ']],k:'Use c<sub>p</sub> in J/kg·K, not kJ – otherwise Pr comes out 1000 times too small.'},
+{f:'Nu = h L / k<sub>fluid</sub>   →   h = Nu·k/L',k:'Nu and Bi look alike (hL/k). Nu uses k of the FLUID, Bi uses k of the SOLID.'}],
+kid:`<b>Combo trick:</b> St = Nu/(Re·Pr) and Pe = Re × Pr are just combinations, not new physics. Ra = Gr × Pr.`,
+game:[{g:'match',t:'Match the number to its meaning',p:[['Reynolds','inertia ÷ viscous'],['Prandtl','momentum ÷ thermal diffusivity'],['Nusselt','convection ÷ conduction in fluid'],['Grashof','buoyancy ÷ viscous'],['Stanton','Nu/(Re·Pr)'],['Peclet','Re × Pr'],['Biot','internal ÷ surface resistance']]},
+{g:'match',t:'Match the number to where it is used',p:[['Stanton','Forced convection'],['Grashof','Natural convection'],['Peclet','Forced convection, small Pr (liquid metals)'],['Schmidt','Mass transfer'],['Fourier','Transient conduction']]},
+{g:'calc',t:'Quick calc: Reynolds number',gen:R=>{const V=R(0.5,5,0.5),D=R(10,100,10)/1000,n=[1e-6,1.5e-5][R(0,1)],Re=V*D/n;return {q:`${n==1e-6?'Water':'Air'} (ν = ${n} m²/s) flows at ${V} m/s in a ${D*1000} mm pipe. Find Re.`,a:Re,u:'',s:`Re = VD/ν = ${V} × ${D}/${n} = <b>${H.fmt(Re,0)}</b> → ${Re<2300?'laminar':Re<4000?'transition':'turbulent'}`,hk:'Dividing by 10⁻⁶ = multiplying by a million. Use the DIAMETER, not the radius.'}}}]},
+{h:'Why use numbers without units? (model and prototype)',n:'Similarity',html:`<p>A correlation like Nu = 0.023 Re<sup>0.8</sup> Pr<sup>0.4</sup> works for <b>any</b> pipe size, speed and fluid, because it is written in dimensionless groups.</p>
+<p>The <b>prototype</b> is the real, full-size object. The <b>model</b> is a scaled copy, usually smaller (sometimes larger). A model tested in a lab behaves like the prototype if their Re, Pr (or Gr) are the same. This is called <b>similarity</b>.</p>`,
+f:[{f:'Forced: Nu = f(Re, Pr)',w:['h depends on V, L, ρ, μ, c<sub>p</sub>, k: with h that is 7 variables.','They use 4 basic dimensions (M, L, T, θ).','Buckingham π: 7 − 4 = 3 groups → Nu, Re, Pr.','In free convection, V is replaced by gβΔT → Nu = f(Gr, Pr).']},
+{f:'Dimensions of h = M T⁻³ θ⁻¹',w:['h = W/(m²·K).','W = kg·m²/s³.','h = kg·m²·s⁻³/(m²·K) = kg·s⁻³·K⁻¹ → M T⁻³ θ⁻¹ (no length!).','k = W/(m·K) → M L T⁻³ θ⁻¹ (has one L).']}],
+kid:`<b>Dimension trick:</b> h has m² downstairs which cancels the m² of the watt – so <b>no L</b>. k has only m downstairs, so <b>one L</b> survives.`,
+game:{g:'tf',t:'Truth or trap: numbers',i:[['Prandtl number = kinematic viscosity ÷ thermal conductivity.',false,'It is ÷ thermal DIFFUSIVITY.'],['Nusselt and Biot use the same k.',false,'Nu: fluid k. Bi: solid k.'],['Grashof matters in forced convection only.',false,'It belongs to free convection.'],['Peclet = Re × Pr.',true,'= VL/α.'],['Dimensions of h are M T⁻³ θ⁻¹.',true,'No length.'],['The prototype is the actual-size object.',true,'The model is the scaled copy.'],['Pr depends only on the fluid.',true,'It is a property.'],['Pr of air is about 7.',false,'Air ≈ 0.7; water ≈ 7.']]}},
+{h:'How to choose a correlation (4 steps)',n:'4-step routine',html:`<p>Every convection problem uses the same routine. Learn it once, use it everywhere in Lessons 5.7–5.9.</p>`,
+kid:`<b>Solved:</b> 25 mm tube, Nu = 50, k<sub>fluid</sub> = 0.6, Re = 20 000, Pr = 5 → h = 50 × 0.6/0.025 = <b>1200 W/m²K</b>; St = 50/(20 000 × 5) = <b>5 × 10⁻⁴</b>.`,
+game:[{g:'order',t:'Put the convection routine in order',i:['Forced (fan/pump) or free (buoyancy)?','What shape? Plate, pipe, cylinder, vertical plate','Calculate Re (or Gr/Ra) with properties at the right temperature','Decide laminar or turbulent','Pick the correlation whose range fits; find Nu','h = Nu·k/L']},
+{g:'calc',t:'Quick calc: h from Nu',gen:R=>{const Nu=R(10,300,10),k=[0.026,0.6,0.15][R(0,2)],L=R(10,100,5)/1000,h=Nu*k/L;return {q:`Nu = ${Nu}, k of fluid = ${k} W/m·K, length scale ${L*1000} mm. Find h.`,a:h,u:'W/m²K',s:`h = Nu·k/L = ${Nu} × ${k}/${L} = <b>${H.fmt(h)} W/m²K</b>`,hk:'Use k of the FLUID, never the wall.'}}}]}
+],
+tq:[
+{s:'Oct-2024 · Q183',q:'Which of the following represents the correct dimensions for the heat transfer coefficient?',o:['ML⁻³θ⁻¹','ML⁻¹T⁻¹','MT⁻³θ⁻¹','MLT⁻³θ⁻¹'],a:2,d:['chain',{items:['h = W/(m²K)','W = kg·m²·s⁻³','m² cancels','M T⁻³ θ⁻¹']}],st:['h = W/(m²·K).','W = kg·m²·s⁻³.','h = kg·m²·s⁻³/(m²·K) = M T⁻³ θ⁻¹.','(M L T⁻³ θ⁻¹ is thermal conductivity – a trap option.)'],hk:'Every heat option has T⁻³ (from watts). h has NO L, k has ONE L. Pick the one without L.'},
+{s:'Aug-2025 · Q157',q:'Which one of the following numbers represents the ratio of kinematic viscosity to thermal diffusivity?',o:['Grashof number','Prandtl number','Nusselt number','Biot number'],a:1,st:['ν/α = Prandtl number.'],hk:'Prandtl = "Property" number – two diffusivities of the same fluid.'},
+{s:'Mar-2026 · Q157',q:'Peclet number is expressed as',o:['Grashof number × Stanton number','Nusselt number × Prandtl number','Reynolds number × Nusselt number','Reynolds number × Prandtl number'],a:3,st:['Pe = Re × Pr = (VL/ν)(ν/α) = VL/α.','= heat carried by flow ÷ heat conducted.'],hk:'"Pe = RePr" – say it like a word: "Ree-Pur".'},
+{s:'Mar-2026 · Q158',q:'Match: (a) Free convection (b) Forced convection (c) Unsteady heat conduction (d) Combined free and forced convection; 1. Re, Pr 2. Re, Gr, Pr 3. Gr, Pr 4. Bi, Fo',o:['a4 b3 c2 d1','a3 b2 c4 d1','a3 b1 c4 d2','a3 b2 c1 d4'],a:2,d:['chain',{items:['Free→Gr,Pr (3)','Forced→Re,Pr (1)','Unsteady→Bi,Fo (4)','Mixed→all (2)']}],st:['Free: Gr, Pr (3). Forced: Re, Pr (1).','Unsteady conduction: Bi, Fo (4). Combined: Re, Gr, Pr (2).','Code 3-1-4-2 → (C).'],hk:'Forced = Re, Pr (b1). Only option (C) has b1. Done in one step.'},
+{s:'Mar-2026 · Q160',q:'The Prandtl number is the ratio of',o:['Kinematic viscosity to thermal conductivity','Kinematic viscosity to thermal diffusivity','Thermal diffusivity to kinematic viscosity','Specific heat to thermal conductivity'],a:1,st:['Pr = ν/α = μc<sub>p</sub>/k.','Momentum diffusivity ÷ thermal diffusivity.'],hk:'Both must be "diffusivities" (m²/s) to cancel units. Conductivity has different units → trap.'},
+{s:'Mar-2026 · Q161',q:'Match List I with List II: (a) Stanton number (b) Grashof number (c) Peclet number (d) Schmidt number; 1. Natural convection 2. Mass transfer 3. Forced convection 4. Forced convection for small Prandtl number',o:['a2 b1 c4 d3','a3 b1 c4 d2','a2 b4 c1 d3','a3 b4 c1 d2'],a:1,st:['Stanton → forced convection (3).','Grashof → natural convection (1).','Peclet → forced convection with small Pr, e.g. liquid metals (4).','Schmidt → mass transfer (2). Code 3-1-4-2 → (B).'],hk:'Grashof = natural (b1). Schmidt = mass (d2). Only (B) has both.'},
+{s:'Sep-2026 · Q40',q:'The prototype and model are',o:['Actual sized and smaller (or) larger','Smaller (or) larger and actual sized','No difference','None of the above'],a:0,st:['Prototype = real, full-size object.','Model = scaled copy, usually smaller (sometimes larger).','Model tests work when Re, Pr (or Gr) are the same – similarity.'],hk:'"Proto" = first/real. Prototype is the real thing.'},
+{s:'Sep-2026 · Q41',q:'For forced convection heat transfer, Nusselt number is a function of the following two numbers',o:['Reynolds and Prandtl','Reynolds and Grashof','Prandtl and Grashof','None of the above'],a:0,st:['Dimensional analysis for forced convection gives Nu = f(Re, Pr).','Grashof enters only when buoyancy matters.'],hk:'Forced → Re (because there\'s a velocity). Free → Gr.'},
+{s:'CEME-2022 · Q128',q:'The Nusselt number is related to Reynolds number in laminar and turbulent flows respectively as',ans:'Re<sup>1/2</sup> and Re<sup>0.8</sup>',st:['Laminar plate: Nu ∝ Re<sup>0.5</sup>.','Turbulent: Nu ∝ Re<sup>0.8</sup>.'],hk:'Laminar = "half" (0.5). Turbulent = 0.8 (Dittus–Boelter).'},
+{s:'QEME-2008 · Q73',q:'The value of the convective heat transfer coefficient depends upon: physical properties of fluid / nature of fluid flow / velocity of fluid flow / all of these',ans:'All of these',st:['h depends on properties, flow regime, velocity and geometry.'],hk:'When three sensible options and "all of these" appear for h – pick "all".'}
+],
+mcq:[
+['Reynolds number is the ratio of','buoyancy to viscous|heat to momentum|inertia to viscous|convection to conduction',2,'ρVL/μ.'],
+['Prandtl number is','α/ν|ν/D|hL/k|ν/α',3,'Momentum/heat diffusivity.'],
+['Nusselt number is','hL/k<sub>fluid</sub>|hL/k<sub>solid</sub>|VL/ν|ν/α',0,'Fluid k.'],
+['Grashof number relates','buoyancy/viscous|inertia/viscous|heat/mass|surface/volume',0,'Free convection.'],
+['Stanton number equals','Nu·Re·Pr|Re·Pr|Nu/Pr|Nu/(Re·Pr)',3,'Definition.'],
+['Peclet number equals','Re·Sc|Gr·Pr|Re·Pr|Nu·Pr',2,'VL/α.'],
+['In forced convection Nu depends on','Gr, Pr|Re, Pr|Bi, Fo|Re, Gr',1,'Correlation form.'],
+['Rayleigh number equals','Re·Pr|Gr·Pr|Gr/Re²|Nu/Pr',1,'Free convection.'],
+['Dimensions of h are','MLT⁻³θ⁻¹|ML⁻¹T⁻¹|MT⁻³θ⁻¹|L²T⁻¹',2,'W/m²K.'],
+['Pr of air is about','0.01|7|1000|0.7',3,'Gases ≈ 0.7.'],
+['The dimensionless number that is a property of the fluid alone is','Re|Nu|Gr|Pr',3,'ν/α.'],
+['Match (a) Re (b) Gr (c) Bi (d) Pe with 1 free conv 2 transient cond 3 forced conv 4 liquid metals','a3 b1 c2 d4|a1 b3 c2 d4|a3 b1 c4 d2|a2 b1 c3 d4',0,'Standard uses.'],
+['For oil, Prandtl number is','much less than 1|about 0.7|much greater than 1|about 1',2,'Oils: hundreds to thousands.'],
+['If Re = 10⁴ and Pr = 0.7, Peclet number is','14 286|7000|10⁴|0.7',1,'10⁴ × 0.7.'],
+['The ratio of convective to conductive heat transfer at the surface is','Biot|Stanton|Nusselt|Fourier',2,'Nu = hL/k<sub>f</sub>.'],
+['Dimensions of thermal conductivity are','MLT⁻³θ⁻¹|MT⁻³θ⁻¹|ML²T⁻²|L²T⁻¹',0,'W/mK has one L.'],
+['Water at 2 m/s in a 50 mm pipe (ν = 10⁻⁶) has Re','10⁵|10⁴|10³|10⁶',0,'2 × 0.05/10⁻⁶.'],
+['Water μ = 8.9×10⁻⁴, c<sub>p</sub> = 4180, k = 0.61. Pr is about','6.1|0.006|61|0.61',0,'μc<sub>p</sub>/k.'],
+['Using c<sub>p</sub> in kJ/kg·K in Pr gives an error of','×1000|×10|×2|none',0,'4.18 vs 4180.'],
+['Nu = 50, k = 0.6, D = 25 mm. h is','1200 W/m²K|120 W/m²K|12 W/m²K|30 W/m²K',0,'50 × 0.6/0.025.'],
+['Re = 20 000, Pr = 5, Nu = 50. Stanton number is','5 × 10⁻⁴|5 × 10⁻²|0.5|50',0,'50/100 000.'],
+['Pr for liquid metals is about','0.01|0.7|7|1000',0,'Very good heat conductors.'],
+['For liquid metals the thermal boundary layer is','much thicker than velocity layer|much thinner|equal|zero',0,'Pr ≪ 1.'],
+['Pr of water at 20 °C is about','0.7|7|70|0.07',1,'≈ 7.'],
+['At the wall, fluid velocity is zero because of','buoyancy|the no-slip condition|radiation|turbulence',1,'Fluid sticks to the wall.'],
+['At the wall, heat enters the fluid by','convection|conduction|radiation|mass transfer',1,'Fluid is still there.'],
+['Natural convection is caused by','fans|density differences (buoyancy)|pumps|wind',1,'Warm fluid is lighter.'],
+['In free convection Nu depends on','Re, Pr|Gr, Pr|Bi, Fo|Re only',1,'No forced velocity.'],
+['Combined free and forced convection depends on','Re, Pr|Gr, Pr|Re, Gr, Pr|Bi, Fo',2,'Both effects.'],
+['Unsteady conduction depends on','Re, Pr|Bi, Fo|Gr, Pr|Nu, St',1,'Transient numbers.'],
+['Schmidt number is used in','radiation|mass transfer|fins|conduction',1,'ν/D.'],
+['Peclet number is useful for','liquid metals (small Pr)|oils only|radiation|boiling',0,'Forced convection at small Pr.'],
+['Grashof number contains','gβΔTL³/ν²|VL/ν|hL/k|αt/L²',0,'Buoyancy group.'],
+['In Grashof number, β is','volume expansion coefficient|viscosity|density|conductivity',0,'1/T for ideal gas.'],
+['Number of π-groups for forced convection (7 variables, 4 dimensions) is','3|4|7|11',0,'7 − 4.'],
+['Model and prototype behave alike if','their sizes are equal|their dimensionless numbers are equal|their fluids are different|they have equal h',1,'Similarity.'],
+['The prototype is','a smaller copy|the full-size real object|a computer model|a fluid',1,'Real thing.'],
+['Kinematic viscosity has unit','m²/s|Pa·s|kg/m³|W/mK',0,'μ/ρ.'],
+['Thermal diffusivity has unit','m²/s|W/m²K|J/kgK|K/W',0,'k/ρc.'],
+['Nu in laminar flat-plate flow varies as','Re<sup>0.5</sup>|Re<sup>0.8</sup>|Re<sup>2</sup>|Re<sup>0</sup>',0,'Laminar.'],
+['Nu in turbulent flow varies roughly as','Re<sup>0.5</sup>|Re<sup>0.8</sup>|Re<sup>1.5</sup>|Re<sup>0.2</sup>',1,'Dittus–Boelter.'],
+['Faster flow generally makes h','smaller|larger|zero|unchanged',1,'Steeper wall gradient.'],
+['Pipe flow is laminar when Re is below about','2300|5 × 10⁵|10⁹|100',0,'Pipe critical Re.'],
+['Flat-plate flow becomes turbulent at Re<sub>x</sub> about','2300|5 × 10⁵|10⁹|10',1,'Plate critical Re.'],
+['Stanton number can also be written as','h/(ρc<sub>p</sub>V)|hL/k|VL/α|ν/α',0,'Nu/(RePr).'],
+['Which number is the answer of a convection correlation?','Re|Pr|Nu|Gr',2,'Gives h.'],
+['Which pair uses k of different materials?','Nu and Bi|Re and Pr|Gr and Ra|St and Pe',0,'Fluid vs solid.'],
+['Ra for free convection with Gr = 10⁸, Pr = 0.7 is','7 × 10⁷|1.4 × 10⁸|10⁸|0.7',0,'Gr × Pr.'],
+['Oils have high Pr because','they are very viscous and conduct heat poorly|they are thin|they are metals|they are gases',0,'Large ν, small α.'],
+['The convection coefficient depends on','fluid properties|flow type|velocity|all of these',3,'All matter.']
+]};
