@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8432e">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TNPSC 399">
+<title>TNPSC 399 Mechanical – Play and Learn</title>
+<meta name="claude:search" content="A kid-friendly study website for TNPSC code 399 Mechanical Engineering (all ten units). Every lesson has animations, games, a formula bank and formula workout, solved past TNPSC questions and 50 MCQs, plus lesson milestones and a saved progress report with a chance-to-pass estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ee,#17110e);--card:light-dark(#ffffff,#241a15);--ink:light-dark(#2b1b12,#fbeadf);--soft:light-dark(#6d5446,#cbb3a4);--line:light-dark(#f0dccb,#3b2c24);--band:light-dark(#ffe9d6,#2a1d16);--hot:#e8432e;--cold:#2f7fd6;--sun:#f6b11c;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}h1{font-size:clamp(30px,6vw,50px)}h2{font-size:clamp(25px,4.2vw,36px)}h3{font-size:21px}
+p{max-width:72ch}a{color:var(--cold)}.w{max-width:1180px;margin:0 auto;padding:0 16px}
+canvas{display:block;width:100%;border-radius:16px;background:var(--card)}
+button,select{font:700 16px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:2px solid var(--line)}
+.top .w{display:flex;gap:6px;align-items:center;padding-top:8px;padding-bottom:8px}.top button{padding:8px 12px;flex:none}@media(max-width:480px){.logo span{display:none}}
+.logo{font:700 18px Fredoka,sans-serif;color:var(--hot);text-decoration:none;white-space:nowrap;flex:none}
+#ch{flex:1 1 auto;width:100%;max-width:680px;font-size:16px}
+.sub{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;max-width:1180px;margin:0 auto}.sub:empty{display:none}
+.sub a{flex:none;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--band)}
+.sync{flex:none;font-size:18px;cursor:default}
+.msbar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.msbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--ok));transition:width .4s}
+.msl{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.msl li a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700}
+.msl li.ok a{border-color:var(--ok);background:light-dark(#eefaf1,#16261b)}.msl .tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-size:15px}.msl li.ok .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk{margin-top:14px;font-weight:800}.mk.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--ok);color:#fff;margin-left:6px}
+.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}.tile .v{font:700 30px Fredoka,sans-serif;line-height:1.1}.tile small{color:var(--soft);font-weight:700}
+.gauge{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.gauge .big{font:700 52px Fredoka,sans-serif;line-height:1}.gauge p{margin:4px 0}
+.ubar{display:grid;grid-template-columns:minmax(120px,220px) 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-weight:700}.ubar .meter{margin:0}
+.cfg{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.cfg input{width:80px;font-size:16px;padding:6px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.synctext{font-weight:700;color:var(--soft)}
+</style>
+<header class="top">
+<div class="w"><a class="logo" href="#home">📘<span> TNPSC 399</span></a>
+<select id="unit" aria-label="Choose a unit"></select>
+<select id="ch" aria-label="Choose a chapter"><option value="home">🏠 All chapters</option></select>
+<button id="prev" aria-label="Previous chapter">‹</button><button id="next" aria-label="Next chapter">›</button><button id="aa" aria-label="Display settings: dark mode and reading mode" aria-expanded="false" title="Dark mode and reading mode">Aa</button><span id="sync" class="sync" title="Saving progress">💾</span></div>
+<div id="dpanel" class="dpanel" hidden role="dialog" aria-label="Display settings"><div class="w"><div class="dgrid">
+<div><b>🎨 Theme</b><div class="seg" data-k="theme"><button data-v="auto">🖥️ Auto</button><button data-v="light">☀️ Light</button><button data-v="dark">🌙 Dark</button></div></div>
+<div><b>📖 Reading mode</b><div class="seg" data-k="read"><button data-v="0">Off</button><button data-v="1">📖 On</button></div><small>Hides games and animations – just clean text to read and revise.</small></div>
+<div><b>🔠 Text size</b><div class="seg" data-k="fs"><button data-v="0.9">A−</button><button data-v="1">A</button><button data-v="1.12">A+</button><button data-v="1.25">A++</button></div></div>
+<div class="rdonly"><b>📜 Page colour (reading)</b><div class="seg" data-k="paper"><button data-v="sepia">Sepia</button><button data-v="plain">Plain</button></div></div>
+<div><b>💾 Backup my progress</b><div class="seg"><button id="bkdl">⬇️ Save backup</button><button id="bkup">⬆️ Restore</button></div><input type="file" id="bkfile" accept=".json,application/json" hidden><small>Keep a copy of your progress or move it to another phone.</small></div>
+</div><button id="dclose" class="dclose">Done ✓</button></div></div>
+<nav class="sub" id="sub"></nav>
+</header>
+
+<style>
+.hero{background:linear-gradient(100deg,light-dark(#ffd9cf,#3a1a14),light-dark(#fff1d6,#2a2015) 50%,light-dark(#d8e9ff,#14223a));padding:28px 0 36px}
+.kick{font-weight:800;color:var(--soft);font-size:15px;margin-bottom:6px}
+.sec{padding:40px 0;border-top:2px solid var(--line)}.sec:nth-of-type(even){background:var(--band)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.sim{margin:16px 0}.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px}.ctl .out{grid-column:1/-1}.ctl label{display:block;font-weight:800;margin:8px 0 0}.ctl input{width:100%;height:40px;accent-color:var(--hot)}
+.out{font-weight:600;background:var(--band);border-radius:14px;padding:12px 14px;margin-top:10px}.hero .out,.sec:nth-of-type(even) .out{background:var(--card)}
+.f{font-size:clamp(22px,4vw,30px);text-align:center;padding:12px;border-radius:14px;background:var(--band);margin:8px 0;overflow-wrap:anywhere}.sec:nth-of-type(even) .f{background:var(--bg)}
+.fcard table{width:100%;border-collapse:collapse;font-size:15px}.fcard td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.fcard td:first-child{font-weight:800;white-space:nowrap}
+.wbox{border-left:5px solid var(--hot);background:rgba(230,80,60,.07);padding:10px 12px;border-radius:10px;margin-top:8px}.okbox{border-left:5px solid var(--ok);background:rgba(40,160,90,.08);padding:10px 12px;border-radius:10px;margin-top:8px}.wbox .ra{color:var(--ok);font-weight:800}
+.qbbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.qbbar select{font:inherit;padding:8px 10px;border-radius:10px;max-width:100%}.qbtag{font-size:12px;color:var(--soft);font-weight:700}
+.why{font-size:15px}.why b{color:var(--hot)}
+.kid{border-left:6px solid var(--sun);padding:10px 14px;background:var(--card);border-radius:0 14px 14px 0;margin:14px 0}
+.bar{display:grid;grid-template-columns:8.5em 1fr 3.5em;gap:8px;align-items:center;margin:4px 0;font-size:14px}.bar i{display:block;height:16px;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}.cc:hover{border-color:var(--hot)}
+.cc b{font:700 20px Fredoka,sans-serif;display:block}.meter{height:10px;border-radius:5px;background:var(--line);margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.dia{width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:var(--card);border-radius:12px}
+.loading{padding:60px 16px;text-align:center;font-weight:800}
+</style>
+<main id="app"></main>
+
+<style>
+.game{margin-top:20px;border:3px dashed var(--sun);border-radius:20px;padding:16px;background:var(--card)}
+.game h3:before{content:"🎮 "}.gl{color:var(--soft);font-size:14px;margin:-4px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{flex:1 1 200px;text-align:left}
+button.ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}button.no{background:var(--hot)!important;border-color:var(--hot)!important;color:#fff!important}
+button.sel{border-color:var(--cold);box-shadow:0 0 0 3px #2f7fd655}button.done{opacity:.55}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.cols>div{display:grid;gap:8px;align-content:start}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:8px 0}.bk>div{border:2px solid var(--line);border-radius:14px;padding:8px;min-height:70px}.bk>div>b{display:block}
+.chip{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:2px 10px;margin:3px;font-size:14px}
+.tfq{font:600 19px Fredoka,sans-serif;min-height:3em;padding:10px;background:var(--band);border-radius:14px;margin-bottom:10px}
+.timer{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}.timer i{display:block;height:100%;background:var(--sun);transition:width .2s linear}
+.calcq{font-size:17px;background:var(--band);border-radius:14px;padding:12px;margin-bottom:10px}
+.calc input{font:700 18px Nunito,sans-serif;width:10em;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.msg{font-weight:800;margin-top:8px}
+</style>
+<style>
+.tq{margin:14px 0}.src{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:#1f9d55;color:#fff;margin-bottom:6px}.src.old{background:#7b2cbf}
+.tq .qq{font-weight:700;font-size:17px;margin-bottom:10px}
+.sol{display:none;margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.sol.show{display:block}
+.sol ol{padding-left:22px;margin:6px 0}.sol li{margin:4px 0}
+.hack{background:#fff3c4;color:#3a2a00;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:600}.hack:before{content:"⚡ Quick hack: ";font-weight:800}
+.ans{font-weight:800;color:var(--ok)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.filt .on,.pg .on{background:var(--hot);border-color:var(--hot);color:#fff}
+.pg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.score{font:700 20px Fredoka,sans-serif}
+.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:30px 0}
+</style>
+
+<style>
+#unit{flex:0 1 230px;font-size:15px}@media(max-width:600px){#unit{flex-basis:96px}}
+.fbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:12px}
+.fc{position:relative}.fn{position:absolute;top:10px;right:12px;background:var(--sun);color:#2b1b12;font-weight:800;border-radius:999px;padding:0 9px;font-size:14px}
+.fc h3{padding-right:36px}.fbig{cursor:pointer;transition:filter .2s}.hid .fbig:not(.open){filter:blur(9px);user-select:none}
+.sym{width:100%;border-collapse:collapse;font-size:14px}.sym td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}.sym td:first-child{font-weight:800;white-space:nowrap}
+.mem{background:#fff3c4;color:#3a2a00;border-radius:12px;padding:8px 12px;font-size:15px}.use{font-size:15px}
+.fc details{font-size:15px}.fc summary{cursor:pointer;font-weight:800}
+.flash{max-width:640px;margin:12px 0;border:3px solid var(--sun)}.hidden{display:none}
+.fsmall{font-family:Fredoka,sans-serif;font-size:18px;background:var(--band);border-radius:10px;padding:6px 10px;margin-bottom:8px;overflow-wrap:anywhere}
+.fwork{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}.fwork .game{margin-top:0}.fwork .calc input{width:8em}
+
+
+.aix{margin-top:18px}.aibox{border:3px solid var(--cold);border-radius:20px;background:var(--card);padding:16px}
+.aiout{font-size:17px;line-height:1.6;margin-top:12px}.aiout h3{margin:16px 0 6px;font-size:21px}.aiout h4{margin:12px 0 4px;font-size:18px;font-family:Fredoka,sans-serif}.aiout ul,.aiout ol{padding-left:22px;margin:6px 0}.aiout li{margin:4px 0}.aiout p{margin:8px 0}.aiout code{background:var(--band);padding:1px 5px;border-radius:6px}
+.aifig{margin:12px 0;text-align:center}.aifig img{width:100%;max-width:520px;height:auto;background:#fff;border:2px solid var(--line);border-radius:14px}.aiout pre{white-space:pre-wrap;background:var(--band);padding:10px;border-radius:10px;font-size:14px}.aiout .think{color:var(--soft);font-weight:700}.aiq{display:flex;gap:8px;margin-top:12px}.aiq input{flex:1;min-width:0;font:600 16px Nunito,sans-serif;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.aibtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.aiyou{background:var(--band);border-radius:14px;padding:8px 12px;margin:12px 0 4px;font-weight:700}
+@media(max-width:640px){.aibtns{display:grid;grid-template-columns:1fr 1fr}.aibtns button{width:100%}.aibtns .aigo{grid-column:1/-1}}
+/* ---- mobile refinement ---- */
+.top{transition:transform .25s ease}
+@media(max-width:640px){
+ body{font-size:16.5px}
+ .w{padding:0 14px}
+ .top>.w{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"logo unit sync" "prev ch next";gap:6px;padding-top:6px;padding-bottom:6px}
+ .top .logo{grid-area:logo;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;height:40px}
+ #unit{grid-area:unit;width:100%;min-width:0;flex:none}#ch{grid-area:ch;width:100%;min-width:0}
+ #prev{grid-area:prev}#next{grid-area:next}.top #prev,.top #next{width:44px;padding:0;font-size:22px}
+ .sync{grid-area:sync;display:flex;align-items:center;justify-content:center}
+ .top select{min-height:40px;font-size:15px;padding:6px 10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+ .top button{min-height:40px}
+ .top.hide{transform:translateY(-100%)}
+ .sub{padding:0 14px 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.sub::-webkit-scrollbar{display:none}
+ .sub a{font-size:13.5px;padding:6px 11px}
+ .hero{padding:18px 0 22px}.hero p{font-size:17px!important}
+ h1{font-size:29px}h2{font-size:24px}h3{font-size:19px}
+ .sec{padding:24px 0}
+ .card,.cc{border-radius:16px}.cc{padding:14px}.cc b{font-size:18px}
+ .cards{gap:10px}
+ .game{padding:14px 12px;border-radius:16px;margin-top:16px}
+ .game .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.game .opts button{text-align:center}
+ .tq .opts{display:grid;grid-template-columns:1fr;gap:8px}.tq .opts button{text-align:left}
+ .cols button{font-size:14.5px;padding:8px 10px;line-height:1.25}
+ .calc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.calc input{width:100%!important;grid-column:1/-1}.calc b{display:none}
+ .calc .ck,.calc .nw{width:100%}.calc .ck{grid-column:1}.calc .nw{grid-column:2}
+ .filt,.qbbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filt button,.qbbar button{width:100%;padding:8px 8px;font-size:15px}.qbbar select{grid-column:1/-1;width:100%;min-height:44px}
+ .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pg button{padding:6px 2px;font-size:14px}
+ #mrs,.mk{width:100%}
+ .score{font-size:18px}
+ .rep{grid-template-columns:1fr 1fr!important;gap:10px}.tile{padding:12px!important}.tile .v{font-size:26px!important}
+ .gauge{gap:12px!important}
+ .foot{display:grid!important;grid-template-columns:1fr;gap:8px}.foot a{display:block}.foot span:empty{display:none}.foot button{width:100%;text-align:center}
+ .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .fcard table,.sym{font-size:14.5px}
+ .msl li{font-size:15.5px}
+ canvas{max-width:100%}
+}
+
+#aa{font-family:Fredoka,sans-serif;font-size:18px;padding:6px 12px}
+.dpanel{background:var(--card);border-top:2px solid var(--line);padding:12px 0;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.dpanel .w{display:block!important}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.dgrid small{color:var(--soft);display:block;margin-top:4px}
+.seg{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.seg button{flex:1;padding:6px 8px;min-height:40px}.seg button.on{background:var(--cold);border-color:var(--cold);color:#fff}
+.dclose{margin-top:12px;width:100%;background:var(--ok);border-color:var(--ok);color:#fff}
+html{font-size:calc(17px*var(--fs,1))}body{font-size:calc(17px*var(--fs,1))}
+
+/* reading mode */
+body.read .gx,body.read .sx,body.read #heroSim,body.read .aix,body.read #fwork,body.read #msnav,body.read .game{display:none!important}
+body.read .sec{padding:22px 0;border-top:1px solid var(--line)}body.read .sec:nth-of-type(even){background:transparent}
+body.read .hero{background:transparent;padding:22px 0 8px}
+body.read .w{max-width:760px}
+body.read .body,body.read .hero p,body.read .why,body.read .aiout{font-size:calc(19px*var(--fs,1));line-height:1.8}
+body.read p{max-width:none}body.read .body table{font-size:calc(16px*var(--fs,1));line-height:1.45}
+body.read .mk{margin-top:16px}
+body.read.sepia{--bg:light-dark(#f6ecd9,#1b1712);--card:light-dark(#fbf4e6,#221d17);--band:light-dark(#efe2c8,#2a241c);--line:light-dark(#e2d2b4,#3a3126);--ink:light-dark(#3b2f22,#eadfcd)}
+body.read .fbank{grid-template-columns:1fr!important}
+@media(max-width:640px){.top>.w{grid-template-columns:44px minmax(0,1fr) 44px 44px!important;grid-template-areas:"logo unit aa sync" "prev ch ch next"!important}#aa{grid-area:aa;width:44px;padding:0;font-size:16px}.dgrid{grid-template-columns:1fr;gap:10px}.dgrid small{display:none}}
+</style>
+<script src="sims.js"></script>
+<script src="sims2.js"></script><script src="sims3.js"></script><script src="sims4.js"></script><script src="sims5.js"></script>
+<script src="diag.js"></script>
+<script>
+{
+const UNITS=[{u:'1',icon:'⚙️',name:'Unit I – Mechanics, Kinetics and Dynamics',ch:[["1.1", "Forces and Statics of Particles", 3, 15], ["1.2", "Equilibrium of Rigid Bodies – Moments, Couples, Supports", 3, 13], ["1.3", "Friction – Laws, Inclined Plane, Screw Jack, Bearings", 3, 15], ["1.4", "Centroid and Centre of Gravity", 3, 7], ["1.5", "Moment of Inertia and Radius of Gyration", 2, 6], ["1.6", "Kinematics of Particles – Motion in a Line and Projectiles", 3, 8], ["1.7", "Kinetics of Particles – Newton, D'Alembert, Momentum, Impact, Energy", 3, 9], ["1.8", "Rigid Body Dynamics – Rotation, Rolling, Inertia Force", 2, 8], ["1.9", "Basics of Mechanisms – Links, Pairs, Chains, Inversions", 3, 18], ["1.10", "Kinematics of Mechanisms – Velocity, Acceleration, Instantaneous Centre", 2, 8], ["1.11", "Gears and Gear Trains", 3, 23], ["1.12", "Governors and Flywheels", 3, 14], ["1.13", "Gyroscope and Gyroscopic Couple", 3, 7], ["1.14", "Balancing of Rotating Masses", 3, 7], ["1.15", "Balancing of Reciprocating Masses and Locomotives", 2, 14], ["1.16", "Force Analysis and Turning Moment", 2, 0], ["1.17", "Free Vibrations – Natural Frequency and Damping", 3, 13], ["1.18", "Forced Vibrations, Resonance and Vibration Isolation", 3, 8], ["1.19", "Critical (Whirling) Speed of Shafts", 2, 4], ["1.20", "Mechanics of Deformable Bodies", 2, 12], ["1.21", "Belts, Ropes, Clutches and Brakes", 3, 13], ["1.22", "SHM, Pendulums, Torsional and Transverse Vibration", 2, 8], ["1.23", "Mechanisms for Vibration Control", 1, 0]]},{u:'2',icon:'🏗️',name:'Unit II – Strength of Materials and Design',ch:[["2.1", "Stress, Strain and Elastic Constants", 3, 34], ["2.2", "Principal Stresses and Mohr's Circle", 2, 6], ["2.3", "Theories of Failure", 3, 6], ["2.4", "Beams – Shear Force, Bending Moment, Bending and Shear Stress", 3, 26], ["2.5", "Deflection of Beams and Energy Methods", 2, 6], ["2.6", "Torsion of Circular Shafts", 3, 12], ["2.7", "Thin Cylinders, Spheres and Rotating Rims", 3, 11], ["2.8", "Thick Cylinders and Thick Spherical Shells", 2, 6], ["2.9", "Columns and Struts (Euler's Theory)", 1, 4], ["2.10", "Design for Static and Dynamic Loading – FOS, Stress Concentration, Fatigue", 2, 9], ["2.11", "Design of Shafts and Couplings", 2, 9], ["2.12", "Threaded Fasteners and Power Screws", 3, 11], ["2.13", "Welded and Riveted Joints", 2, 11], ["2.14", "Springs", 2, 10], ["2.15", "Bearings – Sliding and Rolling Contact", 3, 12], ["2.16", "Flywheels", 2, 7], ["2.17", "Belts, Ropes and Chains (Flexible Transmission Elements)", 2, 9], ["2.18", "Spur and Helical Gears", 2, 7], ["2.19", "Bevel, Worm and Crossed Helical Gears", 1, 6], ["2.20", "Single- and Two-Stage Speed Reducers (Gear Boxes)", 1, 1], ["2.21", "Cams and Followers", 1, 4], ["2.22", "Clutches and Brakes", 2, 11], ["2.23", "Design of Piston and Connecting Rod", 1, 3]]},{u:'3',icon:'💧',name:'Unit III – Fluid Mechanics and Turbo Machinery',ch:[["3.1", "Fluid Properties – Density, Viscosity, Surface Tension, Capillarity, Compressibility", 3, 21], ["3.2", "Fluid Pressure and Pascal's Law – Hydrostatic Law, Absolute and Gauge Pressure", 2, 7], ["3.3", "Manometers – Piezometer, U-tube, Differential and Inverted Manometers", 2, 5], ["3.4", "Hydrostatic Forces on Surfaces – Total Pressure and Centre of Pressure", 2, 2], ["3.5", "Buoyancy, Metacentre and Stability of Floating Bodies", 3, 11], ["3.6", "Fluid Kinematics – Types of Flow, Continuity, Acceleration, Stream Function and Vorticity", 3, 16], ["3.7", "Control Volume Analysis and the Differential Equations of Motion – Mass, Momentum, Energy; Euler", 2, 6], ["3.8", "Bernoulli's Equation – Energy Lines, Venturimeter, Orifice Meter and Pitot Tube", 3, 25], ["3.9", "Flow through Orifices, Mouthpieces and Notches", 2, 3], ["3.10", "Impulse–Momentum: Force of Jets on Plates and Vanes, Pipe Bends", 3, 8], ["3.11", "Dimensional Analysis, Similitude and Dimensionless Numbers", 3, 6], ["3.12", "Viscous (Laminar) Flow of Incompressible Fluids – Hagen–Poiseuille, Parallel Plates, Reynolds Number", 3, 12], ["3.13", "Boundary Layer – Thickness, Drag and Lift, Separation and its Control", 3, 10], ["3.14", "Elementary Turbulent Flow – Reynolds Stresses, Mixing Length, Smooth and Rough Pipes", 2, 5], ["3.15", "Flow through Pipes – Major and Minor Head Losses, Bends, Series and Parallel Pipes, Power Transmission,", 3, 20], ["3.16", "Hydraulic Turbines I – Classification, Impulse and Reaction, Efficiencies, Pelton Wheel", 3, 18], ["3.17", "Hydraulic Turbines II – Francis and Kaplan Turbines, Velocity Diagrams, Draft Tube, Cavitation, Specific", 3, 24], ["3.18", "Centrifugal Pumps – Heads, Efficiencies, Specific Speed, NPSH, Cavitation, Priming, Applications", 3, 14], ["3.19", "Reciprocating and Rotary Pumps, Hydraulic Devices, Valves and their Types", 2, 3], ["3.20", "Compressible Flow Basics and the Theory of Jet Propulsion – Turbojet, Ram Jet, Pulse Jet, Rocket", 3, 19], ["3.21", "Flow Measurement and Online Continuous Flow Monitoring Systems", 2, 5]]},{u:'4',icon:'🌡️',name:'Unit IV – Thermal Engineering and Thermodynamics',ch:[["4.1", "Basic Concepts – System, Surroundings, Properties, State, Process, Cycle, Equilibrium and the Zeroth Law", 3, 10], ["4.2", "Work, Heat and the First Law of Thermodynamics – Closed Systems and Steady-Flow Processes", 3, 17], ["4.3", "Ideal and Real Gases – Gas Laws, Equation of State, Kinetic Theory, Compressibility, Joule–Thomson Effect", 3, 14], ["4.4", "Thermodynamic Processes of Ideal Gases – Work and Heat in Isochoric, Isobaric, Isothermal, Adiabatic and", 3, 14], ["4.5", "Second Law of Thermodynamics – Heat Engines, Refrigerators, Heat Pumps, Carnot Cycle and Carnot", 3, 24], ["4.6", "Entropy – Clausius Inequality, Reversible and Irreversible Processes, Principle of Increase of Entropy", 3, 14], ["4.7", "Availability, Irreversibility, Gibbs and Helmholtz Functions", 2, 8], ["4.8", "Thermodynamic Relations – Maxwell Relations, Tds Equations, Clausius–Clapeyron Equation", 2, 4], ["4.9", "Properties of Pure Substances and Steam – Phase Diagram, Triple and Critical Points, Dryness Fraction,", 3, 16], ["4.10", "Vapour Power Cycles – Rankine Cycle, Superheat, Reheat, Regeneration; Steam Tables in Use", 3, 12], ["4.11", "Air-Standard Cycles for IC Engines – Otto, Diesel and Dual; Compression Ratio, Cut-off Ratio, Mean", 3, 23], ["4.12", "Gas Turbines – Brayton Cycle, Regeneration, Reheat, Intercooling", 3, 10], ["4.13", "Fuels and Combustion – Solid, Liquid and Gaseous Fuels, Calorific Value, Stoichiometry, Adiabatic Flame", 3, 17], ["4.14", "IC Engines – Working, SI and CI Combustion, Knock, Carburettor and Throttle, Emissions and their Control", 2, 11], ["4.15", "Testing of IC Engines – Indicated and Brake Power, Dynamometers, Efficiencies, Specific Fuel Consumption,", 3, 9], ["4.16", "Renewable Sources of Energy – Solar, Wind, Biomass and Biogas, Tidal, Geothermal, Ocean Thermal,", 2, 6], ["4.17", "Refrigeration – Vapour Compression Cycle, COP, Tonne of Refrigeration, Refrigerants and Ozone, Heat", 3, 22], ["4.18", "Gas Refrigeration (Reverse Brayton / Bell–Coleman) and Other Systems – Absorption, Steam-Jet, Air", 2, 9], ["4.19", "Psychrometry – Moist Air Properties, Psychrometric Chart, Basic Processes, Sensible Heat Factor,", 3, 30]]},{u:'5',icon:'🔥',name:'Unit V – Heat and Mass Transfer',ch:[
+['5.1','Modes of heat transfer and the basic laws',3,13],['5.2','One-dimensional steady conduction',3,23],['5.3','General heat conduction equation',2,4],['5.4','Fins – extended surfaces',3,11],
+['5.5','Unsteady (transient) conduction',2,7],['5.6','Convection basics and dimensionless numbers',3,10],['5.7','Forced convection over a flat plate',3,13],['5.8','Forced convection in pipes',2,4],
+['5.9','Free (natural) convection',2,9],['5.10','Radiation – black and grey bodies',3,28],['5.11','Shape factors and radiation networks',3,14],['5.12','Heat exchangers – types and U',2,8],
+['5.13','LMTD method',3,14],['5.14','Effectiveness–NTU method',3,13],['5.15','Mass transfer basics – Fick\'s law',2,9],['5.16','Convective mass transfer and analogies',3,26]]},{u:'6',icon:'🔬',name:'Unit VI – Materials Science and Metallurgy',ch:[["6.1", "Crystal structure of metals", 2, 8], ["6.2", "Crystal defects and strengthening mechanisms", 3, 17], ["6.3", "Constitution of alloys and phase diagrams", 3, 14], ["6.4", "The iron–iron carbide (Fe–Fe₃C) diagram", 3, 11], ["6.5", "Steels – plain carbon, alloy, stainless and tool steels", 3, 13], ["6.6", "Cast irons", 1, 5], ["6.7", "Diffusion in solids", 2, 2], ["6.8", "Phase transformations – TTT and CCT diagrams, martensite and bainite", 3, 11], ["6.9", "Heat treatment of steels", 3, 11], ["6.10", "Non-ferrous alloys and their heat treatment", 3, 10], ["6.11", "Surface modification technologies", 3, 6], ["6.12", "Powder metallurgy", 3, 5], ["6.13", "Mechanical properties and testing of materials", 3, 17], ["6.14", "Engineering ceramics, glasses and other non-metallic materials", 3, 8], ["6.15", "Engineering and commodity polymers", 3, 11], ["6.16", "Composites", 2, 3], ["6.17", "Conducting, semiconducting and superconducting materials", 2, 5], ["6.18", "Magnetic and dielectric materials", 3, 12], ["6.19", "Nanomaterials", 2, 5]]},{u:'7',icon:'🏭',name:'Unit VII – Production Technology',ch:[["7.1", "Patterns and pattern allowances", 2, 8], ["7.2", "Moulding sand, cores and moulding methods", 3, 12], ["7.3", "Special casting methods", 2, 6], ["7.4", "Solidification, gating and riser design, design of castings", 3, 7], ["7.5", "Casting defects, inspection and melting furnaces", 2, 5], ["7.6", "Hot and cold working, rolling and forging", 3, 12], ["7.7", "Extrusion, drawing, forming defects and remedies", 2, 3], ["7.8", "Sheet metal operations", 3, 10], ["7.9", "Metal joining processes – welding, brazing and soldering", 3, 25], ["7.10", "Weldments – joint types, design, welding metallurgy and defects", 3, 11], ["7.11", "Inspection of castings and welds – non-destructive testing", 1, 2], ["7.12", "Manufacture of thermoplastic and thermosetting products", 1, 2], ["7.13", "Mechanics of metal cutting, chips, tool wear and tool life", 3, 13], ["7.14", "Cutting tool nomenclature, tool materials and machinability", 2, 4], ["7.15", "Centre lathe – parts, work holding, operations and machining time", 3, 10], ["7.16", "Drilling and milling machines – tools, operations and machining time", 3, 16], ["7.17", "Grinding and finishing", 2, 11], ["7.18", "Gear cutting and broaching", 2, 9], ["7.19", "Unconventional (non-traditional) machining processes", 3, 22], ["7.20", "Micro manufacturing", 1, 3], ["7.21", "CNC machine tools", 3, 19], ["7.22", "Manual part programming – turning and machining centres", 2, 10]]},{u:'8',icon:'📏',name:'Unit VIII – Metrology and Quality Control',ch:[["8.1", "Basics of measurement – accuracy, errors and standards", 2, 20], ["8.2", "Limits, fits and tolerances", 3, 7], ["8.3", "Limit gauges, Taylor's principle and slip gauges", 3, 18], ["8.4", "Linear measuring instruments and comparators", 2, 10], ["8.5", "Angular measurement", 2, 13], ["8.6", "Interferometry and laser interferometers", 3, 10], ["8.7", "Form measurement – straightness, flatness, roundness – and GD&T;", 3, 15], ["8.8", "Surface finish – parameters and measurement", 3, 13], ["8.9", "Screw thread and gear measurement", 2, 7], ["8.10", "Coordinate measuring machines and computer-aided inspection", 3, 14], ["8.11", "Machine vision", 2, 8], ["8.12", "Measurement of force, torque and power", 2, 14], ["8.13", "Measurement of flow, pressure and temperature", 3, 24], ["8.14", "Statistical quality control and control charts", 3, 12], ["8.15", "Acceptance sampling", 2, 4], ["8.16", "Reliability", 1, 2], ["8.17", "TQM, quality tools, 5S, Kaizen, Six Sigma and ISO standards", 3, 11]]},{u:'9',icon:'💻',name:'Unit IX – CAD/CAM/CIM and FEA',ch:[["9.1", "Fundamentals of computer graphics", 2, 7], ["9.2", "Geometric modelling – curves, wireframe and surfaces", 2, 7], ["9.3", "Solid modelling – CSG, B-rep, sweeps and parametric features", 1, 3], ["9.4", "Visual realism – hidden surfaces, shading, lighting and rendering", 1, 3], ["9.5", "Assembly of parts, the CAD design process and CAD standards", 3, 14], ["9.6", "Fundamentals of CIM, automation and CAD/CAM integration", 3, 22], ["9.7", "Production planning and control", 2, 12], ["9.8", "Computer aided process planning (CAPP)", 2, 5], ["9.9", "Group technology, part coding, production flow analysis and cellular manufacturing", 2, 15], ["9.10", "Flexible manufacturing systems and automated guided vehicles", 2, 11], ["9.11", "Industrial robotics", 3, 11], ["9.12", "Additive manufacturing", 1, 3], ["9.13", "Just-in-time and lean manufacturing", 2, 11], ["9.14", "Finite element method – basics and one-dimensional problems", 3, 11], ["9.15", "Two-dimensional scalar variable problems", 1, 1], ["9.16", "Two-dimensional vector variable problems – plane stress, plane strain, axisymmetric", 1, 3], ["9.17", "Isoparametric formulation", 1, 5]]},{u:'10',icon:'📈',name:'Unit X – Industrial Engineering and Management',ch:[["10.1", "Productivity, work study and method study", 3, 16], ["10.2", "Work measurement – time study, allowances, work sampling and PMTS", 3, 15], ["10.3", "Plant layout and material handling", 3, 15], ["10.4", "Production planning and control, machine loading, scheduling and sequencing", 2, 5], ["10.5", "Inventory control – costs, EOQ, stock levels and inventory systems", 3, 19], ["10.6", "Quantity discounts, ABC/VED analysis, purchasing and vendor rating", 2, 8], ["10.7", "Operations research and linear programming – formulation and graphical method", 2, 10], ["10.8", "Simplex method", 2, 7], ["10.9", "Transportation problem", 2, 5], ["10.10", "Assignment problem – Hungarian method", 2, 4], ["10.11", "Network analysis – CPM, floats and critical path", 3, 19], ["10.12", "PERT – three time estimates and probability of completion", 2, 3], ["10.13", "Queuing (waiting-line) theory", 2, 5], ["10.14", "Break-even analysis, costing and depreciation", 2, 10], ["10.15", "Management theory, planning and decision making", 2, 6], ["10.16", "Organising and staffing – types of organisation, recruitment and training", 3, 11], ["10.17", "Directing – motivation, leadership and communication; controlling and control techniques", 3, 16], ["10.18", "Industrial safety, accident prevention, safety standards and OSHA", 2, 5]]}];
+const CHS=UNITS.flatMap(u=>u.ch);const unitOf=id=>UNITS.find(u=>u.u==id.split('.')[0]);
+window.CH=window.CH||{};
+const $=s=>document.querySelector(s),app=$('#app'),sel=$('#ch');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let store={};try{store=JSON.parse(localStorage.getItem('hmt5v1')||'{}')}catch(e){}
+store.mcq=store.mcq||{};store.tq=store.tq||{};
+store.ms=store.ms||{};store.st=store.st||{calc:[0,0]};store.days=store.days||[];store.cfg=Object.assign({target:50,units:10,t:0},store.cfg||{});
+let CUR=null;
+const msOf=id=>store.ms[id]||(store.ms[id]={s:[],fb:0,fw:0,ma:[0,0],n:0,k:0,done:0});
+const today=()=>new Date().toISOString().slice(0,10);
+const cloud={ref:null,ready:false,busy:false,dirty:false,timer:null,state:'local'};
+const SYNC={local:['💾','Progress is saved on this device only – use Aa → 💾 Save backup to keep a copy.'],loading:['⏳','Loading your saved progress…'],saving:['☁️','Saving to your account…'],saved:['✅','All progress saved to your account – it will not reset.'],offline:['⚠️','Could not reach your account right now – progress is kept on this device and will sync when it can.']};
+const setSync=st=>{cloud.state=st;const v=SYNC[st];const h=$('#sync');if(h){h.textContent=v[0];h.title=v[1]}document.querySelectorAll('.synctext').forEach(e=>e.textContent=v[0]+' '+v[1])};
+const save=()=>{const d=today();if(!store.days.includes(d))store.days.push(d);try{localStorage.setItem('hmt5v1',JSON.stringify(store))}catch(e){}if(cloud.ready)push()};
+const push=()=>{if(!cloud.ref)return;clearTimeout(cloud.timer);setSync('saving');cloud.timer=setTimeout(async()=>{if(cloud.busy){cloud.dirty=true;return}cloud.busy=true;try{await cloud.ref.set({json:JSON.stringify(store),t:Date.now()});setSync('saved')}catch(e){setSync('offline')}cloud.busy=false;if(cloud.dirty){cloud.dirty=false;push()}},1200)};
+const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort((x,y)=>x>y?1:-1);
+function mergeStore(a,b){const o={mcq:{},tq:{},ms:{}};
+ for(const k of new Set([...Object.keys(a.mcq||{}),...Object.keys(b.mcq||{})]))o.mcq[k]=Math.max(a.mcq?.[k]||0,b.mcq?.[k]||0);
+ for(const k of new Set([...Object.keys(a.tq||{}),...Object.keys(b.tq||{})]))o.tq[k]=uni(a.tq?.[k],b.tq?.[k]);
+ for(const k of new Set([...Object.keys(a.ms||{}),...Object.keys(b.ms||{})])){const x=a.ms?.[k]||{},y=b.ms?.[k]||{},ma=((x.ma||[0,0])[1]>=(y.ma||[0,0])[1]?x.ma:y.ma)||[0,0],big=(x.k||0)>=(y.k||0)?x:y;
+  o.ms[k]={s:uni(x.s,y.s),fb:Math.max(x.fb||0,y.fb||0),fw:Math.max(x.fw||0,y.fw||0),ma:[...ma],n:big.n||x.n||y.n||0,k:big.k||0,done:Math.max(x.done||0,y.done||0)}}
+ const ca=a.st?.calc||[0,0],cb=b.st?.calc||[0,0];o.st={calc:[...(ca[1]>=cb[1]?ca:cb)]};o.days=uni(a.days,b.days);
+ o.qb={};for(const k of new Set([...Object.keys(a.qb||{}),...Object.keys(b.qb||{})])){const x=a.qb?.[k]||{},y=b.qb?.[k]||{},big=(x.ans||0)>=(y.ans||0)?x:y;o.qb[k]={sets:Math.max(x.sets||0,y.sets||0),best:Math.max(x.best||0,y.best||0),ans:big.ans||0,ok:big.ok||0,t:Math.max(x.t||0,y.t||0)}}
+ o.cfg=Object.assign({target:50,units:10,t:0},((a.cfg?.t||0)>=(b.cfg?.t||0)?a.cfg:b.cfg)||{});return o}
+const rerender=()=>{const h=location.hash.slice(1);if(/^ch-/.test(h)){if(CUR&&CH[CUR])msRender(CUR,CH[CUR])}else route()};
+(async()=>{try{if(!window.claude||!claude.use){setSync('local');return}setSync('loading');
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user){setSync('local');return}
+ const uid=await user.id();if(!uid){setSync('local');return}
+ cloud.ref=db.doc('data/users/'+uid+'/progress');const to=setTimeout(()=>{if(!cloud.ready)setSync('offline')},10000);
+ cloud.ref.onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache)return;clearTimeout(to);let remote={};try{remote=snap.exists?JSON.parse(snap.data().json||'{}'):{}}catch(e){}
+   const merged=mergeStore(store,remote),ms=JSON.stringify(merged),changed=ms!==JSON.stringify(mergeStore(store,{})),first=!cloud.ready;
+   Object.assign(store,merged);try{localStorage.setItem('hmt5v1',ms)}catch(e){}cloud.ready=true;
+   if(ms!==JSON.stringify(mergeStore(remote,{})))push();else setSync('saved');if(changed||first)rerender()},
+  ()=>{clearTimeout(to);setSync('offline')})}catch(e){setSync('offline')}})();
+const usel=$('#unit');usel.innerHTML=`<option value="progress">📊 My progress report</option>`+UNITS.map(u=>`<option value="${u.u}">${u.icon} ${esc(u.name)}</option>`).join('');
+const fillSel=u=>{const U=UNITS.find(x=>x.u==u)||UNITS[0];if(u=='progress')return;usel.value=U.u;sel.innerHTML=`<option value="home">🏠 All chapters</option>`+U.ch.map(c=>`<option value="${c[0]}">${c[0]}  ${esc(c[1])}</option>`).join('')+`<option value="bank">📝 Unit question bank (100 practice sets)</option>`};fillSel('1');
+usel.onchange=()=>{if(usel.value=='progress'){location.hash='progress';return}fillSel(usel.value);location.hash='unit-'+usel.value};
+
+/* animation loop */
+let draws=[];const runAll=dt=>{H.step(dt);draws.forEach(f=>{try{f(dt)}catch(e){console.error(e)}})};
+H.kick=()=>{if(reduce)requestAnimationFrame(()=>runAll(0))};
+let last=0;const tick=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!reduce&&!document.hidden)runAll(dt);requestAnimationFrame(tick)};requestAnimationFrame(tick);
+addEventListener('resize',()=>H.kick());
+const mountSim=(el,name)=>{if(!SIMS[name])return;const box=document.createElement('div');box.className='sim';el.appendChild(box);draws.push(SIMS[name](box));H.kick()};
+
+/* ---------- games ---------- */
+const G={};
+G.match=(el,g)=>{const p=g.p,L=shuf(p.map((x,i)=>[x[0],i])),R=shuf(p.map((x,i)=>[x[1],i]));let pick=null,ok=0,miss=0;
+ el.innerHTML=`<div class="cols"><div>${L.map(x=>`<button data-s="l" data-i="${x[1]}">${x[0]}</button>`).join('')}</div><div>${R.map(x=>`<button data-s="r" data-i="${x[1]}">${x[0]}</button>`).join('')}</div></div><div class="msg"></div>`;
+ el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.s=='l'){el.querySelectorAll('[data-s=l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b;return}
+  if(!pick){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return}
+  if(pick.dataset.i==b.dataset.i){[pick,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});pick=null;ok++}else{miss++;b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),500)}
+  el.querySelector('.msg').textContent=ok==p.length?`🎉 All matched with ${miss} mistake${miss==1?'':'s'}!`:`Matched ${ok} of ${p.length}`}};
+G.sort=(el,g)=>{let items=shuf(g.i),cur=null,ok=0;
+ const draw=()=>{el.innerHTML=`<p class="gl">Tap an item, then tap the box it belongs in.</p><div class="opts">${items.map((x,i)=>x.done?'':`<button data-i="${i}">${x[0]}</button>`).join('')}</div><div class="bk">${g.b.map((b,j)=>`<div data-b="${j}" role="button" tabindex="0"><b>${b}</b>${items.filter(x=>x.done&&x[1]==j).map(x=>`<span class="chip">${x[0]}</span>`).join('')}</div>`).join('')}</div><div class="msg">${ok==items.length?'🎉 Perfect sorting!':''}</div>`};
+ draw();el.onclick=e=>{const b=e.target.closest('button[data-i]'),bx=e.target.closest('[data-b]');
+  if(b){cur=+b.dataset.i;el.querySelectorAll('button[data-i]').forEach(x=>x.classList.toggle('sel',x==b));return}
+  if(bx&&cur!=null){if(items[cur][1]==+bx.dataset.b){items[cur].done=1;ok++;cur=null;draw()}else{bx.classList.add('shake');bx.style.borderColor='var(--hot)';setTimeout(()=>{bx.classList.remove('shake');bx.style.borderColor=''},500)}}}};
+G.tf=(el,g)=>{let q=shuf(g.i),i=0,sc=0,tm=null,left=15;
+ const end=()=>{clearInterval(tm);el.innerHTML=`<div class="score">Score: ${sc} / ${q.length} ${sc==q.length?'🏆':''}</div><button>Play again</button>`;el.querySelector('button').onclick=()=>{q=shuf(g.i);i=0;sc=0;show()}};
+ const ans=v=>{clearInterval(tm);const it=q[i],r=v===it[1];if(r)sc++;el.querySelector('.res').innerHTML=`<b style="color:${r?'var(--ok)':'var(--hot)'}">${v===null?'⏰ Time up!':r?'✔ Right!':'✗ Oops!'}</b> It is <b>${it[1]?'TRUE':'A TRAP (false)'}</b>. ${it[2]||''}<br><button class="nx">Next ›</button>`;
+  el.querySelectorAll('.tfb').forEach(b=>b.disabled=true);el.querySelector('.nx').onclick=()=>{i++;i<q.length?show():end()}};
+ const show=()=>{left=15;el.innerHTML=`<div class="gl">Question ${i+1} of ${q.length} · score ${sc}</div><div class="timer"><i style="width:100%"></i></div><div class="tfq">${q[i][0]}</div><div class="opts"><button class="tfb" data-v="1">✔ True</button><button class="tfb" data-v="0">✗ Trap</button></div><div class="res msg"></div>`;
+  el.querySelectorAll('.tfb').forEach(b=>b.onclick=()=>ans(b.dataset.v=='1'));clearInterval(tm);tm=setInterval(()=>{if(!el.isConnected){clearInterval(tm);return}left-=.2;const t=el.querySelector('.timer i');if(t)t.style.width=left/15*100+'%';if(left<=0)ans(null)},200)};
+ el.innerHTML=`<p class="gl">Truth or trap? 15 seconds each.</p><button>▶ Start</button>`;el.querySelector('button').onclick=show};
+const R=(a,b,s=1)=>{const n=Math.round((b-a)/s);return +(a+s*Math.floor(Math.random()*(n+1))).toFixed(6)};
+G.calc=(el,g)=>{let cur,streak=0;
+ const show=()=>{cur=g.gen(R);el.innerHTML=`<div class="calcq">${cur.q}</div><div class="calc"><input inputmode="decimal" aria-label="Your answer"> <b>${cur.u||''}</b> <button class="ck">Check</button> <button class="nw">New one</button></div><div class="msg"></div><div class="res"></div>`;
+  const inp=el.querySelector('input');el.querySelector('.ck').onclick=chk;el.querySelector('.nw').onclick=show;inp.onkeydown=e=>{if(e.key=='Enter')chk()}};
+ const chk=()=>{const v=parseFloat(el.querySelector('input').value.replace(/,/g,''));if(isNaN(v))return;const ok=Math.abs(v-cur.a)<=Math.abs(cur.a)*.03+1e-9;streak=ok?streak+1:0;store.st.calc[1]++;if(ok){store.st.calc[0]++;if(CUR)msOf(CUR).fw++}save();if(CUR&&CH[CUR])msRender(CUR,CH[CUR]);
+  el.querySelector('.msg').innerHTML=ok?`✔ Correct! Streak: ${streak} 🔥`:`✗ Not quite. Answer: <b>${H.fmt(cur.a)} ${cur.u||''}</b>`;el.querySelector('.res').innerHTML=`<div class="out">${cur.s}</div>${cur.hk?`<div class="hack">${cur.hk}</div>`:''}`};
+ show()};
+G.order=(el,g)=>{let pool,n;const show=()=>{pool=shuf(g.i.map((s,i)=>[s,i]));n=0;draw()};
+ const draw=()=>{el.innerHTML=`<p class="gl">Tap the steps in the right order.</p><ol>${g.i.slice(0,n).map(s=>`<li>${s}</li>`).join('')}</ol><div class="opts">${pool.map(p=>`<button data-i="${p[1]}" ${p[1]<n?'hidden':''}>${p[0]}</button>`).join('')}</div><div class="msg">${n==g.i.length?'🎉 Perfect order!':''}</div>${n==g.i.length?'<button class="ag">Play again</button>':''}`;const ag=el.querySelector('.ag');if(ag)ag.onclick=show};
+ el.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;if(+b.dataset.i==n){n++;draw()}else{b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),500)}};show()};
+const gameBox=(host,g)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<h3>${g.t}</h3><div></div>`;host.appendChild(d);try{G[g.g](d.lastChild,g)}catch(e){console.error(e)}};
+
+/* ---------- views ---------- */
+const subnav=html=>$('#sub').innerHTML=html;
+function home(only){
+ CUR=null;draws=[];subnav(`<a href="#progress">📊 My progress</a>`+UNITS.map(u=>`<a href="#unit-${u.u}">${u.icon} ${esc(u.name.split(' – ')[0])}</a>`).join(''));if(only)fillSel(only);sel.value='home';document.title='TNPSC 399 Mechanical – Play and Learn';
+ const list=only?UNITS.filter(u=>u.u==only):UNITS;
+ app.innerHTML=`<section class="hero"><div class="w"><h1>TNPSC 399 Mechanical, the fun way ⚙️🔥</h1>
+ <p style="font-size:19px">Pick a unit and a chapter from the menus at the top. Every chapter has moving pictures you can control, a <b>Formula bank</b> to memorise every formula, a <b>Formula workout</b> to practise each one, a game after every topic, <b>every past TNPSC question solved</b> with a quick hack, and <b>50 MCQs</b>.</p></div></section>`+(only?'':progressTeaser())+
+ list.map(U=>`<section class="sec"><div class="w"><h2>${U.icon} ${esc(U.name)}</h2><p>★★★ = asked a lot, study fully. "Asked N×" = past TNPSC questions solved inside. Green bar = lesson milestones done. Progress is saved to your account.</p><div class="cards">${U.ch.map(c=>{const b=store.mcq[c[0]]||0,m=store.ms[c[0]],p=m&&m.n?Math.round(m.k/m.n*100):0;return `<a class="cc" href="#ch-${c[0].replace('.','-')}"><span class="kick">Lesson ${c[0]} · ${'★'.repeat(c[2])} · asked ${c[3]}×</span><b>${esc(c[1])}${p==100?'<span class="badge">✓ Done</span>':''}</b><div class="meter"><i style="width:${p}%"></i></div><small>Milestones ${p}% · MCQ best ${b}/50</small></a>`}).join('')}${(()=>{const q=(store.qb||{})[U.u]||{sets:0,ans:0,ok:0};return `<a class="cc" href="#bank-${U.u}" style="border:3px dashed var(--hot)"><span class="kick">End of unit · practice</span><b>📝 ${esc(U.name.split(' – ')[0])} question bank</b><div class="meter"><i style="width:${Math.min(100,q.sets)}%"></i></div><small>${q.sets}/100 sets · ${q.ans?Math.round(q.ok/q.ans*100)+'% right':'not started'}</small></a>`})()}</div></div></section>`).join('');
+ const t=$('#cfgT'),u=$('#cfgU');const upd=()=>{store.cfg.target=Math.min(95,Math.max(20,+t.value||50));store.cfg.units=Math.min(20,Math.max(UNITS.length,+u.value||10));store.cfg.t=Date.now();save();const o=$('#report');o.outerHTML=report();home.wire&&home.wire()};
+ home.wire=wireCfg;home.wire();
+ if(location.hash=='#report'){const r=$('#report');if(r){r.scrollIntoView();return}}
+ scrollTo(0,0)}
+
+function msItems(id,c){const m=msOf(id),FX=fxOf(c),WK=wkOf(c,FX),it=[];
+ c.secs.forEach((s,i)=>it.push({l:`📖 Read topic ${i+1}: ${esc(strip(s.n||s.h))}`,ok:m.s.includes(i),go:'s'+i}));
+ if(FX.length)it.push({l:`🧠 Revise the formula bank (${FX.length} formulas)`,ok:!!m.fb,go:'fbank'});
+ if(WK.length)it.push({l:`💪 Get 5 formula calculations right (${Math.min(5,m.fw)}/5)`,ok:m.fw>=5,go:'fwork'});
+ if(c.tq.length){const need=Math.ceil(c.tq.length*.8),have=(store.tq[id]||[]).length;it.push({l:`📝 Study the past TNPSC questions – open ${need} solutions (${Math.min(have,need)}/${need})`,ok:have>=need,go:'tnpsc'})}
+ const b=store.mcq[id]||0;it.push({l:`✅ Finish all 50 MCQs with 30 or more right (best ${b}/50)`,ok:b>=30,go:'mcq'});return it}
+function msRender(id,c){if(!$('#ms'))return;const it=msItems(id,c),m=msOf(id),k=it.filter(x=>x.ok).length,n=it.length,was=m.k==m.n&&m.n>0;m.n=n;m.k=k;
+ if(k==n&&!m.done){m.done=Date.now()}
+ const pct=Math.round(k/n*100);$('#ms .msbar i').style.width=pct+'%';
+ $('#ms .mstat').innerHTML=k==n?`🏆 Lesson completed! All ${n} milestones done.`:`${k} of ${n} milestones done (${pct}%).`;
+ $('#ms .msl').innerHTML=it.map(x=>`<li class="${x.ok?'ok':''}"><a href="#${x.go}" data-go="${x.go}"><span class="tick">${x.ok?'✓':''}</span><span>${x.l}</span></a></li>`).join('');
+ const nv=$('#msnav');if(nv)nv.textContent=k==n?'🏆 Completed':`🏁 ${pct}% done`;
+ app.querySelectorAll('.mk').forEach(b=>{const on=b.dataset.fb?!!m.fb:m.s.includes(+b.dataset.s);b.classList.toggle('on',on);b.textContent=on?(b.dataset.fb?'✔ Formulas revised (tap to undo)':'✔ Topic completed (tap to undo)'):(b.dataset.fb?'☐ I have revised these formulas':'☐ Mark this topic as completed')});
+ if(k==n&&!was&&m.n){save();const t=$('#ms .mstat');t.classList.add('shake')}else save()}
+$('#app')&&($('#app').addEventListener('click',e=>{const a=e.target.closest('.msl [data-go]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+const Phi=z=>{const t=1/(1+.3275911*Math.abs(z)/Math.SQRT2),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return .5*(1+(z<0?-y:y))};
+function stats(){const cfg=store.cfg,U=UNITS.map(u=>{let W=0,K=0,P=0,done=0,ans=0,ok=0;
+  u.ch.forEach(c=>{const m=store.ms[c[0]],f=m&&m.n?m.k/m.n:0,acc=m&&m.ma&&m.ma[1]>=10?m.ma[0]/m.ma[1]:null,w=1+c[3],k=acc!=null?.6*acc+.4*(.25+.6*f):.25+.55*f;W+=w;K+=w*k;P+=f;if(m&&m.n&&m.k==m.n)done++;if(m&&m.ma){ans+=m.ma[1];ok+=m.ma[0]}});{const q=(store.qb||{})[u.u];if(q){ans+=q.ans||0;ok+=q.ok||0}}
+  return {u,know:K/W,prog:P/u.ch.length,done,n:u.ch.length,ans,ok}});
+ const tot=Math.max(+cfg.units||10,UNITS.length),pred=(U.reduce((a,x)=>a+x.know,0)+(tot-UNITS.length)*.25)/tot,predSite=U.reduce((a,x)=>a+x.know,0)/U.length;
+ const ans=U.reduce((a,x)=>a+x.ans,0),ok=U.reduce((a,x)=>a+x.ok,0),cc=store.st.calc,nA=ans+cc[1],sig=.03+.12/Math.sqrt(1+nA/50);
+ const chance=Phi((pred-cfg.target/100)/sig),chanceSite=Phi((predSite-cfg.target/100)/sig);
+ const all=UNITS.flatMap(u=>u.ch),fdone=all.filter(c=>{const m=store.ms[c[0]];return m&&m.n&&m.k==m.n}).length;
+ const prog=(U.reduce((a,x)=>a+x.prog*x.n,0))/all.length*UNITS.length/tot;
+ return {U,tot,pred,predSite,chance,chanceSite,ans,ok,cc,fdone,all,prog}}
+function report(){const S=stats(),cfg=store.cfg,pc=x=>Math.round(x*100)+'%';
+ const verdict=S.chance>=.8?'🟢 You are on track – keep revising and taking the MCQs.':S.chance>=.5?'🟡 Getting there – finish more lessons and push your MCQ accuracy up.':S.chance>=.2?'🟠 Lots still to cover – complete one lesson a day and test yourself.':'🔴 Most of the syllabus is still ahead. Every lesson you complete raises this number.';
+ const todo=S.all.map(c=>({c,m:store.ms[c[0]]})).filter(x=>!(x.m&&x.m.n&&x.m.k==x.m.n)).sort((a,b)=>(b.c[3]+b.c[2]*3)-(a.c[3]+a.c[2]*3)).slice(0,5);
+ const weak=S.all.map(c=>({c,m:store.ms[c[0]]})).filter(x=>x.m&&x.m.ma&&x.m.ma[1]>=10&&x.m.ma[0]/x.m.ma[1]<.5).slice(0,5);
+ const days=store.days.length,wk=store.days.filter(d=>(Date.now()-new Date(d))/864e5<7).length;
+ return `<section class="sec" id="report"><div class="w"><h2>📊 My progress report</h2><p class="synctext"></p>
+ <div class="gauge"><div><div class="big">${pc(S.chance)}</div><small><b>chance to pass</b></small></div><div style="flex:1;min-width:220px"><p><b>Predicted score in the subject paper: ${pc(S.pred)}</b> (your target: ${cfg.target}%)</p><p>${verdict}</p><p style="color:var(--soft)">On the ${UNITS.length} units in this website only: predicted ${pc(S.predSite)}, chance ${pc(S.chanceSite)}.</p></div></div>
+ <div class="rep"><div class="tile"><div class="v">${pc(S.prog)}</div><small>Whole syllabus done (${S.tot} units)</small></div><div class="tile"><div class="v">${S.fdone}/${S.all.length}</div><small>Lessons completed</small></div><div class="tile"><div class="v">${S.ans?pc(S.ok/S.ans):'–'}</div><small>MCQ accuracy (${S.ans} answered)</small></div><div class="tile"><div class="v">${S.cc[1]?pc(S.cc[0]/S.cc[1]):'–'}</div><small>Formula calculations right (${S.cc[1]} tried)</small></div><div class="tile"><div class="v">${days}</div><small>Days studied (${wk} this week)</small></div></div>
+ <h3>Progress by unit</h3>${S.U.map(x=>`<div class="ubar"><span>${x.u.icon} ${esc(x.u.name.split(' – ')[0])} <small>(${x.done}/${x.n} lessons)</small></span><div class="meter"><i style="width:${Math.round(x.prog*100)}%"></i></div><b>${pc(x.prog)}</b></div>`).join('')}${S.tot>UNITS.length?`<div class="ubar"><span>📦 ${S.tot-UNITS.length} units not added yet</span><div class="meter"><i style="width:0"></i></div><b>0%</b></div>`:''}
+ ${todo.length?`<h3>🎯 Do these next (asked most in past papers)</h3><div class="cards">${todo.map(x=>`<a class="cc" href="#ch-${x.c[0].replace('.','-')}"><span class="kick">Lesson ${x.c[0]} · asked ${x.c[3]}×</span><b>${esc(x.c[1])}</b><div class="meter"><i style="width:${x.m&&x.m.n?Math.round(x.m.k/x.m.n*100):0}%"></i></div></a>`).join('')}</div>`:''}
+ ${weak.length?`<h3>🩹 Weak spots (MCQ accuracy below 50%)</h3><ul>${weak.map(x=>`<li><a href="#ch-${x.c[0].replace('.','-')}">${x.c[0]} ${esc(x.c[1])}</a> – ${pc(x.m.ma[0]/x.m.ma[1])} right</li>`).join('')}</ul>`:''}
+ <details style="margin-top:14px"><summary><b>⚙️ Settings and how the chance is worked out</b></summary><div class="cfg" style="margin:10px 0"><label>Target score % <input type="number" id="cfgT" min="20" max="95" value="${cfg.target}"></label><label>Units in the full syllabus <input type="number" id="cfgU" min="${UNITS.length}" max="20" value="${S.tot}"></label></div>
+ <ul><li>Each lesson gets a <b>knowledge score</b>: from its milestones (reading, formulas, past questions) and, once you answer 10+ of its MCQs, mostly from your real MCQ accuracy.</li><li>Lessons asked more often in past papers count more.</li><li>Units not added yet, or lessons not studied, count as guessing (25% on 4-option questions).</li><li>The more questions you answer, the more certain the estimate; with few answers it stays cautious.</li><li>This is a study guide estimate, not an official result. Set the target to the cut-off you are aiming for.</li></ul></details></div></section>`}
+function wireCfg(){const t2=$('#cfgT'),u2=$('#cfgU');if(t2){t2.onchange=()=>{store.cfg.target=Math.min(95,Math.max(20,+t2.value||50));store.cfg.t=Date.now();save();try{$('#report').outerHTML=report()}catch(e){};wireCfg();if(location.hash=='#progress'){const d=$('#report details');if(d)d.open=true}};u2.onchange=()=>{store.cfg.units=Math.min(20,Math.max(UNITS.length,+u2.value||10));store.cfg.t=Date.now();save();try{$('#report').outerHTML=report()}catch(e){};wireCfg();if(location.hash=='#progress'){const d=$('#report details');if(d)d.open=true}}}setSync(cloud.state)}
+function progressTeaser(){const S=stats(),pc=x=>Math.round(x*100)+'%';return `<section class="sec"><div class="w"><a class="cc" href="#progress" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div><div style="font:700 40px Fredoka,sans-serif;line-height:1">${pc(S.chance)}</div><small><b>chance to pass</b></small></div><div style="flex:1;min-width:200px"><b>📊 My progress report</b><div class="meter"><i style="width:${Math.round(S.prog*100)}%"></i></div><small>${S.fdone}/${S.all.length} lessons completed · syllabus ${pc(S.prog)} done · tap to open the full report</small></div></a></div></section>`}
+function progressPage(){CUR=null;draws=[];usel.value='progress';sel.innerHTML='<option value="home">🏠 All chapters</option>';sel.value='home';document.title='My progress – TNPSC 399';
+ subnav(`<a href="#home">🏠 Home</a>`+UNITS.map(u=>`<a href="#unit-${u.u}">${u.icon} ${esc(u.name.split(' – ')[0])}</a>`).join(''));
+ app.innerHTML=report()+lessonTable();wireCfg();const dd=$('#report details');if(dd)dd.open=true;scrollTo(0,0)}
+function lessonTable(){return `<section class="sec"><div class="w"><h2>📋 Every lesson at a glance</h2>${UNITS.map(U=>`<details ${U.ch.some(c=>store.ms[c[0]])?'open':''}><summary><b>${U.icon} ${esc(U.name)}</b></summary><div class="scroll"><table class="fcard" style="width:100%;margin:8px 0"><tr><td>Lesson</td><td>Milestones</td><td>MCQ best</td><td>Accuracy</td></tr>${U.ch.map(c=>{const m=store.ms[c[0]],p=m&&m.n?Math.round(m.k/m.n*100):0,acc=m&&m.ma&&m.ma[1]?Math.round(m.ma[0]/m.ma[1]*100)+'%':'–';return `<tr><td><a href="#ch-${c[0].replace('.','-')}">${c[0]} ${esc(c[1])}</a></td><td>${p==100?'🏆 ':''}${p}%</td><td>${store.mcq[c[0]]||0}/50</td><td>${acc}</td></tr>`}).join('')}</table></div></details>`).join('')}</div></section>`}
+function load(id){return new Promise((ok,no)=>{if(CH[id])return ok();const s=document.createElement('script');s.src='data/'+id.replace('.','-')+'.js';s.onload=()=>CH[id]?ok():no();s.onerror=no;document.head.appendChild(s)})}
+
+async function chapter(id,anchor){
+ const meta=CHS.find(c=>c[0]==id);if(!meta)return home();fillSel(id.split('.')[0]);sel.value=id;draws=[];
+ app.innerHTML=`<div class="loading">Loading lesson ${id}…</div>`;
+ try{await load(id)}catch(e){app.innerHTML=`<div class="loading">Lesson ${id} is not ready yet. Please pick another chapter.</div>`;subnav('');return}
+ CUR=id;const c=CH[id];document.title=`${id} ${meta[1]} – ${unitOf(id).name.split(' – ')[0]}`;const FX=fxOf(c),WK=wkOf(c,FX);
+ const nav=`<a href="#ms" data-go="ms" id="msnav">🏁 Milestones</a>`+c.secs.map((s,i)=>`<a href="#s${i}" data-go="s${i}">${i+1}. ${esc(s.n||s.h.replace(/<[^>]+>/g,''))}</a>`).join('')+(FX.length?`<a href="#fbank" data-go="fbank">🧠 Formula bank (${FX.length})</a>`:'')+(WK.length?`<a href="#fwork" data-go="fwork">💪 Formula workout</a>`:'')+`<a href="#tnpsc" data-go="tnpsc">📝 TNPSC Qs (${c.tq.length})</a><a href="#mcq" data-go="mcq">✅ 50 MCQs</a><a href="#ai" data-go="ai">🤖 Explain with AI</a><a href="#bank-${id.split('.')[0]}">📝 Unit question bank</a>`;subnav(nav);
+ app.innerHTML=`<section class="hero"><div class="w"><div class="kick">Lesson ${id} · ${'★'.repeat(meta[2])} · asked ${meta[3]} times in past papers</div><h1>${esc(meta[1])}</h1><div style="font-size:18px">${c.story}</div><div id="heroSim"></div></div></section>`+`<section class="sec" id="ms"><div class="w"><h2>🏁 Lesson milestones</h2><p>Tick off each step. When every milestone is green, the lesson is <b>completed</b> and your progress report is updated.</p><div class="msbar"><i></i></div><p class="mstat" style="font-weight:800"></p><ul class="msl"></ul><p class="synctext"></p></div></section>`+
+ c.secs.map((s,i)=>`<section class="sec" id="s${i}"><div class="w"><h2>${i+1}. ${s.h}</h2><div class="body">${s.html||''}</div><div class="fx grid"></div><div class="sx"></div>${s.kid?`<div class="kid">${s.kid}</div>`:''}<div class="gx"></div><div class="aix"><div class="aibox"><h3 style="margin:0 0 4px">🤖 AI teacher for this topic</h3><p style="margin:0;font-size:15px;color:var(--soft)">Didn't get it? Let the AI explain this topic like teaching a kid – examples, formulas, exam traps.</p><div class="aibx"></div></div></div><button class="mk" data-s="${i}"></button></div></section>`).join('')+
+ (FX.length?`<section class="sec" id="fbank"><div class="w"><h2>🧠 Formula bank – learn every formula</h2><p>Every formula of this lesson on its own card, with a memory trick. Press <b>Hide formulas</b> to test yourself: say the formula aloud, then tap the card to check. Or play the flashcard drill.</p><div class="row filt"><button id="fhide">🙈 Hide formulas (test me)</button><button id="fflash">🃏 Flashcard drill</button></div><div id="fdrill"></div><div class="fbank" id="fcards"></div><button class="mk" data-fb="1"></button></div></section>`:'')+(WK.length?`<section class="sec" id="fwork"><div class="w"><h2>💪 Formula workout – one drill per formula</h2><p>Each box gives you fresh numbers every time. Type your answer, press Check, and see the split calculation and a speed hack. Answers within 3% count as right.</p><div class="row filt"><button id="fmix">🎲 Mixed workout (random formula)</button></div><div id="fmixbox"></div><div class="fwork" id="fworks"></div></div></section>`:'')+`<section class="sec" id="tnpsc"><div class="w"><h2>📝 Every TNPSC question, solved</h2><p>Green badge = code-399 papers (2024–2026). Purple badge = older TNPSC mechanical papers. Try each one first, then open the solution.</p><div class="filt"><button class="on" data-f="all">All</button><button data-f="new">Code-399 papers</button><button data-f="old">Older papers</button></div><div id="tqs"></div></div></section>`+
+ `<section class="sec" id="mcq"><div class="w"><h2>✅ 50 MCQs</h2><p>Tap an answer to see if you're right and why. Your best score is saved in this browser.</p><div class="score" id="msc"></div><div class="pg" id="mpg"></div><div id="mqs"></div><button id="mrs">↺ Start again</button></div></section>`+
+ `<section class="sec" id="ai"><div class="w"><h2>🤖 Explain this lesson with AI</h2><div class="aibox"><p style="margin:0">Tap the button and the AI teacher explains this whole lesson in simple words – like teaching a kid – with everyday examples, every formula and what each letter means, the exam traps, and a quick recap. Then ask it anything you didn't get.</p>
+ <div id="aiL"></div></div></div></section>`+`<div class="w foot">${prevNext(id)}</div><div class="w" style="text-align:center;margin-bottom:24px"><a href="#bank-${id.split('.')[0]}"><button>📝 Practise the whole ${esc(unitOf(id).name.split(' – ')[0])} – question bank</button></a></div>`;
+ if(c.sim)mountSim($('#heroSim'),c.sim);
+ c.secs.forEach((s,i)=>{const root=$('#s'+i);
+  if(s.f)root.querySelector('.fx').innerHTML=s.f.map(fc).join('');
+  (Array.isArray(s.sim)?s.sim:s.sim?[s.sim]:[]).forEach(n=>mountSim(root.querySelector('.sx'),n));
+  (Array.isArray(s.game)?s.game:s.game?[s.game]:[]).forEach(g=>gameBox(root.querySelector('.gx'),g))});
+ fbank(FX);fwork(WK);tnpsc(id,c);mcq(id,c,FX);aiTeach(id,c,meta,FX);
+ app.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const m=msOf(id);if(b.dataset.fb)m.fb=m.fb?0:1;else{const i=+b.dataset.s;m.s=m.s.includes(i)?m.s.filter(x=>x!=i):[...m.s,i].sort((a,b)=>a-b)}save();msRender(id,c)});
+ msRender(id,c);setSync(cloud.state);
+ if(anchor){const a=document.getElementById(anchor);if(a)a.scrollIntoView()}else scrollTo(0,0);
+}
+const prevNext=id=>{const i=CHS.findIndex(c=>c[0]==id),p=CHS[i-1],n=CHS[i+1];return (p?`<a href="#ch-${p[0].replace('.','-')}"><button>‹ ${p[0]} ${esc(p[1])}</button></a>`:'<span></span>')+(n?`<a href="#ch-${n[0].replace('.','-')}"><button>${n[0]} ${esc(n[1])} ›</button></a>`:'')};
+const fc=f=>`<div class="card fcard"><div class="f">${f.f}</div>${f.p?`<table>${f.p.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]||''}</td></tr>`).join('')}</table>`:''}${f.w?`<div class="why"><p><b>Why does it work?</b></p><ol>${f.w.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}${f.k?`<p class="why">🧒 ${f.k}</p>`:''}</div>`;
+
+const strip=h=>String(h||'').replace(/<[^>]+>/g,'');
+function fxOf(c){if(c.fx)return c.fx;const o=[];c.secs.forEach(s=>(s.f||[]).forEach(f=>o.push({n:strip(s.n||s.h),f:f.f,p:f.p,m:f.k,w:f.w})));return o}
+function wkOf(c,FX){const o=FX.filter(f=>f.gen).map(f=>({n:f.n,f:f.f,gen:f.gen}));if(!c.fx)c.secs.forEach(s=>(Array.isArray(s.game)?s.game:s.game?[s.game]:[]).forEach(g=>{if(g.g=='calc')o.push({n:strip(g.t).replace(/^Quick calc:\s*/i,''),gen:g.gen})}));return o}
+function fbank(FX){if(!FX.length)return;
+ $('#fcards').innerHTML=FX.map((f,i)=>`<div class="card fc" data-i="${i}"><span class="fn">${i+1}</span><h3>${f.n}</h3><div class="f fbig" title="Tap to show">${f.f}</div>${f.p?`<table class="sym">${f.p.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]||''}</td></tr>`).join('')}</table>`:''}${f.m?`<p class="mem">🧠 <b>Remember:</b> ${f.m}</p>`:''}${f.u?`<p class="use">🛠️ <b>Use it when:</b> ${f.u}</p>`:''}${f.w?`<details><summary>Why does it work?</summary><ol>${f.w.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''}</div>`).join('');
+ let hid=false;$('#fhide').onclick=()=>{hid=!hid;$('#fcards').classList.toggle('hid',hid);$('#fhide').textContent=hid?'👀 Show all formulas':'🙈 Hide formulas (test me)';$('#fcards').querySelectorAll('.fbig').forEach(x=>x.classList.remove('open'))};
+ $('#fcards').onclick=e=>{const b=e.target.closest('.fbig');if(b)b.classList.add('open')};
+ $('#fflash').onclick=()=>{let order=shuf(FX.map((_,i)=>i)),k=0,ok=0,no=0;const box=$('#fdrill');
+  const show=()=>{if(k>=order.length){box.innerHTML=`<div class="card flash"><div class="score">Done! Knew ${ok}, practise ${no} again 💪</div><button id="fagain">Play again</button></div>`;box.querySelector('#fagain').onclick=$('#fflash').onclick;return}
+   const f=FX[order[k]];box.innerHTML=`<div class="card flash"><div class="gl">Card ${k+1} of ${order.length} · knew ${ok}</div><h3>${f.n}</h3><p>Say the formula aloud, then flip.</p><div class="f fbig hidden">${f.f}</div>${f.m?`<p class="mem hidden">🧠 ${f.m}</p>`:''}<div class="row"><button class="flip">🔄 Flip</button></div></div>`;
+   box.querySelector('.flip').onclick=()=>{box.querySelectorAll('.hidden').forEach(x=>x.classList.remove('hidden'));box.querySelector('.row').innerHTML='<button class="yes">✔ I knew it</button><button class="nope">✗ Not yet</button>';box.querySelector('.yes').onclick=()=>{ok++;k++;show()};box.querySelector('.nope').onclick=()=>{no++;order.push(order[k]);k++;show()}}};
+  show();box.scrollIntoView({block:'nearest'})}}
+function fwork(WK){if(!WK.length)return;const host=$('#fworks');host.innerHTML='';
+ WK.forEach((w,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<h3>${i+1}. ${w.n}</h3>${w.f?`<div class="fsmall">${w.f}</div>`:''}<div></div>`;host.appendChild(d);try{G.calc(d.lastChild,w)}catch(e){console.error(e)}});
+ $('#fmix').onclick=()=>{const w=WK[Math.random()*WK.length|0],b=$('#fmixbox');b.innerHTML=`<div class="game"><h3>Mixed: ${w.n}</h3><div></div></div>`;G.calc(b.querySelector('.game').lastChild,w)}}
+
+function tnpsc(id,c){
+ const done=new Set(store.tq[id]||[]);let filt='all';
+ const card=(q,i)=>{const old=!/(Oct|Nov)-2024|Aug-2025|Mar-2026|Sep-2026/.test(q.s);if(filt=='new'&&old||filt=='old'&&!old)return '';
+  return `<div class="card tq" data-i="${i}"><span class="src ${old?'old':''}">${esc(q.s)}${done.has(i)?' ✔':''}</span><div class="qq">${q.q}</div>${q.o?`<div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">(${'ABCD'[j]}) ${o}</button>`).join('')}</div>`:''}<button class="show" style="margin-top:8px">💡 Show solution</button>
+  <div class="sol"><div class="ans">✔ Answer: ${q.o?`(${'ABCD'[q.a]}) ${q.o[q.a]}`:q.ans}</div>${q.d?D(q.d[0],q.d[1]):''}${q.note?`<p class="why">📌 ${q.note}</p>`:''}${q.st?`<ol>${q.st.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}${q.hk?`<div class="hack">${q.hk}</div>`:''}</div></div>`};
+ const draw=()=>{$('#tqs').innerHTML=c.tq.map(card).join('')};draw();
+ $('#tnpsc .filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;$('#tnpsc .filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));draw()};
+ $('#tqs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cd=b.closest('.tq'),i=+cd.dataset.i,q=c.tq[i];
+  if(b.dataset.j!=null&&!cd.dataset.a){cd.dataset.a=1;cd.querySelectorAll('[data-j]').forEach(x=>{if(+x.dataset.j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('no')})}
+  if(q.o)cd.querySelectorAll('[data-j]').forEach(x=>{if(+x.dataset.j==q.a)x.classList.add('ok')});cd.dataset.a=1;cd.querySelector('.sol').classList.add('show');cd.querySelector('.show').hidden=true;done.add(i);store.tq[id]=[...done];save();msRender(id,c)}}
+
+function genMcq(c,FX,cap,noCalc){
+ const base=c.mcq.slice(0,cap),pool=[...new Set(FX.concat(...Object.values(CH).map(fxOf)).map(f=>f.f))];
+ for(const f of shuf(FX)){if(base.length>=cap)break;const wrong=shuf(pool.filter(x=>x!==f.f)).slice(0,3);if(wrong.length<3)break;base.push([`Formula check: which is the correct formula for <b>${f.n}</b>?`,[f.f,...wrong].join('|'),0,`${f.f}${f.m?' – '+strip(f.m):''}`])}
+ for(const f of shuf(FX.filter(f=>f.p&&f.p.some(r=>r[2]&&r[2]!='–')))){if(base.length>=cap)break;const r=shuf(f.p.filter(r=>r[2]&&r[2]!='–'))[0],units=[...new Set(FX.flatMap(g=>(g.p||[]).map(x=>x[2])).filter(u=>u&&u!='–'&&u!==r[2]))];if(units.length<3)continue;base.push([`Unit check: in <b>${f.n}</b>, what is the SI unit of ${r[0]} (${r[1]})?`,[r[2],...shuf(units).slice(0,3)].join('|'),0,`${r[0]} is measured in ${r[2]}.`])}
+ const seen=new Set(base.map(m=>m[0])),push=m=>{if(base.length<cap&&!seen.has(m[0])){seen.add(m[0]);base.push(m)}};
+ const games=(c.secs||[]).flatMap(s=>s.game?[].concat(s.game):[]);
+ for(const g of games.filter(g=>g.g=='match')){const rs=g.p.map(p=>p[1]);for(const p of g.p){const w=shuf(rs.filter(x=>x!==p[1])).slice(0,3);if(w.length<3)continue;push([`Match it: <b>${p[0]}</b> goes with…`,[p[1],...w].join('|'),0,`${strip(p[0])} → ${strip(p[1])}.`])}}
+ for(const g of games.filter(g=>g.g=='tf'))for(const t of g.i)push([`True or false: ${t[0]}`,'True|False',t[1]?0:1,`${t[1]?'True':'False'} – ${t[2]}`]);
+ for(const g of games.filter(g=>g.g=='sort'))for(const t of g.i)if(g.b.length>=2)push([`Sort it: <b>${t[0]}</b> belongs to…`,g.b.join('|'),t[1],`${strip(t[0])} → ${strip(g.b[t[1]])}.`]);
+ for(const g of games.filter(g=>g.g=='match')){const ls=g.p.map(p=>p[0]);for(const p of g.p){const w=shuf(ls.filter(x=>x!==p[0])).slice(0,3);if(w.length<3)continue;push([`Which one goes with <b>${p[1]}</b>?`,[p[0],...w].join('|'),0,`${strip(p[1])} ↔ ${strip(p[0])}.`])}}
+ {const sh=t=>strip(t).length<=70;const pool=c.tq.filter(q=>!q.o&&q.ans&&sh(q.ans)).map(q=>q.ans);
+  for(const q of c.tq){if(base.length>=cap)break;if(q.o&&q.a!=null&&q.o.length>=2)push([`Past paper (${esc(q.s)}): ${q.q}`,q.o.join('|'),q.a,(q.st&&q.st[0])||'']);else if(q.ans&&sh(q.ans)){const w=shuf(pool.filter(x=>x!==q.ans)).slice(0,3);if(w.length==3)push([`Past paper (${esc(q.s)}): ${q.q}`,[q.ans,...w].join('|'),0,(q.st&&q.st[0])||''])}}}
+ const gens=FX.filter(f=>f.gen).concat(games.filter(g=>g.g=='calc'&&g.gen));let tries=0;
+ while(!noCalc&&base.length<cap&&gens.length&&tries<200){tries++;const f=gens[tries%gens.length];let r;try{r=f.gen(R)}catch(e){continue}if(!r||!isFinite(r.a)||r.a==0)continue;
+  const fm=v=>H.fmt(v)+(r.u?' '+r.u:''),fac=shuf([0.5,2,1.5,0.67,1.25,0.8,10,0.1,3,0.33]),opts=[fm(r.a)];for(const k of fac){const o=fm(r.a*k);if(!opts.includes(o))opts.push(o);if(opts.length==4)break}
+  if(opts.length<4)continue;push([`Calculate: ${r.q}`,opts.join('|'),0,`${r.s}${r.hk?' 💡 '+r.hk:''}`])}
+ return base}
+
+const LET='ABCD';
+function whyHtml(q,j){const rv=q.ch?`<br>📖 <a href="#ch-${q.ch.replace('.','-')}">Revise lesson ${q.ch} ${esc((CHS.find(c=>c[0]==q.ch)||[])[1]||'')}</a>`:'';const w=q.w&&strip(q.w).trim()?q.w:'Remember this answer – it is a direct fact from the lesson.';
+ if(j==q.a)return `<div class="okbox"><b style="color:var(--ok)">✔ Correct!</b> ${w}</div>`;
+ return `<div class="wbox"><b>✗ Not quite.</b> You picked (${LET[j]}) ${q.o[j]}.<br><span class="ra">✔ Right answer: (${LET[q.a]}) ${q.o[q.a]}</span><br>📘 <b style="color:inherit">Why:</b> ${w}${rv}</div>`}
+const QB_SETS=100,QB_N=25;
+const qbOf=u=>{store.qb=store.qb||{};return store.qb[u]=store.qb[u]||{sets:0,ans:0,ok:0,best:0}};
+const calcMcq=r=>{if(!r||!isFinite(r.a)||r.a==0)return null;const fm=v=>H.fmt(v)+(r.u?' '+r.u:''),fac=shuf([0.5,2,1.5,0.67,1.25,0.8,10,0.1,3,0.33]),opts=[fm(r.a)];for(const k of fac){const o=fm(r.a*k);if(!opts.includes(o))opts.push(o);if(opts.length==4)break}
+ return opts.length<4?null:[`Calculate: ${r.q}`,opts.join('|'),0,`${r.s}${r.hk?' 💡 '+r.hk:''}`]};
+async function bankPage(u){
+ const U=UNITS.find(x=>x.u==u);if(!U)return home();CUR=null;draws=[];fillSel(u);sel.value='bank';const un=U.name.split(' – ')[0];
+ document.title=`Question bank – ${un} – TNPSC 399`;
+ subnav(`<a href="#unit-${u}">‹ ${U.icon} ${esc(un)} chapters</a>`+UNITS.map(x=>`<a href="#bank-${x.u}"${x.u==u?' style="font-weight:900;text-decoration:underline"':''}>📝 ${esc(x.name.split(' – ')[0])} bank</a>`).join(''));
+ app.innerHTML=`<div class="loading">Loading the ${esc(un)} question bank (${U.ch.length} chapters)…</div>`;
+ await Promise.allSettled(U.ch.map(c=>load(c[0])));if(location.hash!='#bank-'+u)return;
+ bankPage.cache=bankPage.cache||{};bankPage.sess=bankPage.sess||{};
+ const B=bankPage.cache[u]||(bankPage.cache[u]=(()=>{const st=[],gens=[],seen=new Set();U.ch.forEach(c=>{const C=CH[c[0]];if(!C)return;const FX=fxOf(C);
+   genMcq(C,FX,120,true).forEach(m=>{const k=strip(m[0]);if(!seen.has(k)){seen.add(k);st.push({m,ch:c[0]})}});
+   const games=(C.secs||[]).flatMap(s=>s.game?[].concat(s.game):[]);FX.filter(f=>f.gen).concat(games.filter(g=>g.g=='calc'&&g.gen)).forEach(g=>gens.push({g,ch:c[0]}))});return {st,gens}})());
+ const S=bankPage.sess[u]||(bankPage.sess[u]={seen:new Set(),wrong:[],chf:'',Q:null,st:{}});
+ const nameOf=id=>{const m=CHS.find(c=>c[0]==id);return m?m[1]:''};
+ const make=retry=>{let items;
+  if(retry)items=shuf(S.wrong).slice(0,QB_N);
+  else{const st=B.st.filter(x=>!S.chf||x.ch==S.chf),gn=B.gens.filter(x=>!S.chf||x.ch==S.chf);const nCalc=gn.length?Math.min(6,Math.max(3,Math.round(QB_N*gn.length/(gn.length+st.length/4)))):0;
+   let fresh=st.filter(x=>!S.seen.has(x.m[0]));if(fresh.length<QB_N-nCalc){S.seen.clear();fresh=st}
+   items=shuf(fresh).slice(0,QB_N-nCalc);items.forEach(x=>S.seen.add(x.m[0]));
+   let tries=0;while(items.length<QB_N&&gn.length&&tries<80){tries++;const g=gn[Math.random()*gn.length|0];let r;try{r=g.g.gen(R)}catch(e){continue}const m=calcMcq(r);if(m)items.push({m,ch:g.ch})}}
+  S.Q=shuf(items).map(x=>{const o=x.m[1].split('|'),ix=shuf(o.map((_,i)=>i));return {q:x.m[0],o:ix.map(i=>o[i]),a:ix.indexOf(x.m[2]),w:x.m[3],ch:x.ch,src:x}});S.st={};S.retry=!!retry};
+ if(!S.Q)make(false);
+ const totalQ=B.st.length,calcN=B.gens.length;
+ app.innerHTML=`<section class="hero"><div class="w"><div class="kick">${U.icon} ${esc(U.name)}</div><h1>📝 ${esc(un)} question bank</h1>
+ <p style="font-size:18px">Every set has <b>${QB_N} questions</b> picked at random from all ${U.ch.length} chapters of this unit – <b>${totalQ} questions</b> in the bank plus <b>${calcN} calculation types</b> that get fresh numbers every time. Press <b>🔄 New set</b> as often as you like – 100 times and more. A question won't come back until you've worked through the whole bank (about ${Math.floor(totalQ/19)} sets), and the calculations get new numbers every time, so no two sets are the same. Get one wrong and you're shown the right answer and why.</p></div></section>
+ <section class="sec" id="qb"><div class="w"><div id="qbstat"></div>
+ <div class="qbbar"><select id="qbch"><option value="">📚 All chapters mixed</option>${U.ch.map(c=>`<option value="${c[0]}"${S.chf==c[0]?' selected':''}>${c[0]} ${esc(c[1])}</option>`).join('')}</select><button id="qbnew">🔄 New set</button><button id="qbre">🔁 Retry my mistakes</button></div>
+ <div class="score" id="qbsc"></div><div id="qbq"></div><div id="qbend"></div></div></section>`;
+ const stat=()=>{const q=qbOf(u),n=q.sets;$('#qbstat').innerHTML=`<div class="rep"><div class="tile"><div class="v">${S.retry?'🔁':'Set '+(n+1)}</div><small>${S.retry?'Mistake retry set':n>=QB_SETS?'Past 100 sets – keep going!':'of '+QB_SETS+' practice sets'}</small></div><div class="tile"><div class="v">${n}</div><small>Sets finished</small></div><div class="tile"><div class="v">${q.ans?Math.round(q.ok/q.ans*100)+'%':'–'}</div><small>Bank accuracy (${q.ans} answered)</small></div><div class="tile"><div class="v">${q.best}/${QB_N}</div><small>Best set score</small></div></div><div class="meter" style="margin-top:10px"><i style="width:${Math.min(100,n/QB_SETS*100)}%"></i></div>`;
+  $('#qbre').textContent=`🔁 Retry my mistakes (${S.wrong.length})`;$('#qbre').disabled=!S.wrong.length};
+ const draw=()=>{$('#qbq').innerHTML=S.Q.map((q,i)=>{const a=S.st[i];return `<div class="card tq" data-i="${i}"><div class="qbtag">Lesson ${q.ch} · ${esc(nameOf(q.ch))}</div><div class="qq">${i+1}. ${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}" class="${a!==undefined?(j==q.a?'ok':(a==j?'no':'')):''}">(${LET[j]}) ${o}</button>`).join('')}</div><div class="why"${a===undefined?' hidden':''}>${a===undefined?'':whyHtml(q,a)}</div></div>`}).join('');sc()};
+ const sc=()=>{const k=Object.keys(S.st).length,r=Object.entries(S.st).filter(([i,j])=>S.Q[i].a==j).length;$('#qbsc').textContent=`Score: ${r} / ${k} answered (of ${S.Q.length})`;
+  $('#qbend').innerHTML=k==S.Q.length?`<div class="card" style="margin-top:12px"><h3>${r>=S.Q.length*.8?'🏆':r>=S.Q.length*.5?'👍':'💪'} You scored ${r}/${S.Q.length}</h3><p>${r==S.Q.length?'Perfect set!':`Read the red boxes above for the ${S.Q.length-r} you missed – they're saved in <b>Retry my mistakes</b>.`}</p><button id="qbnext">🔄 Next set</button>${S.wrong.length?` <button id="qbre2">🔁 Retry my mistakes (${S.wrong.length})</button>`:''}</div>`:'';
+  const nx=$('#qbnext');if(nx)nx.onclick=()=>{make(false);draw();stat();$('#qb').scrollIntoView()};const r2=$('#qbre2');if(r2)r2.onclick=()=>{make(true);draw();stat();$('#qb').scrollIntoView()}};
+ $('#qbq').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const cd=b.closest('.tq'),i=+cd.dataset.i;if(S.st[i]!==undefined)return;const j=+b.dataset.j,q=S.Q[i],ok=j==q.a;S.st[i]=j;
+  const Q=qbOf(u);Q.ans++;if(ok)Q.ok++;if(!ok){if(!S.wrong.includes(q.src))S.wrong.push(q.src)}else if(S.retry)S.wrong=S.wrong.filter(x=>x!==q.src);
+  cd.querySelectorAll('[data-j]').forEach(x=>{if(+x.dataset.j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('no')});const w=cd.querySelector('.why');w.hidden=false;w.innerHTML=whyHtml(q,j);
+  if(Object.keys(S.st).length==S.Q.length&&!S.retry){const r=Object.entries(S.st).filter(([k,v])=>S.Q[k].a==v).length;Q.sets++;Q.best=Math.max(Q.best,r)}
+  Q.t=Date.now();save();sc();stat()};
+ $('#qbnew').onclick=()=>{make(false);draw();stat()};$('#qbre').onclick=()=>{make(true);draw();stat()};
+ $('#qbch').onchange=e=>{S.chf=e.target.value;S.seen.clear();make(false);draw();stat()};
+ draw();stat();scrollTo(0,0)}
+window.bankPage=bankPage;
+const svgImg=src=>{src=src.trim();const m=src.match(/<svg[\s\S]*<\/svg>/i);if(!m)return '';let v=m[0];if(!/xmlns=/.test(v))v=v.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+ return `<figure class="aifig"><img alt="Diagram drawn by the AI teacher" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(v)}"></figure>`};
+const mdSafe=t=>{const parts=String(t).split(/```/);if(parts.length>1){let h='';parts.forEach((p,i)=>{if(i%2==0)h+=mdCore(p);else{const lang=(p.match(/^(\w+)/)||[])[1]||'',body=p.replace(/^\w*\n?/,'');
+  if(i==parts.length-1&&parts.length%2==0)h+=/svg|xml/.test(lang)||/<svg/.test(body)?'<p class="think">🎨 Drawing a picture…</p>':`<pre>${body.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`;
+  else if(/svg|xml/.test(lang)||/^\s*<svg/.test(body))h+=svgImg(body)||'';else h+=`<pre>${body.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`}});return h}return mdCore(t)};
+const mdCore=t=>{const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ const inl=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ const out=[];let list=null;const close=()=>{if(list){out.push(`</${list}>`);list=null}};
+ for(const raw of String(t).split('\n')){const l=raw.trimEnd();let m;
+  if(!l.trim()){close();continue}
+  if(m=l.match(/^#{1,2}\s+(.*)/)){close();out.push(`<h3>${inl(m[1])}</h3>`);continue}
+  if(m=l.match(/^#{3,6}\s+(.*)/)){close();out.push(`<h4>${inl(m[1])}</h4>`);continue}
+  if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!='ul'){close();out.push('<ul>');list='ul'}out.push(`<li>${inl(m[1])}</li>`);continue}
+  if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!='ol'){close();out.push('<ol>');list='ol'}out.push(`<li>${inl(m[1])}</li>`);continue}
+  if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){close();out.push('<hr>');continue}
+  close();out.push(`<p>${inl(l)}</p>`)}
+ close();return out.join('')};
+function lessonText(c,meta,FX){const parts=[`LESSON ${meta[0]}: ${meta[1]}`,'STORY: '+strip(c.story)];
+ c.secs.forEach((s,i)=>parts.push(`TOPIC ${i+1}: ${strip(s.h)}\n${strip(s.html).replace(/\s+/g,' ').trim()}`));
+ if(FX.length)parts.push('FORMULAS:\n'+FX.map(f=>`- ${strip(f.n)}: ${strip(f.f)}${f.m?' (memory tip: '+strip(f.m)+')':''}`).join('\n'));
+ if(c.tq&&c.tq.length)parts.push('SOME PAST TNPSC QUESTIONS:\n'+c.tq.slice(0,8).map(q=>`- ${strip(q.q).slice(0,220)} → ${strip(q.ans||((q.o||[])[q.a])||'').slice(0,120)}`).join('\n'));
+ return parts.join('\n\n').slice(0,14000)}
+const AI_SYS=`You are a warm, patient teacher helping a student prepare for the TNPSC Combined Technical Services exam (Mechanical engineering, subject code 399). Explain like you are teaching a bright 12-year-old: short sentences, everyday Indian examples (kitchen, bicycle, cricket, auto-rickshaw, ceiling fan, pressure cooker), and a plain meaning before any technical word. Stay on the lesson content provided; do not invent facts or numbers. Format in simple Markdown: '## ' headings, short paragraphs, '- ' bullet lists, **bold** for key words. Write formulas in plain text (e.g. Cp = (USL - LSL) / 6σ), never LaTeX.
+PICTURES: a child learns best by seeing. In every explanation draw 1 to 3 simple labelled diagrams (2 to 4 for a whole lesson) that show the idea – the machine or part, the forces or flow with arrows, a graph with labelled axes, or a step-by-step flow. Write each diagram as a fenced code block that starts with \`\`\`svg and contains one complete <svg> element with xmlns="http://www.w3.org/2000/svg", viewBox="0 0 480 300", a white background rect, simple shapes, arrows (use a <marker>), 2–4 friendly colours, and clear labels in font-family="sans-serif" with font-size 14 to 18. Keep labels inside the picture and not overlapping. No scripts, no <image>, no links, no external fonts. Put each diagram right after the paragraph it explains, then a one-line caption starting with "🖼️ Picture:". For answers in Tamil, keep the labels inside diagrams in English.`;
+const AI_MODES={
+ main:`Explain this whole lesson clearly. Use this structure:\n## 🌟 The big idea\n(2–3 sentences, with an everyday picture)\n## 📚 Topic by topic\n(for each topic: what it is, why it matters, a real-life example)\n## 🧮 The formulas, made easy\n(for each formula: what it finds, what every letter means, a tiny worked example with easy numbers, and a trick to remember it)\n## 🎯 Exam traps and tips\n(the confusions TNPSC likes to test)\n## ✅ 5-line recap`,
+ simpler:`Explain this lesson again, even simpler – as if to a 10-year-old. Use one fun story or comparison for each main idea, very short sentences, and finish with a 3-line recap.`,
+ tamil:`Explain this lesson in simple Tamil (தமிழ்), like a friendly teacher talking to a child. Keep technical terms and formulas in English in brackets, for example அழுத்தம் (pressure). Same structure: big idea, topic by topic, formulas with what each letter means and a small example, exam tips, short recap.`,
+ example:`Give 6–8 real-life, everyday examples (from an Indian home, street or factory) that show the ideas of this lesson. For each: the example, which idea it shows, and one line on why.`,
+ exam:`Give only the exam-focused summary: the 10–15 facts and formulas most likely to be asked, the common traps and how to avoid them, and up to 3 quick calculation shortcuts if the lesson has formulas. Use bullet points.`};
+const AI_TOPIC={
+ main:`Explain ONLY this one topic of the lesson (not the whole lesson). Use this structure:\n## 🌟 In one picture\n(2–3 sentences with an everyday comparison)\n## 📚 Step by step\n(the ideas of this topic, one by one, each with a real-life example)\n## 🧮 Formulas in this topic\n(only if this topic has formulas: what it finds, what every letter means, a tiny worked example with easy numbers, a memory trick; otherwise skip this heading)\n## 🎯 What TNPSC asks here\n(the traps and favourite questions on this topic)\n## ✅ 3-line recap`,
+ simpler:`Explain this same topic again, even simpler – as if to a 10-year-old, with one fun story or comparison and very short sentences. End with a 2-line recap.`,
+ tamil:`Explain this same topic in simple Tamil (தமிழ்), like a friendly teacher talking to a child. Keep technical terms and formulas in English in brackets, for example அழுத்தம் (pressure). Include a small example and a short recap.`,
+ example:`Give 4–6 real-life, everyday examples (Indian home, street or factory) that show the ideas of this topic. For each: the example and one line on which idea it shows.`,
+ exam:`Give only the exam points for this topic: the facts and formulas most likely to be asked, common traps, and a quick calculation shortcut if there is a formula. Bullet points.`};
+function aiBox(host,o){if(!host)return;const key='hmt-ai-'+o.key;let msgs=[],busy=false;const M=o.modes;
+ host.innerHTML=`<div class="aibtns"><button class="aigo" style="background:var(--cold);border-color:var(--cold);color:#fff">${o.label}</button><button data-ai="simpler" hidden>🧸 Even simpler</button><button data-ai="tamil" hidden>🗣️ In Tamil</button><button data-ai="example" hidden>🏠 More examples</button><button data-ai="exam" hidden>🎯 Exam points</button></div><div class="aiout" aria-live="polite"></div><div class="aiq" hidden><input placeholder="Ask the AI teacher about this…" aria-label="Your question"><button class="aiask">Ask</button></div>`;
+ const out=host.querySelector('.aiout'),go=host.querySelector('.aigo'),qrow=host.querySelector('.aiq'),q=qrow.querySelector('input');
+ const showBtns=()=>{host.querySelectorAll('[data-ai]').forEach(b=>b.hidden=false);qrow.hidden=false;go.textContent='🔄 Explain again'};
+ const render=cur=>{out.innerHTML=msgs.map(m=>m.role=='user'?(m.show?`<div class="aiyou">🙋 ${mdSafe(m.show).replace(/^<p>|<\/p>$/g,'')}</div>`:''):mdSafe(m.content)).join('')+(cur!=null?(cur?mdSafe(cur):'<p class="think">🤔 The AI teacher is thinking…</p>'):'')};
+ try{const sv=JSON.parse(localStorage.getItem(key)||'null');if(sv&&sv.length){msgs=sv;render();showBtns()}}catch(e){}
+ const lock=v=>host.querySelectorAll('button').forEach(b=>b.disabled=v);
+ const ask=async(prompt,show,fresh)=>{if(busy)return;busy=true;
+  let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}
+  if(!sample){out.innerHTML='<p class="think">The AI teacher works when this page is opened in Claude while signed in. Please open the lesson there and try again.</p>';busy=false;return}
+  if(fresh)msgs=[];
+  const first=!msgs.length,userMsg={role:'user',content:(first?`${AI_SYS}\n\n${o.ctx()}\n\n`:'')+prompt,show};
+  const conv=[...msgs,userMsg];msgs=conv;render('');lock(true);
+  try{const r=await sample(conv.map(m=>({role:m.role,content:m.content})),{cache:false,modelTier:'default',onText:({text})=>render(text)});
+   msgs=[...conv,{role:'assistant',content:r.text+(r.truncated?'\n\n*(The answer was cut short – ask "please continue".)*':'')}];render();showBtns();
+   try{localStorage.setItem(key,JSON.stringify(msgs.slice(-12)))}catch(e){}}
+  catch(e){msgs=msgs.filter(m=>m!==userMsg);if(e&&e.text)msgs.push(userMsg,{role:'assistant',content:e.text});render();
+   out.insertAdjacentHTML('beforeend',`<p class="think">${e&&e.code=='rate_limited'?'⏳ The AI teacher is busy right now – please wait a minute and try again.':e&&e.code=='not_granted'?'The AI teacher needs your permission – tap the button again and allow it.':'😕 Something went wrong. Please try again.'}</p>`)}
+  finally{busy=false;lock(false)}};
+ go.onclick=()=>ask(M.main,o.show,true);
+ host.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>ask(M[b.dataset.ai],b.textContent.replace(/^\S+\s/,''),false));
+ const send=()=>{const v=q.value.trim();if(!v)return;q.value='';ask(`My question: ${v}\nAnswer simply, like teaching a kid, with an example. If it is outside this topic, answer briefly and say where it belongs.`,v,false)};
+ host.querySelector('.aiask').onclick=send;q.onkeydown=e=>{if(e.key=='Enter')send()}}
+function topicText(c,meta,FX,i){const s=c.secs[i],g=(Array.isArray(s.game)?s.game:s.game?[s.game]:[]);
+ const facts=g.flatMap(x=>x.g=='match'?x.p.map(p=>`${strip(p[0])} → ${strip(p[1])}`):x.g=='tf'?x.i.map(t=>`${strip(t[0])} (${t[1]?'true':'false'}: ${strip(t[2])})`):x.g=='sort'?x.i.map(t=>`${strip(t[0])} → ${strip(x.b[t[1]])}`):x.g=='order'?[x.i.map(strip).join(' → ')]:[]);
+ const fs=(s.f||[]).map(f=>strip(f.f)).concat(FX.length?['(lesson formulas, use only those that belong to this topic): '+FX.map(f=>`${strip(f.n)}: ${strip(f.f)}`).join(' ; ')]:[]);
+ return `Lesson ${meta[0]}: ${meta[1]}\n<topic>\nTOPIC ${i+1}: ${strip(s.h)}\n${strip(s.html).replace(/\s+/g,' ').trim()}${facts.length?'\nKEY FACTS: '+facts.join(' | '):''}${fs.length?'\nFORMULAS: '+fs.join('\n'):''}\n</topic>`.slice(0,9000)}
+function aiTeach(id,c,meta,FX){
+ if(!window.claude||!claude.use){const note=`<p style="margin:8px 0 0">🤖 The AI teacher works in the Claude version of this site. <a href="https://claude.ai/artifact/6p7CRX9DMtp5rPDdxufLSg" target="_blank" rel="noopener">Open this lesson there</a> (sign in to Claude) to use it.</p>`;const l=$('#aiL');if(l)l.innerHTML=note;document.querySelectorAll('.aix').forEach(x=>x.remove());return}
+ aiBox($('#aiL'),{key:id,label:'✨ Explain this whole lesson with AI',show:'Explain this lesson to me',modes:AI_MODES,ctx:()=>`Here is the lesson content:\n<lesson>\n${lessonText(c,meta,FX)}\n</lesson>`});
+ c.secs.forEach((s,i)=>{const h=document.querySelector(`#s${i} .aix`);if(h)aiBox(h.querySelector('.aibx'),{key:id+'-t'+i,label:`🤖 Explain “${strip(s.n||s.h)}” with AI`,show:`Explain “${strip(s.n||s.h)}” to me`,modes:AI_TOPIC,ctx:()=>topicText(c,meta,FX,i)})})}
+function mcq(id,c,FX){
+ const base=genMcq(c,FX,50);
+ const Q=base.map(m=>{const o=m[1].split('|'),ix=shuf(o.map((_,i)=>i));return {q:m[0],o:ix.map(i=>o[i]),a:ix.indexOf(m[2]),w:m[3]}});let page=0;const st={};
+ const draw=()=>{const pages=Math.ceil(Q.length/10);$('#mpg').innerHTML=Array.from({length:pages},(_,p)=>`<button data-p="${p}" class="${p==page?'on':''}">${p*10+1}–${Math.min(Q.length,p*10+10)}</button>`).join('');
+  $('#mqs').innerHTML=Q.slice(page*10,page*10+10).map((q,k)=>{const i=page*10+k,a=st[i];return `<div class="card tq" data-i="${i}"><div class="qq">${i+1}. ${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}" class="${a!==undefined?(j==q.a?'ok':(a.p==j?'no':'')):''}">(${'ABCD'[j]}) ${o}</button>`).join('')}</div><div class="why" ${a===undefined?'hidden':''}>${a===undefined?'':whyHtml(q,a.p)}</div></div>`}).join('')+(page<pages-1?`<button data-p="${page+1}">Next 10 ›</button>`:'')};
+ draw();
+ $('#mpg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){page=+b.dataset.p;draw()}};
+ $('#mqs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page=+b.dataset.p;draw();$('#mcq').scrollIntoView();return}
+  const cd=b.closest('.tq'),i=+cd.dataset.i;if(st[i]!==undefined)return;const j=+b.dataset.j;st[i]={ok:j==Q[i].a,p:j};{const m=msOf(id);m.ma[1]++;if(st[i].ok)m.ma[0]++;save()}
+  cd.querySelectorAll('[data-j]').forEach(x=>{if(+x.dataset.j==Q[i].a)x.classList.add('ok');else if(x==b)x.classList.add('no')});const w=cd.querySelector('.why');w.hidden=false;w.innerHTML=whyHtml(Q[i],j);
+  scOk()};
+ const scOk=()=>{const n=Object.keys(st).length,r=Object.values(st).filter(x=>x.ok).length;$('#msc').textContent=`Score: ${r} / ${n} answered (of ${Q.length})`;if(n==Q.length){store.mcq[id]=Math.max(store.mcq[id]||0,r);save();msRender(id,c);$('#msc').textContent+=` · Finished! Best: ${store.mcq[id]}/${Q.length}`}};
+ $('#mrs').onclick=()=>{for(const k in st)delete st[k];page=0;draw();scOk()};scOk()}
+
+/* routing */
+const route=()=>{const h=location.hash.slice(1);const bk=h.match(/^bank-(\d+)$/);if(bk)return bankPage(bk[1]);const m=h.match(/^ch-(\d+)-(\d+)$/),un=h.match(/^unit-(\d+)$/);if(m)chapter(m[1]+'.'+m[2]);else if(un)home(un[1]);else if(h=='progress')progressPage();else if(/^(s\d+|tnpsc|mcq|ms|fbank|fwork|ai)$/.test(h)&&sel.value!='home'){}else home()};
+sel.onchange=()=>{if(sel.value=='bank'){location.hash='bank-'+usel.value;return}location.hash=sel.value=='home'?'home':'ch-'+sel.value.replace('.','-')};
+const step=d=>{if(sel.value=='bank'){const U=UNITS.find(x=>x.u==usel.value),j=UNITS.indexOf(U);if(d<0)location.hash='ch-'+U.ch[U.ch.length-1][0].replace('.','-');else if(UNITS[j+1])location.hash='ch-'+UNITS[j+1].ch[0][0].replace('.','-');return}const i=CHS.findIndex(c=>c[0]==sel.value);const n=CHS[i+d];if(n)location.hash='ch-'+n[0].replace('.','-');else if(i+d<0)location.hash='home'};
+$('#sub').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+
+{let ly=scrollY;addEventListener('scroll',()=>{const t=document.querySelector('.top');if(!t)return;const y=scrollY;if(innerWidth<=640&&y>ly+6&&y>140)t.classList.add('hide');else if(y<ly-6||y<140)t.classList.remove('hide');ly=y},{passive:true})}
+
+
+{const dl=$('#bkdl'),up=$('#bkup'),f=$('#bkfile');if(dl){dl.onclick=async()=>{const name='tnpsc399-progress-'+today()+'.json',data=JSON.stringify(store);if(window.claude&&claude.use){let d=null;try{d=await claude.use('downloads')}catch(e){}if(d){try{await d.save({filename:name,data});dl.textContent='✔ Saved'}catch(e){dl.textContent='✗ Not saved'}setTimeout(()=>dl.textContent='⬇️ Save backup',2500);return}}const b=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+ up.onclick=()=>f.click();f.onchange=async()=>{const x=f.files[0];if(!x)return;try{const d=JSON.parse(await x.text());if(!d||typeof d!='object'||!d.ms)throw 0;Object.assign(store,mergeStore(store,d));save();route();up.textContent='✔ Restored'}catch(e){up.textContent='✗ Not a backup file'}f.value='';setTimeout(()=>up.textContent='⬆️ Restore',2500)}}}
+/* display settings */
+{const D=Object.assign({theme:'auto',read:'0',fs:'1',paper:'sepia'},(()=>{try{return JSON.parse(localStorage.getItem('hmt-disp')||'{}')}catch(e){return {}}})());
+ const apply=()=>{const r=document.documentElement;if(D.theme=='auto')r.removeAttribute('data-theme');else r.dataset.theme=D.theme;
+  document.body.classList.toggle('read',D.read=='1');document.body.classList.toggle('sepia',D.read=='1'&&D.paper=='sepia');r.style.setProperty('--fs',D.fs);document.body.style.setProperty('--fs',D.fs);
+  document.querySelectorAll('#dpanel .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',D[g.dataset.k]==b.dataset.v)));
+  document.querySelectorAll('#dpanel .rdonly').forEach(x=>x.style.opacity=D.read=='1'?1:.5);
+  const a=$('#aa');if(a)a.textContent=D.read=='1'?'📖':D.theme=='dark'||(D.theme=='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'🌙':'Aa';
+  try{localStorage.setItem('hmt-disp',JSON.stringify(D))}catch(e){}};
+ const P=$('#dpanel'),A=$('#aa');
+ A.onclick=()=>{P.hidden=!P.hidden;A.setAttribute('aria-expanded',!P.hidden)};$('#dclose').onclick=()=>{P.hidden=true;A.setAttribute('aria-expanded','false')};
+ P.onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;D[b.closest('.seg').dataset.k]=b.dataset.v;apply()};
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+ addEventListener('keydown',e=>{if(e.key=='Escape'&&!P.hidden){P.hidden=true;A.focus()}});
+ apply()}
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>if('serviceWorker' in navigator&&!window.claude&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>

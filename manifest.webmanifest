@@ -1,0 +1,29 @@
+{
+ "name": "TNPSC 399 Mechanical – Play and Learn",
+ "short_name": "TNPSC 399",
+ "description": "Kid-friendly TNPSC 399 Mechanical study app – lessons, animations, games, formula bank, past questions and MCQs.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fff7ee",
+ "theme_color": "#e8432e",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
