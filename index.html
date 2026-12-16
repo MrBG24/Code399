@@ -686,32 +686,38 @@ window.tutorPage=tutorPage;
 
 /* ===== 🎧 Listen & learn (hands-free audio teacher) ===== */
 const LS_KEY='hmt-listen';
-const LSet=Object.assign({mode:'teacher',voice:'rounded',rate:1,quiz:1,fx:1,auto:1,think:6,pos:null},(()=>{try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return {}}})());
+const TA_STYLE=`
+LANGUAGE: Speak in LOCAL, everyday spoken Tamil (Tamil Nadu பேச்சு வழக்கு, the way a friendly Chennai anna/akka tutor really talks), NOT formal/literary Tamil. Write in Tamil script. Mix in the common English words people actually use when they talk (Tanglish style, e.g. "இப்போ பாருங்க", "simple-ஆ சொல்லணும்னா", "exam-ல இது கண்டிப்பா வரும்", "ஞாபகம் வெச்சுக்கோங்க"). Keep technical terms, units, formula letters and numbers in English letters (e.g. control chart, sigma, MTBF, 3.4 per million) so they sound natural. Examples should be from Tamil Nadu daily life (டீ கடை, பஸ், கிரிக்கெட், அம்மா கிச்சன், ஆட்டோ).`;
+const LSet=Object.assign({lang:'en',mode:'teacher',voice:'rounded',rate:1,quiz:1,fx:1,auto:1,think:6,pos:null},(()=>{try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return {}}})());
 const lsave=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(LSet))}catch(e){}};
 const SYMW=[[/√/g,' square root of '],[/²/g,' squared'],[/³/g,' cubed'],[/σ/g,' sigma '],[/λ/g,' lambda '],[/μ/g,' mu '],[/π/g,' pi '],[/ρ/g,' rho '],[/θ/g,' theta '],[/Δ/g,' delta '],[/δ/g,' delta '],[/η/g,' eta '],[/ω/g,' omega '],[/α/g,' alpha '],[/β/g,' beta '],[/γ/g,' gamma '],[/ε/g,' epsilon '],[/τ/g,' tau '],[/φ/g,' phi '],[/ν/g,' nu '],[/Σ/g,' sum of '],[/×/g,' times '],[/÷/g,' divided by '],[/≈/g,' approximately '],[/≤/g,' less than or equal to '],[/≥/g,' greater than or equal to '],[/∝/g,' is proportional to '],[/→/g,' gives '],[/±/g,' plus or minus '],[/°C/g,' degrees Celsius'],[/°/g,' degrees'],[/μm/g,' microns'],[/ = /g,' equals '],[/ − /g,' minus '],[/X̄/g,'X bar'],[/R̄/g,'R bar'],[/X̿/g,'X double bar'],[/p̄/g,'p bar'],[/c̄/g,'c bar'],[/ū/g,'u bar'],[/–/g,', '],[/·/g,', '],[/[₀₁₂₃₄₅₆₇₈₉]/g,d=>' '+('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))+' ']];
 function speakable(h){let s=String(h||'');s=s.replace(/<sub>(.*?)<\/sub>/g,' $1 ').replace(/<sup>2<\/sup>/g,' squared ').replace(/<sup>3<\/sup>/g,' cubed ').replace(/<sup>(.*?)<\/sup>/g,' to the power $1 ')
  .replace(/<\/t[dh]>\s*<t[dh][^>]*>/g,': ').replace(/<\/tr>/g,'. ').replace(/<\/(p|li|div|h\d)>/g,'. ').replace(/<br\s*\/?>/g,'. ');s=strip(s).replace(/&amp;/g,' and ').replace(/&lt;/g,' less than ').replace(/&gt;/g,' greater than ').replace(/&[a-z]+;/g,' ');
  for(const [a,b] of SYMW)s=s.replace(a,b);return s.replace(/\s+([.,:;])/g,'$1').replace(/([.:])\s*\./g,'$1').replace(/\s{2,}/g,' ').trim()}
 function chunks(t,n=420){const out=[];let cur='';for(const sn of t.split(/(?<=[.!?])\s+/)){if((cur+' '+sn).length>n&&cur){out.push(cur.trim());cur=sn}else cur+=' '+sn}if(cur.trim())out.push(cur.trim());return out.filter(x=>x.replace(/[\s.,:;]/g,'').length>2)}
-function lessonLines(id){const c=CH[id],meta=CHS.find(x=>x[0]==id)||[id,''],FX=fxOf(c),L=[];
- L.push({k:'title',sec:-1,text:`Lesson ${id}. ${meta[1]}.`});chunks(speakable(c.story)).forEach(t=>L.push({k:'story',sec:-1,text:t}));
- c.secs.forEach((s,i)=>{L.push({k:'head',sec:i,text:`Topic ${i+1}: ${speakable(s.h)}.`,ai:true});chunks(speakable(s.html)).forEach(t=>L.push({k:'body',sec:i,text:t}))});
- if(LSet.fx&&FX.length){L.push({k:'head',sec:'fx',text:`Now the formulas of this lesson. Say them with me.`});FX.slice(0,10).forEach(f=>L.push({k:'fx',sec:'fx',text:`${speakable(f.n)}: ${speakable(f.f)}.${f.m?' Tip: '+speakable(f.m):''}`}))}
+function lessonLines(id){const c=CH[id],meta=CHS.find(x=>x[0]==id)||[id,''],FX=fxOf(c),L=[],ta=LSet.lang=='ta';
+ const T=ta?{lesson:'பாடம்',topic:'டாபிக்',fx:'இப்போ இந்த பாடத்தோட formulas பாக்கலாம். என் கூட சேர்ந்து சொல்லுங்க.',tip:'ஞாபகம் வெச்சுக்க ஒரு tip:',quiz:'சரி, இப்போ ஒரு சின்ன quiz! நான் கேள்வி கேக்குறேன், நீங்க யோசிங்க, அப்புறம் பதில் சொல்றேன்.',think:'யோசிங்க!',ans:'சரியான பதில்',end:'சூப்பர்! பாடம் முடிஞ்சுது.',opt:'ஆப்ஷன்'}:{lesson:'Lesson',topic:'Topic',fx:'Now the formulas of this lesson. Say them with me.',tip:'Tip:',quiz:'Quick quiz time! I will ask, you think, then I tell you the answer.',think:'Think!',ans:'The answer is',end:'Well done! That is the end of lesson',opt:'Option'};LSet._T=T;
+ L.push({k:'title',sec:-1,text:`${T.lesson} ${id}. ${meta[1]}.`,ai:ta});chunks(speakable(c.story)).forEach(t=>L.push({k:'body',sec:-1,text:t}));
+ c.secs.forEach((s,i)=>{L.push({k:'head',sec:i,text:`${T.topic} ${i+1}: ${speakable(s.h)}.`,ai:true});chunks(speakable(s.html)).forEach(t=>L.push({k:'body',sec:i,text:t}))});
+ if(LSet.fx&&FX.length){L.push({k:'head',sec:'fx',text:T.fx});FX.slice(0,10).forEach(f=>L.push({k:'fx',sec:'fx',text:`${speakable(f.n)}: ${speakable(f.f)}.${f.m?' '+T.tip+' '+speakable(f.m):''}`}))}
  if(LSet.quiz){const qs=(c.tq||[]).filter(q=>q.o&&q.o.length==4&&q.a!=null).slice(0,4);const ms=(c.mcq||[]).slice(0,Math.max(0,3-qs.length));
-  if(qs.length||ms.length)L.push({k:'head',sec:'quiz',text:`Quick quiz time! I will ask, you think, then I tell you the answer.`});
-  qs.forEach(q=>{L.push({k:'q',sec:'quiz',text:`${speakable(q.q)}. Option A: ${speakable(q.o[0])}. B: ${speakable(q.o[1])}. C: ${speakable(q.o[2])}. D: ${speakable(q.o[3])}. Think!`,pause:1});L.push({k:'a',sec:'quiz',text:`The answer is ${'ABCD'[q.a]}: ${speakable(q.o[q.a])}. ${speakable(q.hk||(q.st||[])[0]||'')}`})});
-  ms.forEach(m=>{const o=m[1].split('|');L.push({k:'q',sec:'quiz',text:`${speakable(m[0])}. A: ${speakable(o[0])}. B: ${speakable(o[1])}. C: ${speakable(o[2])}. D: ${speakable(o[3])}. Think!`,pause:1});L.push({k:'a',sec:'quiz',text:`The answer is ${'ABCD'[m[2]]}: ${speakable(o[m[2]])}. ${speakable(m[3]||'')}`})})}
- L.push({k:'end',sec:'end',text:`That's the end of lesson ${id}. Well done!`});return L}
-async function aiTopic(id,i){const key=`hmt-lsai-${id}-${i}`;try{const v=localStorage.getItem(key);if(v)return JSON.parse(v)}catch(e){}
+  if(qs.length||ms.length)L.push({k:'head',sec:'quiz',text:T.quiz});
+  qs.forEach(q=>{L.push({k:'q',sec:'quiz',text:`${speakable(q.q)}. ${T.opt} A: ${speakable(q.o[0])}. B: ${speakable(q.o[1])}. C: ${speakable(q.o[2])}. D: ${speakable(q.o[3])}. ${T.think}`,pause:1});L.push({k:'a',sec:'quiz',text:`${T.ans} ${'ABCD'[q.a]}: ${speakable(q.o[q.a])}. ${speakable(q.hk||(q.st||[])[0]||'')}`})});
+  ms.forEach(m=>{const o=m[1].split('|');L.push({k:'q',sec:'quiz',text:`${speakable(m[0])}. A: ${speakable(o[0])}. B: ${speakable(o[1])}. C: ${speakable(o[2])}. D: ${speakable(o[3])}. ${T.think}`,pause:1});L.push({k:'a',sec:'quiz',text:`${T.ans} ${'ABCD'[m[2]]}: ${speakable(o[m[2]])}. ${speakable(m[3]||'')}`})})}
+ L.push({k:'end',sec:'end',text:`${T.end} ${ta?'':id}.`});return L}
+async function aiTopic(id,i){const ta=LSet.lang=='ta';const key=`hmt-lsai-${ta?'ta-':''}${id}-${i}`;try{const v=localStorage.getItem(key);if(v)return JSON.parse(v)}catch(e){}
  let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(!sample)return null;
  const c=CH[id],meta=CHS.find(x=>x[0]==id)||[id,''];const FX=fxOf(c);
- const p=`You are a warm teacher speaking aloud to a student who is LISTENING while doing other work (no screen). The student is preparing for the TNPSC Combined Technical Services exam, Mechanical engineering, code 399. Explain this one topic like teaching a bright 12-year-old: short spoken sentences, everyday Indian examples (kitchen, bicycle, cricket, auto-rickshaw, ceiling fan, pressure cooker), say every symbol and formula fully in words (for example "C p equals U S L minus L S L, divided by six sigma"), repeat the key fact once at the end as a memory trick, and mention any exam trap. No markdown, no lists, no headings, no emojis – just natural speech in 3 to 5 short paragraphs, 180 to 260 words in total. Stay on the content below; do not invent numbers.
+ const p=`You are a warm teacher speaking aloud to a student who is LISTENING while doing other work (no screen). The student is preparing for the TNPSC Combined Technical Services exam, Mechanical engineering, code 399. Explain this one topic like teaching a bright 12-year-old: short spoken sentences, everyday Indian examples (kitchen, bicycle, cricket, auto-rickshaw, ceiling fan, pressure cooker), say every symbol and formula fully in words (for example "C p equals U S L minus L S L, divided by six sigma"), repeat the key fact once at the end as a memory trick, and mention any exam trap. No markdown, no lists, no headings, no emojis – just natural speech in 3 to 5 short paragraphs, 180 to 260 words in total. Stay on the content below; do not invent numbers.${ta?TA_STYLE:''}
 Lesson ${id}: ${meta[1]}
-${topicText(c,meta,FX,i)}`;
+${i===-1?`INTRO OF THE LESSON (introduce what this lesson is about and why it matters, 80 to 140 words):\n${strip(c.story)}\nTopics: ${c.secs.map(s=>strip(s.h)).join('; ')}`:topicText(c,meta,FX,i)}`;
  try{const r=await sample(p,{cache:false,modelTier:'default'});const paras=r.text.replace(/[*#_`]/g,'').split(/\n\s*\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>3).flatMap(x=>chunks(x,500));if(!paras.length)return null;try{localStorage.setItem(key,JSON.stringify(paras))}catch(e){}return paras}catch(e){return null}}
 const LVoice={t:null,p:null,init(){return this.p||(this.p=(async()=>{try{this.t=window.claude&&claude.use?await claude.use('tts'):null}catch(e){this.t=null}return this.t})())},
- async say(text){const t=await this.init();if(t){try{await t.speak(text,{voice:LSet.voice,rate:LSet.rate,language:'en'});return 'ok'}catch(e){return e&&e.code||'err'}}
-  if(window.speechSynthesis){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(text);u.rate=LSet.rate;u.lang='en-IN';u.onend=()=>r('ok');u.onerror=ev=>r(ev.error=='interrupted'||ev.error=='canceled'?'stopped':'err');speechSynthesis.speak(u)}catch(e){r('err')}})}return 'none'},
+ async say(text){const t=await this.init();const ta=/[\u0B80-\u0BFF]/.test(text);
+  if(ta&&this.taOK===undefined){this.taOK=false;try{const ls=t&&t.languages?await t.languages().catch(()=>null):null;this.taOK=!!(ls&&ls.some(x=>/^ta/i.test(x)))}catch(e){}}
+  const bv=ta&&window.speechSynthesis?speechSynthesis.getVoices().find(v=>/^ta/i.test(v.lang)):null;
+  if(t&&!(ta&&!this.taOK&&bv)){try{await t.speak(text,{voice:LSet.voice,rate:LSet.rate,language:ta?'ta':'en'});return 'ok'}catch(e){return e&&e.code||'err'}}
+  if(window.speechSynthesis){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(text);u.rate=LSet.rate;u.lang=ta?'ta-IN':'en-IN';if(bv)u.voice=bv;u.onend=()=>r('ok');u.onerror=ev=>r(ev.error=='interrupted'||ev.error=='canceled'?'stopped':'err');speechSynthesis.speak(u)}catch(e){r('err')}})}return 'none'},
  stop(){try{this.t&&this.t.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}};
 async function listenPage(startId){CUR=null;draws=[];sel.value='home';document.title='Listen and learn – TNPSC 399';
  subnav(`<a href="#home">🏠 Home</a><a href="#tutor">🦉 Quiz with Bolt</a><a href="#progress">📊 My progress</a>`);
@@ -724,6 +730,7 @@ async function listenPage(startId){CUR=null;draws=[];sel.value='home';document.t
   <div class="lsctl"><button id="lsPrev" aria-label="Previous part">⏮</button><button id="lsPlay" class="lsbig" aria-label="Play">▶</button><button id="lsNext" aria-label="Next part">⏭</button></div>
   <div class="lsrow"><label>Lesson <select id="lsL">${UNITS.map(u=>`<optgroup label="${esc(u.name)}">${u.ch.map(c=>`<option value="${c[0]}"${c[0]==start?' selected':''}>${c[0]} ${esc(c[1])}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
   <div class="lsopts">
+   <div><b>🌐 Language</b><div class="seg" data-k="lang"><button data-v="en">English</button><button data-v="ta"${canAI?'':' disabled title="Needs the Claude version"'}>தமிழ் (local)</button></div>${canAI?'':'<small>Tamil teaching needs the AI – open the Claude version of the site.</small>'}</div>
    <div><b>🧑‍🏫 Style</b><div class="seg" data-k="mode"><button data-v="teacher">${canAI?'AI teacher explains':'Teacher (book text)'}</button><button data-v="read">Read the lesson</button></div></div>
    <div><b>🗣️ Voice</b><div class="seg" data-k="voice">${['rounded','buttery','airy','glassy'].map((v,i)=>`<button data-v="${v}">${['Warm','Calm','Bright','Clear'][i]}</button>`).join('')}</div></div>
    <div><b>⏩ Speed</b><div class="seg" data-k="rate">${[0.85,1,1.15,1.3].map(v=>`<button data-v="${v}">${v}×</button>`).join('')}</div></div>
@@ -739,14 +746,14 @@ async function listenPage(startId){CUR=null;draws=[];sel.value='home';document.t
  const show=()=>{const l=st.lines[st.i];if(!l)return;$('#lsC').textContent=l.text;$('#lsB').style.width=(st.i/Math.max(1,st.lines.length)*100)+'%';document.querySelectorAll('#lsList li').forEach((x,i)=>x.classList.toggle('cur',i==st.i));const cur=document.querySelector('#lsList li.cur');cur&&cur.scrollIntoView({block:'nearest'});LSet.pos={id:st.id,i:st.i};lsave()};
  const setPlay=v=>{st.playing=v;const b=$('#lsPlay');if(b){b.textContent=v?'⏸':'▶';b.setAttribute('aria-label',v?'Pause':'Play')}document.querySelector('.lsp')?.classList.toggle('on',v);
   if(v){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>st.wl=w).catch(()=>{})}catch(e){}}else{try{st.wl&&st.wl.release()}catch(e){}st.wl=null}};
- const expandAI=async i=>{const l=st.lines[i];if(!(LSet.mode=='teacher'&&canAI&&l&&l.k=='head'&&l.ai&&!l.done))return;l.done=true;
+ const expandAI=async i=>{const l=st.lines[i];if(!((LSet.mode=='teacher'||LSet.lang=='ta')&&canAI&&l&&(l.k=='head'||l.k=='title')&&l.ai&&!l.done))return;l.done=true;
   const sec=l.sec;const pre=st.lines.slice(0,i+1),bodyIdx=st.lines.map((x,j)=>x.sec===sec&&x.k=='body'?j:-1).filter(j=>j>=0);
   const paras=await aiTopic(st.id,sec);if(!paras||st.lines[i]!==l)return;const rest=st.lines.slice(i+1).filter(x=>!(x.sec===sec&&x.k=='body'));
   st.lines=[...pre,...paras.map(t=>({k:'body',sec,text:t,ai:1})),...rest];$('#lsList').innerHTML=st.lines.map((x,j)=>`<li data-i="${j}" class="k-${x.k}${x.ai?' ai':''}">${esc(x.text.length>140?x.text.slice(0,140)+'…':x.text)}</li>`).join('')};
- const prefetch=()=>{if(LSet.mode!='teacher'||!canAI)return;const nxt=st.lines.findIndex((x,j)=>j>st.i&&x.k=='head'&&x.ai&&!x.done);if(nxt>=0)aiTopic(st.id,st.lines[nxt].sec)};
+ const prefetch=()=>{if((LSet.mode!='teacher'&&LSet.lang!='ta')||!canAI)return;const nxt=st.lines.findIndex((x,j)=>j>st.i&&(x.k=='head'||x.k=='title')&&x.ai&&!x.done);if(nxt>=0)aiTopic(st.id,st.lines[nxt].sec)};
  const loop=async()=>{const my=++st.run;setPlay(true);
   while(st.playing&&my==st.run){if(st.i>=st.lines.length){if(LSet.auto){const k=CHS.findIndex(c=>c[0]==st.id);if(CHS[k+1]){await build(CHS[k+1][0]);st.i=0;continue}}setPlay(false);$('#lsC').textContent='🎉 All done! Pick another lesson and press play.';break}
-   const l=st.lines[st.i];if(l.k=='head'&&l.ai&&LSet.mode=='teacher'&&canAI&&!l.done){const ex=expandAI(st.i);show();const r0=await LVoice.say(l.text);await ex;if(my!=st.run)return;if(r0!='ok'&&r0!='none'){stopped(r0);return}st.i++;prefetch();continue}
+   const l=st.lines[st.i];if((l.k=='head'||l.k=='title')&&l.ai&&(LSet.mode=='teacher'||LSet.lang=='ta')&&canAI&&!l.done){const ex=expandAI(st.i);show();const r0=await LVoice.say(l.text);await ex;if(my!=st.run)return;if(r0!='ok'&&r0!='none'){stopped(r0);return}st.i++;prefetch();continue}
    show();const r=await LVoice.say(l.text);if(my!=st.run)return;
    if(r=='none'){await wait(Math.max(2000,l.text.split(' ').length*330))}else if(r!='ok'){stopped(r);return}
    if(l.pause){$('#lsC').textContent='🤔 Think… ('+LSet.think+' seconds)';await wait(LSet.think*1000);if(my!=st.run)return}
@@ -758,9 +765,9 @@ async function listenPage(startId){CUR=null;draws=[];sel.value='home';document.t
  $('#lsPrev').onclick=()=>jump(-1);$('#lsNext').onclick=()=>jump(1);
  $('#lsList').onclick=e=>{const li=e.target.closest('li');if(!li)return;st.i=+li.dataset.i;st.run++;LVoice.stop();if(st.playing)loop();else show()};
  $('#lsL').onchange=async e=>{st.run++;LVoice.stop();setPlay(false);await build(e.target.value);st.i=0;show()};
- document.querySelector('.lsopts').onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.closest('.seg').dataset.k;LSet[k]=k=='mode'||k=='voice'?b.dataset.v:+b.dataset.v;lsave();mark();
+ document.querySelector('.lsopts').onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.closest('.seg').dataset.k;LSet[k]=k=='mode'||k=='voice'||k=='lang'?b.dataset.v:+b.dataset.v;lsave();mark();
   if(k=='rate'&&LVoice.t)try{LVoice.t.setRate&&LVoice.t.setRate(LSet.rate)}catch(x){}
-  if(k=='fx'||k=='quiz'){const keep=st.i;build(st.id).then(()=>{st.i=Math.min(keep,st.lines.length-1);show()})}};
+  if(k=='fx'||k=='quiz'||k=='lang'){const keep=k=='lang'?0:st.i;if(k=='lang'){st.run++;LVoice.stop();setPlay(false)}build(st.id).then(()=>{st.i=Math.min(keep,st.lines.length-1);show()})}};
  await build(start);if(st.i>=st.lines.length)st.i=0;show();scrollTo(0,0)}
 window.listenPage=listenPage;
 
@@ -792,13 +799,13 @@ PICTURES: a child learns best by seeing. In every explanation draw 1 to 3 simple
 const AI_MODES={
  main:`Explain this whole lesson clearly. Use this structure:\n## 🌟 The big idea\n(2–3 sentences, with an everyday picture)\n## 📚 Topic by topic\n(for each topic: what it is, why it matters, a real-life example)\n## 🧮 The formulas, made easy\n(for each formula: what it finds, what every letter means, a tiny worked example with easy numbers, and a trick to remember it)\n## 🎯 Exam traps and tips\n(the confusions TNPSC likes to test)\n## ✅ 5-line recap`,
  simpler:`Explain this lesson again, even simpler – as if to a 10-year-old. Use one fun story or comparison for each main idea, very short sentences, and finish with a 3-line recap.`,
- tamil:`Explain this lesson in simple Tamil (தமிழ்), like a friendly teacher talking to a child. Keep technical terms and formulas in English in brackets, for example அழுத்தம் (pressure). Same structure: big idea, topic by topic, formulas with what each letter means and a small example, exam tips, short recap.`,
+ tamil:`Explain this lesson in LOCAL, everyday spoken Tamil (Tamil Nadu பேச்சு வழக்கு, like a friendly Chennai anna/akka tutor – not formal Tamil), freely mixing the English words people really use (Tanglish style). Keep technical terms and formulas in English letters. Same structure: big idea, topic by topic, formulas with what each letter means and a small example, exam tips, short recap.`,
  example:`Give 6–8 real-life, everyday examples (from an Indian home, street or factory) that show the ideas of this lesson. For each: the example, which idea it shows, and one line on why.`,
  exam:`Give only the exam-focused summary: the 10–15 facts and formulas most likely to be asked, the common traps and how to avoid them, and up to 3 quick calculation shortcuts if the lesson has formulas. Use bullet points.`};
 const AI_TOPIC={
  main:`Explain ONLY this one topic of the lesson (not the whole lesson). Use this structure:\n## 🌟 In one picture\n(2–3 sentences with an everyday comparison)\n## 📚 Step by step\n(the ideas of this topic, one by one, each with a real-life example)\n## 🧮 Formulas in this topic\n(only if this topic has formulas: what it finds, what every letter means, a tiny worked example with easy numbers, a memory trick; otherwise skip this heading)\n## 🎯 What TNPSC asks here\n(the traps and favourite questions on this topic)\n## ✅ 3-line recap`,
  simpler:`Explain this same topic again, even simpler – as if to a 10-year-old, with one fun story or comparison and very short sentences. End with a 2-line recap.`,
- tamil:`Explain this same topic in simple Tamil (தமிழ்), like a friendly teacher talking to a child. Keep technical terms and formulas in English in brackets, for example அழுத்தம் (pressure). Include a small example and a short recap.`,
+ tamil:`Explain this same topic in LOCAL, everyday spoken Tamil (Tamil Nadu பேச்சு வழக்கு, like a friendly Chennai anna/akka tutor – not formal Tamil), freely mixing the English words people really use (Tanglish style). Keep technical terms and formulas in English letters. Include a small example and a short recap.`,
  example:`Give 4–6 real-life, everyday examples (Indian home, street or factory) that show the ideas of this topic. For each: the example and one line on which idea it shows.`,
  exam:`Give only the exam points for this topic: the facts and formulas most likely to be asked, common traps, and a quick calculation shortcut if there is a formula. Bullet points.`};
 
@@ -831,7 +838,7 @@ function wireApps(root){root.querySelectorAll('.apps').forEach(box=>{const gp=(a
   const n=box.querySelector('.mcnote');n.hidden=false;n.textContent=app.paste?`Opening ${app.n}… Your question is copied – tap the message box, Paste, and send.`:`Opening ${app.n} with your question ready – just press send. (It's also copied, in case the box is empty: Paste it.)`})})}
 function aiBox(host,o){if(!host)return;const key='hmt-ai-'+o.key;let msgs=[],busy=false;const M=o.modes;
  const hasAI=!!(window.claude&&claude.use);const mcp=`${MYC_SYS}\n\n${o.ctx()}\n\n${M.main}`;
- host.innerHTML=`<div class="aibtns"${hasAI?'':' hidden'}><button class="aigo" style="background:var(--cold);border-color:var(--cold);color:#fff">${o.label}</button><button data-ai="simpler" hidden>🧸 Even simpler</button><button data-ai="tamil" hidden>🗣️ In Tamil</button><button data-ai="example" hidden>🏠 More examples</button><button data-ai="exam" hidden>🎯 Exam points</button></div><div class="aiout" aria-live="polite"></div>
+ host.innerHTML=`<div class="aibtns"${hasAI?'':' hidden'}><button class="aigo" style="background:var(--cold);border-color:var(--cold);color:#fff">${o.label}</button><button data-ai="simpler" hidden>🧸 Even simpler</button><button data-ai="tamil" hidden>🗣️ Local Tamil-ல</button><button data-ai="example" hidden>🏠 More examples</button><button data-ai="exam" hidden>🎯 Exam points</button></div><div class="aiout" aria-live="polite"></div>
  <div class="aiq"><input placeholder="${hasAI?'Type your question…':'Type your question (optional)…'}" aria-label="Your question"><button class="aiask"${hasAI?'':' hidden'}>Ask</button></div>
  ${aiApps(()=>{const v=host.querySelector('.aiq input').value.trim();return `${MYC_SYS}\n\n${o.ctx()}\n\n${v?`My question: ${v}\nAnswer it simply, like teaching a kid, with an example and a diagram. Then briefly explain the rest of this ${o.key.includes('-t')?'topic':'lesson'}.`:M.main}`},hasAI?'Or explain it in another AI app:':'Explain it with your AI app:')}`;
  wireApps(host);if(!hasAI)return;
