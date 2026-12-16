@@ -11,7 +11,7 @@
 <title>TNPSC 399 Mechanical – Play and Learn</title>
 <meta name="claude:search" content="A kid-friendly study website for TNPSC code 399 Mechanical Engineering (all ten units). Every lesson has animations, games, a formula bank and formula workout, solved past TNPSC questions and 50 MCQs, plus lesson milestones and a saved progress report with a chance-to-pass estimate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff7ee,#17110e);--card:light-dark(#ffffff,#241a15);--ink:light-dark(#2b1b12,#fbeadf);--soft:light-dark(#6d5446,#cbb3a4);--line:light-dark(#f0dccb,#3b2c24);--band:light-dark(#ffe9d6,#2a1d16);--hot:#e8432e;--cold:#2f7fd6;--sun:#f6b11c;--ok:#1f9d55}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -189,6 +189,46 @@ body.read .mk{margin-top:16px}
 body.read.sepia{--bg:light-dark(#f6ecd9,#1b1712);--card:light-dark(#fbf4e6,#221d17);--band:light-dark(#efe2c8,#2a241c);--line:light-dark(#e2d2b4,#3a3126);--ink:light-dark(#3b2f22,#eadfcd)}
 body.read .fbank{grid-template-columns:1fr!important}
 @media(max-width:640px){.top>.w{grid-template-columns:44px minmax(0,1fr) 44px 44px!important;grid-template-areas:"logo unit aa sync" "prev ch ch next"!important}#aa{grid-area:aa;width:44px;padding:0;font-size:16px}.dgrid{grid-template-columns:1fr;gap:10px}.dgrid small{display:none}}
+/* Bolt tutor */
+.bolt{width:100%;height:100%;overflow:visible}.bolt .ear{fill:#ff8c1a;stroke:#7a4a00;stroke-width:3;stroke-linejoin:round}.bolt .body{fill:#ffb627;stroke:#7a4a00;stroke-width:3}
+.bolt .cheek{fill:#ff6f91;opacity:.35;transition:opacity .3s}.bolt .brow{display:none;stroke:#3b2a14;stroke-width:4;stroke-linecap:round;fill:none}.bolt .beak{fill:#ff8c1a;stroke:#7a4a00;stroke-width:2;stroke-linejoin:round}
+.bolt .mouth{fill:#7a1f1f;opacity:0}.bolt .eyes{transform-origin:60px 61px;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.boltw{width:92px;height:92px;flex:none;animation:bob 2.4s ease-in-out infinite}.boltw.big{width:130px;height:130px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.m-angry .b-angry,.m-happy .b-happy,.m-shocked .b-shocked,.m-smug .b-smug,.m-blush .b-happy{display:inline}
+.m-blush .cheek{opacity:.9}.m-angry .cheek{opacity:.6}.m-angry{animation:shake .4s 2,bob 2.4s ease-in-out .8s infinite}.m-shocked .eyes{transform:scale(1.15);animation:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+.talking .mouth{animation:yap .22s infinite alternate}.talking .beak{animation:beak .22s infinite alternate}
+@keyframes yap{from{opacity:.9;transform:scaleY(.4)}to{opacity:.9;transform:scaleY(1.2)}}.bolt .mouth{transform-origin:60px 80px}@keyframes beak{from{transform:translateY(0)}to{transform:translateY(3px)}}.bolt .beak{transform-origin:60px 74px}
+.wb{background:#fffdf6;border:3px solid #e9dfc8;border-radius:20px;padding:10px 12px 12px;margin-top:16px;color:#2b2b33;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.wbh{display:flex;justify-content:space-between;font-size:13px;color:#5b6cff;font-weight:700}.wbs{color:#999}.wbs i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin-right:4px}.talking .wbs i{background:#e0352b;animation:blink2 1s infinite}.talking .wbs{color:#e0352b}@keyframes blink2{50%{opacity:.3}}
+.wbsvg{width:100%;height:auto;display:block;background:#fff;border-radius:12px;margin-top:6px;border:1px solid #efe6d2}
+.wbsvg .hw{font-family:Caveat,'Patrick Hand','Comic Sans MS',cursive;font-weight:700}
+.wbfoot{display:flex;gap:12px;align-items:center;margin-top:8px}.wbcap{flex:1;min-width:0}
+.wave{display:flex;gap:3px;align-items:center;height:22px;margin-bottom:4px}.wave i{width:3px;height:4px;border-radius:2px;background:#5b6cff;opacity:.35}
+.talking .wave i{opacity:1;animation:wv .5s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.1s}.wave i:nth-child(3n+1){animation-delay:.25s}.wave i:nth-child(4n){animation-delay:.35s}
+@keyframes wv{from{height:4px}to{height:20px}}
+.capt{font:700 19px/1.35 Nunito,sans-serif;color:#2b2b33;min-height:52px}.capt span{opacity:0;animation:wfade .25s forwards}.capt .hi{color:#e0356b;text-transform:uppercase;font-weight:900}
+@keyframes wfade{to{opacity:1}}
+.wbctl{display:flex;gap:8px;margin-top:8px}.wbctl button{flex:1;font-size:14px;padding:6px}
+.tuhero{display:flex;gap:18px;align-items:center}.tuset{display:grid;gap:16px}.tuset label{display:grid;gap:6px}.tuset select{font:inherit;padding:10px;border-radius:12px;min-height:44px}
+.seg.pers button{display:flex;flex-direction:column;align-items:center;line-height:1.2}.seg.pers small{font-size:11.5px;font-weight:600;opacity:.8}
+.tugo{font-size:20px;padding:14px;background:var(--hot);border-color:var(--hot);color:#fff}.tunote{font-size:14px;color:var(--soft);margin:0}
+.qz{padding:18px}.qzh{display:flex;justify-content:space-between;font-weight:800;color:var(--soft);font-size:14px}.qztime b{color:var(--ink)}
+.qzk{text-transform:uppercase;letter-spacing:.06em;color:#5b6cff;font-weight:800;font-size:13px;margin-top:12px}.qzq{font:600 24px/1.3 Fredoka,sans-serif;margin:6px 0 14px}
+.qzo{display:grid;gap:10px}.qzo button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;font-size:17px}.qzo .L{flex:none;width:28px;height:28px;border-radius:8px;background:var(--band);display:grid;place-items:center;font-weight:800;font-size:14px}
+.qzo button.pk{border-color:#5b6cff;box-shadow:0 0 0 2px #5b6cff inset}.qzf{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}.qzf small{color:var(--soft)}#tuC{background:#5b6cff;border-color:#5b6cff;color:#fff;min-width:120px}
+.tuok,.tuend{display:flex;gap:14px;align-items:center;margin-top:14px}.tuend{align-items:flex-start}.tuend .say{font-size:18px}.tuexp{margin-top:8px}
+.tucard{border:3px solid #5b6cff!important}
+@media(max-width:640px){.tuhero{flex-direction:column;text-align:center}.boltw{width:72px;height:72px}.boltw.big{width:110px;height:110px}.capt{font-size:17px}.qzq{font-size:21px}.tuend{flex-direction:column;align-items:center;text-align:center}.seg.pers{display:grid;grid-template-columns:1fr 1fr 1fr}}
+.mcrow{margin-top:10px}.mcbtn{display:block;text-align:center;padding:12px 14px;border-radius:14px;background:#d97757;color:#fff!important;font-weight:800;text-decoration:none;font-size:16px}.mcrow.alt .mcbtn{background:transparent;color:var(--ink)!important;border:2px dashed var(--line);font-size:14px;padding:8px}.mcnote{display:block;color:var(--soft);margin-top:6px}.mcsub{font-size:14px;color:var(--soft);margin:6px 0 0}
+[hidden]{display:none!important}
+.apps{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.apl{display:block;color:var(--soft);font-weight:700;margin-bottom:8px}.appbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.appb{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)!important;text-decoration:none;font-weight:800;font-size:15px;min-height:44px}
+.appb:hover{transform:translateY(-1px)}.ap-claude{border-color:#d97757}.ap-chatgpt{border-color:#10a37f}.ap-gemini{border-color:#6f8cf6}
+.aiq{margin-top:12px}
+@media(max-width:640px){.appb{font-size:14px;gap:5px;padding:10px 4px}}
 </style>
 <script src="sims.js"></script>
 <script src="sims2.js"></script><script src="sims3.js"></script><script src="sims4.js"></script><script src="sims5.js"></script>
@@ -237,7 +277,7 @@ const rerender=()=>{const h=location.hash.slice(1);if(/^ch-/.test(h)){if(CUR&&CH
    if(ms!==JSON.stringify(mergeStore(remote,{})))push();else setSync('saved');if(changed||first)rerender()},
   ()=>{clearTimeout(to);setSync('offline')})}catch(e){setSync('offline')}})();
 const usel=$('#unit');usel.innerHTML=`<option value="progress">📊 My progress report</option>`+UNITS.map(u=>`<option value="${u.u}">${u.icon} ${esc(u.name)}</option>`).join('');
-const fillSel=u=>{const U=UNITS.find(x=>x.u==u)||UNITS[0];if(u=='progress')return;usel.value=U.u;sel.innerHTML=`<option value="home">🏠 All chapters</option>`+U.ch.map(c=>`<option value="${c[0]}">${c[0]}  ${esc(c[1])}</option>`).join('')+`<option value="bank">📝 Unit question bank (100 practice sets)</option>`};fillSel('1');
+const fillSel=u=>{const U=UNITS.find(x=>x.u==u)||UNITS[0];if(u=='progress')return;usel.value=U.u;sel.innerHTML=`<option value="home">🏠 All chapters</option>`+U.ch.map(c=>`<option value="${c[0]}">${c[0]}  ${esc(c[1])}</option>`).join('')+`<option value="bank">📝 Unit question bank (100 practice sets)</option><option value="tutor">🦉 Quiz with Bolt (whiteboard tutor)</option>`};fillSel('1');
 usel.onchange=()=>{if(usel.value=='progress'){location.hash='progress';return}fillSel(usel.value);location.hash='unit-'+usel.value};
 
 /* animation loop */
@@ -282,10 +322,10 @@ const gameBox=(host,g)=>{const d=document.createElement('div');d.className='game
 /* ---------- views ---------- */
 const subnav=html=>$('#sub').innerHTML=html;
 function home(only){
- CUR=null;draws=[];subnav(`<a href="#progress">📊 My progress</a>`+UNITS.map(u=>`<a href="#unit-${u.u}">${u.icon} ${esc(u.name.split(' – ')[0])}</a>`).join(''));if(only)fillSel(only);sel.value='home';document.title='TNPSC 399 Mechanical – Play and Learn';
+ CUR=null;draws=[];subnav(`<a href="#tutor">🦉 Quiz with Bolt</a><a href="#progress">📊 My progress</a>`+UNITS.map(u=>`<a href="#unit-${u.u}">${u.icon} ${esc(u.name.split(' – ')[0])}</a>`).join(''));if(only)fillSel(only);sel.value='home';document.title='TNPSC 399 Mechanical – Play and Learn';
  const list=only?UNITS.filter(u=>u.u==only):UNITS;
  app.innerHTML=`<section class="hero"><div class="w"><h1>TNPSC 399 Mechanical, the fun way ⚙️🔥</h1>
- <p style="font-size:19px">Pick a unit and a chapter from the menus at the top. Every chapter has moving pictures you can control, a <b>Formula bank</b> to memorise every formula, a <b>Formula workout</b> to practise each one, a game after every topic, <b>every past TNPSC question solved</b> with a quick hack, and <b>50 MCQs</b>.</p></div></section>`+(only?'':progressTeaser())+
+ <p style="font-size:19px">Pick a unit and a chapter from the menus at the top. Every chapter has moving pictures you can control, a <b>Formula bank</b> to memorise every formula, a <b>Formula workout</b> to practise each one, a game after every topic, <b>every past TNPSC question solved</b> with a quick hack, and <b>50 MCQs</b>.</p></div></section>`+(only?'':`<section class="sec"><div class="w"><a class="card tucard" href="#tutor" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><div class="boltw m-smug">${BOLT}</div><div><span class="kick">New · Whiteboard tutor</span><h2 style="margin:2px 0">🦉 Quiz with Bolt</h2><p style="margin:0">Timed TNPSC quiz. Get one wrong and Bolt talks, draws on the whiteboard and explains it like teaching a kid.</p></div></a></div></section>`+progressTeaser())+
  list.map(U=>`<section class="sec"><div class="w"><h2>${U.icon} ${esc(U.name)}</h2><p>★★★ = asked a lot, study fully. "Asked N×" = past TNPSC questions solved inside. Green bar = lesson milestones done. Progress is saved to your account.</p><div class="cards">${U.ch.map(c=>{const b=store.mcq[c[0]]||0,m=store.ms[c[0]],p=m&&m.n?Math.round(m.k/m.n*100):0;return `<a class="cc" href="#ch-${c[0].replace('.','-')}"><span class="kick">Lesson ${c[0]} · ${'★'.repeat(c[2])} · asked ${c[3]}×</span><b>${esc(c[1])}${p==100?'<span class="badge">✓ Done</span>':''}</b><div class="meter"><i style="width:${p}%"></i></div><small>Milestones ${p}% · MCQ best ${b}/50</small></a>`}).join('')}${(()=>{const q=(store.qb||{})[U.u]||{sets:0,ans:0,ok:0};return `<a class="cc" href="#bank-${U.u}" style="border:3px dashed var(--hot)"><span class="kick">End of unit · practice</span><b>📝 ${esc(U.name.split(' – ')[0])} question bank</b><div class="meter"><i style="width:${Math.min(100,q.sets)}%"></i></div><small>${q.sets}/100 sets · ${q.ans?Math.round(q.ok/q.ans*100)+'% right':'not started'}</small></a>`})()}</div></div></section>`).join('');
  const t=$('#cfgT'),u=$('#cfgU');const upd=()=>{store.cfg.target=Math.min(95,Math.max(20,+t.value||50));store.cfg.units=Math.min(20,Math.max(UNITS.length,+u.value||10));store.cfg.t=Date.now();save();const o=$('#report');o.outerHTML=report();home.wire&&home.wire()};
  home.wire=wireCfg;home.wire();
@@ -457,6 +497,184 @@ async function bankPage(u){
  $('#qbch').onchange=e=>{S.chf=e.target.value;S.seen.clear();make(false);draw();stat()};
  draw();stat();scrollTo(0,0)}
 window.bankPage=bankPage;
+
+/* ===== Bolt – whiteboard tutor quiz ===== */
+const TUT_KEY='hmt-tutor';
+const TS=Object.assign({u:'all',n:16,timer:1,p:'tsundere',voice:1,always:0},(()=>{try{return JSON.parse(localStorage.getItem(TUT_KEY)||'{}')}catch(e){return {}}})());
+const tsave=()=>{try{localStorage.setItem(TUT_KEY,JSON.stringify(TS))}catch(e){}};
+const PERS={
+ tsundere:{name:'Tsundere Bolt',desc:'teases you, secretly cares',voice:'airy',
+  react:['Th-the {X}?! Seriously?!','{X}?! Are you even studying?!','Baka! It is NOT {X}!','Ugh, {X}? I can’t believe I have to explain this…'],
+  right:['Hmph. Lucky guess.','F-fine, that’s correct. Don’t get cocky!','Correct… n-not that I’m impressed or anything.'],
+  end:['It’s not like I care if you fail or anything…','D-don’t look at me like that! Just remember it!','Hmph. Get the next one right, okay?'],
+  style:'a tsundere anime-style tutor: you tease and scold the student dramatically ("Baka!", "Are you even studying?!", stuttering "Th-the…"), act annoyed, but clearly care and explain very well; end with a flustered line like "It’s not like I care if you fail or anything…". Never insult anything other than the wrong answer; keep it playful, never mean or rude.'},
+ kind:{name:'Kind Bolt',desc:'gentle, encouraging teacher',voice:'rounded',
+  react:['Oh, {X}? Close, but not quite!','Good try! Let’s see why it isn’t {X}.','Hmm, {X}? Let me draw it for you.'],
+  right:['Yes! Perfect! 🎉','Correct! You’re on fire!','Super! Exactly right!'],
+  end:['See? Easy! You’ve got this.','Now you’ll never forget it. Super!','Great learning! On to the next one.'],
+  style:'a warm, patient, encouraging teacher who praises effort, uses gentle humour and lots of “see?” and “easy!”.'},
+ strict:{name:'Strict Sir Bolt',desc:'serious exam coach',voice:'glassy',
+  react:['{X}? Wrong. Pay attention.','No. {X} is incorrect. Write this down.','{X}? That is a classic exam trap.'],
+  right:['Correct. Next.','Right. Keep it up.','Good. That is exam-ready.'],
+  end:['Remember this for the exam.','Revise this tonight. Next question.','This comes in TNPSC. Do not forget.'],
+  style:'a strict but fair exam coach: short, firm sentences, focused on exam traps and how to remember.'}};
+const pick=a=>a[Math.random()*a.length|0];
+const BOLT=`<svg class="bolt" viewBox="0 0 120 120" aria-hidden="true">
+ <path class="ear" d="M26 46 L16 12 L46 32Z"/><path class="ear" d="M94 46 L104 12 L74 32Z"/>
+ <line x1="60" y1="20" x2="60" y2="30" stroke="#5b6cff" stroke-width="3"/><circle cx="60" cy="16" r="6" fill="#5b6cff"/><circle cx="60" cy="16" r="2.4" fill="#fff"/>
+ <ellipse class="body" cx="60" cy="70" rx="45" ry="40"/><ellipse cx="60" cy="88" rx="25" ry="18" fill="#fff4d8"/>
+ <path d="M50 84 q10 6 20 0 M50 92 q10 6 20 0" stroke="#f0c46a" stroke-width="2" fill="none"/>
+ <ellipse class="cheek" cx="28" cy="78" rx="8" ry="4.5"/><ellipse class="cheek" cx="92" cy="78" rx="8" ry="4.5"/>
+ <circle cx="42" cy="60" r="17" fill="#fff" stroke="#5b6cff" stroke-width="5"/><circle cx="78" cy="60" r="17" fill="#fff" stroke="#5b6cff" stroke-width="5"/>
+ <g class="eyes"><circle cx="44" cy="61" r="7" fill="#1d1d2b"/><circle cx="76" cy="61" r="7" fill="#1d1d2b"/><circle cx="46.5" cy="58" r="2.4" fill="#fff"/><circle cx="78.5" cy="58" r="2.4" fill="#fff"/></g>
+ <g class="brow b-angry"><path d="M27 38 L53 47"/><path d="M93 38 L67 47"/></g><g class="brow b-happy"><path d="M28 42 Q41 33 54 42"/><path d="M66 42 Q79 33 92 42"/></g>
+ <g class="brow b-shocked"><path d="M29 34 Q41 27 53 34"/><path d="M67 34 Q79 27 91 34"/></g><g class="brow b-smug"><path d="M28 44 L54 41"/><path d="M66 40 L92 45"/></g>
+ <path class="beak" d="M54 74 L66 74 L60 82Z"/><ellipse class="mouth" cx="60" cy="80" rx="6" ry="5"/>
+ <ellipse cx="44" cy="109" rx="9" ry="4" fill="#ff8c1a"/><ellipse cx="76" cy="109" rx="9" ry="4" fill="#ff8c1a"/></svg>`;
+const BCOL={blue:'#2d5bd7',red:'#e0352b',green:'#1f9d55',black:'#2b2b33',orange:'#f07c12',purple:'#8a3ffc',brown:'#8b5a2b',gray:'#777',pink:'#e0569b'};
+const BFILL={blue:'#dbe6ff',red:'#ffe0dd',green:'#dcf5e6',yellow:'#fff1b8',orange:'#ffe4c7',purple:'#ece0ff',gray:'#eee',pink:'#ffe0ef',brown:'#f1e0cc',none:'none'};
+const num=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):d};
+const ex=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function boardEl(e){if(!e||typeof e!='object')return '';const c=BCOL[e.c]||BCOL.black,f=BFILL[e.f]||'none',X=v=>num(v,0,600,300),Y=v=>num(v,0,380,190),sw=num(e.w,1.5,6,3);
+ switch(e.t){
+  case 'text':{const z=num(e.z,12,40,20),s=String(e.s||'').slice(0,80);if(!s)return '';return `<text class="hw" x="${X(e.x)}" y="${Y(e.y)}" font-size="${Math.round(z*1.3)}" fill="${c}"${e.a=='middle'||e.a=='end'?` text-anchor="${e.a}"`:''}>${ex(s)}</text>`}
+  case 'line':return `<line class="ln" x1="${X(e.x1)}" y1="${Y(e.y1)}" x2="${X(e.x2)}" y2="${Y(e.y2)}" stroke="${c}" stroke-width="${sw+0.5}"/>`;
+  case 'arrow':return `<line class="ln" x1="${X(e.x1)}" y1="${Y(e.y1)}" x2="${X(e.x2)}" y2="${Y(e.y2)}" stroke="${c}" stroke-width="${sw+0.5}" marker-end="url(#ah-${e.c in BCOL?e.c:'black'})"/>`;
+  case 'circle':return `<circle class="ln" cx="${X(e.x)}" cy="${Y(e.y)}" r="${num(e.r,3,170,30)}" stroke="${c}" stroke-width="${sw+0.5}" fill="${f}"/>`;
+  case 'ellipse':return `<ellipse class="ln" cx="${X(e.x)}" cy="${Y(e.y)}" rx="${num(e.rx,3,290,40)}" ry="${num(e.ry,3,180,25)}" stroke="${c}" stroke-width="${sw+0.5}" fill="${f}"/>`;
+  case 'rect':return `<rect class="ln" x="${X(e.x)}" y="${Y(e.y)}" width="${num(e.w2??e.wd??e.width,4,600,80)}" height="${num(e.h,4,380,50)}" rx="${num(e.r,0,30,6)}" stroke="${c}" stroke-width="${sw+0.5}" fill="${f}"/>`;
+  case 'path':{const d=String(e.d||'');if(!/^[MLHVCSQTAZmlhvcsqtaz0-9.,\s-]{3,1500}$/.test(d))return '';return `<path class="ln" d="${d}" stroke="${c}" stroke-width="${sw+0.5}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`}
+  case 'cross':{const x=X(e.x),y=Y(e.y),s=num(e.s,8,160,30);return `<path class="ln" d="M${x-s} ${y-s} L${x+s} ${y+s} M${x+s} ${y-s} L${x-s} ${y+s}" stroke="${BCOL.red}" stroke-width="5" stroke-linecap="round" fill="none"/>`}
+  case 'tick':{const x=X(e.x),y=Y(e.y),s=num(e.s,8,80,18);return `<path class="ln" d="M${x-s} ${y} L${x-s/3} ${y+s*.7} L${x+s} ${y-s*.8}" stroke="${BCOL.green}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`}
+  case 'underline':{const x=X(e.x),y=Y(e.y),w=num(e.wd??e.width??e.w2,10,560,120);return `<path class="ln" d="M${x} ${y} q${w/4} 5 ${w/2} 0 t${w/2} 0" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+  default:return ''}}
+function animEl(node,ms){if(node.tagName=='text'){let w=600;try{w=node.getBBox().width+12}catch(e){}const id='cp'+Math.random().toString(36).slice(2,8),svg=node.ownerSVGElement;
+  const cp=document.createElementNS('http://www.w3.org/2000/svg','clipPath');cp.id=id;const r=document.createElementNS('http://www.w3.org/2000/svg','rect');let bb={x:0,y:0,height:400};try{bb=node.getBBox()}catch(e){}
+  r.setAttribute('x',bb.x-6);r.setAttribute('y',bb.y-8);r.setAttribute('height',bb.height+16);r.setAttribute('width',0);cp.appendChild(r);svg.querySelector('defs').appendChild(cp);node.setAttribute('clip-path',`url(#${id})`);
+  const t0=performance.now(),d=Math.max(250,Math.min(ms,w*9));const f=t=>{const k=Math.min(1,(t-t0)/d);r.setAttribute('width',w*k+12);if(k<1)requestAnimationFrame(f);else node.removeAttribute('clip-path')};requestAnimationFrame(f);return}
+ let L=0;try{L=node.getTotalLength()}catch(e){}if(!L)return;node.style.strokeDasharray=L;node.style.strokeDashoffset=L;node.getBoundingClientRect();node.style.transition=`stroke-dashoffset ${Math.max(250,Math.min(ms,L*4))}ms ease`;node.style.strokeDashoffset=0;
+ const fl=node.getAttribute('fill');if(fl&&fl!='none'){node.style.fillOpacity=0;setTimeout(()=>{node.style.transition+=',fill-opacity .4s';node.style.fillOpacity=1},Math.min(ms,L*4))}}
+/* speech: Claude voice, else browser voice outside Claude */
+const Voice={t:null,ready:false,async init(){if(this.ready)return this.t;this.ready=true;try{this.t=window.claude&&claude.use?await claude.use('tts'):null}catch(e){this.t=null}return this.t},
+ async say(text,v){if(!TS.voice)return false;const t=await this.init();if(t){try{await t.speak(text,{voice:v,language:/[஀-௿]/.test(text)?'ta':'en'});return true}catch(e){if(e&&e.code=='not_granted'){TS.voice=0;tsave()}return e&&e.code=='stopped'?'stopped':false}}
+  if(!window.claude&&window.speechSynthesis){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(text);u.rate=1.05;u.pitch=1.3;u.onend=()=>r(true);u.onerror=()=>r(false);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){r(false)}})}return false},
+ stop(){try{this.t&&this.t.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* the whiteboard player */
+function Board(host,q,P){
+ host.innerHTML=`<div class="wb"><div class="wbh"><span><b>Whiteboard Tutor</b> · Question ${q.no}</span><span class="wbs"><i></i> <em>Ready</em></span></div>
+ <svg class="wbsvg" viewBox="0 0 600 380" role="img" aria-label="Whiteboard explanation"><defs>${Object.keys(BCOL).map(k=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="${BCOL[k]}"/></marker>`).join('')}</defs><g class="wbg"></g></svg>
+ <div class="wbfoot"><div class="boltw m-shocked">${BOLT}</div><div class="wbcap"><div class="wave">${'<i></i>'.repeat(26)}</div><div class="capt" aria-live="polite"></div></div></div>
+ <div class="wbctl"><button class="wbrep" disabled>🔁 Replay</button><button class="wbvo">${TS.voice?'🔊 Voice on':'🔇 Voice off'}</button><button class="wbskip">⏭ Skip</button></div>${aiApps(()=>`${MYC_SYS}\n\nExplain this TNPSC question to me on a whiteboard-style diagram.\nQuestion: ${strip(q.q)}\nOptions: ${q.o.map((o,i)=>'ABCD'[i]+') '+strip(o)).join(' | ')}\nCorrect answer: ${'ABCD'[q.a]}) ${strip(q.o[q.a])}\nBook explanation: ${strip(q.w||'')}\nLesson: ${strip(q.chn||'')}\nTell me why the correct answer is right and why the others are wrong.`,'Explain this question in your AI app:')}</div>`;
+ wireApps(host);const rep=host.querySelector('.wbrep'),skip=host.querySelector('.wbskip'),vo=host.querySelector('.wbvo'),g=host.querySelector('.wbg'),bw=host.querySelector('.boltw'),cap=host.querySelector('.capt'),st=host.querySelector('.wbs em'),wb=host.querySelector('.wb');let stop=false,script=null,run=0;
+ const mood=m=>{bw.className='boltw m-'+(['angry','happy','shocked','smug','blush'].includes(m)?m:'smug')};
+ const talk=v=>{if(!wb.isConnected)return;wb.classList.toggle('talking',v);st.textContent=v?'Talking':'Listening'};
+ const showCap=(s,hi)=>{const H=(hi||[]).map(x=>String(x).toLowerCase()).filter(Boolean);const words=String(s).split(/\s+/);cap.innerHTML='';
+   words.forEach((w,i)=>{const sp=document.createElement('span');const bare=w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');if(H.some(h=>h.split(/\s+/).some(p=>p.replace(/[^\p{L}\p{N}]/gu,'')==bare&&bare)))sp.className='hi';sp.textContent=w+' ';sp.style.animationDelay=(i*0.12)+'s';cap.appendChild(sp)})};
+ const drawStep=async(s,my)=>{const els=(Array.isArray(s.draw)?s.draw:[]).slice(0,10);const per=Math.max(350,Math.min(1400,(String(s.say||'').split(/\s+/).length*330)/Math.max(1,els.length)));
+   for(const e of els){if(stop||my!=run||!wb.isConnected)return;const h=boardEl(e);if(!h)continue;g.insertAdjacentHTML('beforeend',h);animEl(g.lastElementChild,per*.85);await wait(per)}};
+ const play=async(sc,opt={})=>{script=sc;const my=++run;stop=false;g.innerHTML='';rep.disabled=true;
+   if(sc.title){g.insertAdjacentHTML('beforeend',`<text class="hw" x="24" y="44" font-size="40" fill="${BCOL.blue}">${ex(String(sc.title).slice(0,40))}</text>`);animEl(g.lastElementChild,700);g.insertAdjacentHTML('beforeend',boardEl({t:'underline',x:24,y:56,wd:Math.min(520,String(sc.title).length*17),c:'blue'}));animEl(g.lastElementChild,700)}
+   let idx=-1;for(const s of (sc.steps||[]).slice(0,8)){idx++;if(stop||my!=run)break;if(idx==0&&opt.silentFirst){mood(s.mood);for(const e of (s.draw||[]).slice(0,10)){const h=boardEl(e);if(!h)continue;g.insertAdjacentHTML('beforeend',h);animEl(g.lastElementChild,350);await wait(300)}continue}mood(s.mood);showCap(s.say||'',s.hi);talk(true);const words=String(s.say||'').split(/\s+/).length;
+    const sp=Voice.say(String(s.say||'').replace(/\*/g,''),P.voice);const dr=drawStep(s,my);const r=await sp;if(r==='stopped'){stop=true;break}if(!r)await wait(Math.max(1500,words*330));await dr;talk(false);await wait(350)}
+   if(!wb.isConnected||my!=run)return false;talk(false);st.textContent='Done';rep.disabled=false;return true};
+ rep.onclick=()=>script&&play(script,{});
+ skip.onclick=()=>{stop=true;run++;Voice.stop();talk(false);if(script){g.innerHTML='';(script.steps||[]).forEach(s=>(s.draw||[]).forEach(e=>g.insertAdjacentHTML('beforeend',boardEl(e))));if(script.title)g.insertAdjacentHTML('afterbegin',`<text class="hw" x="24" y="44" font-size="40" fill="${BCOL.blue}">${ex(String(script.title).slice(0,40))}</text>`+boardEl({t:'underline',x:24,y:56,wd:Math.min(520,String(script.title).length*17),c:'blue'}));const last=(script.steps||[]).slice(-1)[0];if(last){mood(last.mood);showCap(last.say,last.hi)}}st.textContent='Done';rep.disabled=false};
+ vo.onclick=e=>{TS.voice=TS.voice?0:1;tsave();e.target.textContent=TS.voice?'🔊 Voice on':'🔇 Voice off';if(!TS.voice)Voice.stop()};
+ return {play,mood,showCap,talk,stop:()=>{stop=true;run++;Voice.stop()}}}
+/* fallback script, no AI needed */
+function localScript(q,picked,P,right){const R1=q.o[q.a],W=picked!=null?q.o[picked]:'';const why=strip(q.w||'').trim();const wrap=(t,n)=>{const out=[];let line='';for(const w of t.split(/\s+/)){if((line+' '+w).trim().length>n){out.push(line.trim());line=w}else line+=' '+w}if(line.trim())out.push(line.trim());return out};
+ const ra=wrap(strip(R1),30).slice(0,2),wa=wrap(strip(W),30).slice(0,2),wy=wrap(why,46).slice(0,4);const steps=[];
+ if(!right)steps.push({say:pick(P.react).replace('{X}',strip(W).slice(0,60)),mood:'shocked',hi:[strip(W)],draw:[...wa.map((t,i)=>({t:'text',x:40,y:110+i*28,s:t,c:'red',z:22})),{t:'cross',x:28+Math.min(260,wa[0]?.length*6||60),y:104+(wa.length-1)*14,s:Math.max(18,wa.length*18)}]});
+ steps.push({say:`The right answer is ${strip(R1)}.`,mood:right?'happy':'angry',hi:[strip(R1)],draw:[...ra.map((t,i)=>({t:'text',x:right?40:330,y:110+i*28,s:t,c:'green',z:22})),{t:'tick',x:right?24:314,y:104,s:14}]});
+ if(wy.length)steps.push({say:why.length>220?why.slice(0,220)+'…':why,mood:'smug',hi:[],draw:wy.map((t,i)=>({t:'text',x:40,y:210+i*30,s:t,c:'black',z:20}))});
+ steps.push({say:right?pick(P.right):pick(P.end),mood:right?'smug':'blush',hi:[],draw:[]});
+ return {title:(strip(q.chn||'Quick lesson')).slice(0,34),steps}}
+/* AI script */
+async function aiScript(q,picked,P,right){let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(!sample)return null;
+ const ck='hmt-wb-'+TS.p+'-'+(right?'r':'w'+picked)+'-'+strip(q.q).slice(0,80);try{const c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&c.steps)return c}catch(e){}
+ const prompt=`You are "Bolt", a cute robot-owl whiteboard tutor in a TNPSC Mechanical Engineering (subject 399) exam-prep app. Personality: ${P.style}
+The student answered a multiple-choice question. Teach the idea on a whiteboard like explaining to a kid, with an everyday Indian example if it helps.
+Question: ${strip(q.q)}
+Options: ${q.o.map((o,i)=>'ABCD'[i]+') '+strip(o)).join(' | ')}
+Correct answer: ${'ABCD'[q.a]}) ${strip(q.o[q.a])}
+Student picked: ${picked==null?'(nothing)':'ABCD'[picked]+') '+strip(q.o[picked])} – ${right?'CORRECT':'WRONG'}
+Explanation from the book: ${strip(q.w||'')}
+Lesson: ${strip(q.chn||'')}
+
+Reply with ONLY a JSON object, no other text:
+{"title":"short board title, max 28 chars, e.g. 'Control charts 101'","steps":[{"say":"one spoken sentence or two, max 28 words, in character","hi":["1-3 key words from say to highlight"],"mood":"angry|shocked|smug|happy|blush","draw":[elements]}]}
+Use 4 to 6 steps. ${right?'First step: grudging/happy reaction to the correct answer, then reinforce WHY it is right.':'First step: react to the wrong pick (quote it), then show why it is wrong and what is right.'} Last step: a short in-character closing line (draw may be empty).
+The board is 600 wide × 380 high; the title is already drawn at top-left (y 20–60), so draw between y=75 and y=370, x=15 to 585. Spread drawings out; never overlap text. Elements (draw them like a teacher sketching a simple labelled diagram – shapes, arrows, crosses, ticks – not just text):
+{"t":"text","x":..,"y":..(baseline),"s":"max 26 chars","c":"blue|red|green|black|orange|purple","z":16-28}
+{"t":"line"|"arrow","x1":..,"y1":..,"x2":..,"y2":..,"c":..}
+{"t":"circle","x":..,"y":..,"r":..,"c":..,"f":"none|blue|red|green|yellow|orange|gray"}
+{"t":"ellipse","x":..,"y":..,"rx":..,"ry":..,"c":..,"f":..}
+{"t":"rect","x":..,"y":..,"wd":..,"h":..,"c":..,"f":..}
+{"t":"path","d":"SVG path using M L Q C Z with absolute numbers","c":..,"f":..}
+{"t":"cross","x":..,"y":..,"s":20-40}  (red X over a wrong thing)
+{"t":"tick","x":..,"y":..,"s":12-20}
+{"t":"underline","x":..,"y":..,"wd":..,"c":..}
+Each step adds 1–6 elements. Text ~ 0.55×z px wide per character – keep it inside the board. Total under 24 elements. Facts must match the correct answer and the book explanation; don't invent numbers.`;
+ try{const r=await sample(prompt,{cache:false,modelTier:'default'});let t=r.text.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');const j=JSON.parse(t.slice(a,b+1));
+  if(!j||!Array.isArray(j.steps)||!j.steps.length)return null;j.steps=j.steps.filter(s=>s&&s.say).map(s=>({say:String(s.say).slice(0,300),hi:Array.isArray(s.hi)?s.hi.slice(0,4).map(String):[],mood:String(s.mood||'smug'),draw:Array.isArray(s.draw)?s.draw.slice(0,8):[]}));
+  try{localStorage.setItem(ck,JSON.stringify(j))}catch(e){}return j}catch(e){return null}}
+/* the quiz page */
+async function tutorPage(){CUR=null;draws=[];sel.value='home';document.title='Bolt – whiteboard tutor quiz – TNPSC 399';
+ subnav(`<a href="#home">🏠 Home</a><a href="#progress">📊 My progress</a>`+UNITS.map(x=>`<a href="#bank-${x.u}">📝 ${esc(x.name.split(' – ')[0])} bank</a>`).join(''));
+ const P=()=>PERS[TS.p]||PERS.tsundere;
+ const setup=()=>{app.innerHTML=`<section class="hero"><div class="w tuhero"><div class="boltw big m-smug">${BOLT}</div><div><div class="kick">New · Whiteboard tutor quiz</div><h1>Quiz with Bolt 🦉</h1><p style="font-size:18px">Answer TNPSC questions against the clock. Get one wrong and <b>Bolt</b> jumps onto the whiteboard – <b>talks</b>, <b>draws a diagram</b> and explains the right answer like teaching a kid.</p></div></div></section>
+ <section class="sec"><div class="w"><div class="card tuset">
+ <label><b>📚 Questions from</b><select id="tuU"><option value="all">🎲 All 10 units mixed</option>${UNITS.map(u=>`<option value="${u.u}"${TS.u==u.u?' selected':''}>${u.icon} ${esc(u.name)}</option>`).join('')}</select></label>
+ <div><b>🔢 How many questions</b><div class="seg" data-k="n">${[10,16,25].map(n=>`<button data-v="${n}">${n}</button>`).join('')}</div></div>
+ <div><b>🦉 Bolt’s personality</b><div class="seg pers" data-k="p">${Object.entries(PERS).map(([k,v])=>`<button data-v="${k}">${v.name.replace(' Bolt','')}<small>${v.desc}</small></button>`).join('')}</div></div>
+ <div><b>⚙️ Options</b><div class="seg" data-k="timer"><button data-v="1">⏱ Timer on</button><button data-v="0">No timer</button></div><div class="seg" data-k="voice"><button data-v="1">🔊 Bolt talks</button><button data-v="0">🔇 Text only</button></div><div class="seg" data-k="always"><button data-v="0">Explain only when wrong</button><button data-v="1">Explain every answer</button></div></div>
+ <button id="tuGo" class="tugo">▶ Start the quiz</button>
+ <p class="tunote">${window.claude?'Bolt’s diagrams are drawn live by AI. The first time, Claude asks you to allow the page to use AI and to speak.':'You are on the offline copy: Bolt explains with the book answer. For AI-drawn diagrams open the site in Claude.'}</p></div></div></section>`;
+  if(TS.u!='all')$('#tuU').value=TS.u;
+  const mark=()=>document.querySelectorAll('.tuset .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(TS[g.dataset.k])==b.dataset.v)));mark();
+  document.querySelector('.tuset').onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.closest('.seg').dataset.k;TS[k]=k=='p'?b.dataset.v:+b.dataset.v;tsave();mark()};
+  $('#tuU').onchange=e=>{TS.u=e.target.value;tsave()};$('#tuGo').onclick=start;scrollTo(0,0)};
+ const start=async()=>{Voice.init();const us=TS.u=='all'?UNITS:UNITS.filter(u=>u.u==TS.u);app.innerHTML=`<div class="loading">Bolt is picking ${TS.n} questions…</div>`;
+  await Promise.allSettled(us.flatMap(U=>U.ch.map(c=>load(c[0]))));const pool=[],gens=[];
+  us.forEach(U=>U.ch.forEach(c=>{const C=CH[c[0]];if(!C)return;const FX=fxOf(C);genMcq(C,FX,60,true).forEach(m=>{if(!/^(Match|Sort|True or false|Order)/i.test(strip(m[0])))pool.push({m,ch:c[0],chn:c[1],u:U.u})});
+   FX.filter(f=>f.gen).forEach(g=>gens.push({g,ch:c[0],chn:c[1],u:U.u}))}));
+  const nc=Math.min(gens.length?Math.round(TS.n*.2):0,gens.length);let items=shuf(pool).slice(0,TS.n-nc);
+  for(let k=0;k<nc*6&&items.length<TS.n;k++){const g=gens[Math.random()*gens.length|0];let r;try{r=g.g.gen(R)}catch(e){continue}const m=calcMcq(r);if(m)items.push({m,ch:g.ch,chn:g.chn,u:g.u})}
+  const Q=shuf(items).map((x,i)=>{const o=x.m[1].split('|'),ix=shuf(o.map((_,k)=>k));return {no:i+1,q:x.m[0],o:ix.map(k=>o[k]),a:ix.indexOf(x.m[2]),w:x.m[3],ch:x.ch,chn:x.chn,u:x.u}});
+  quiz(Q)};
+ const quiz=Q=>{const S={i:0,ans:[],t0:Date.now(),lim:Q.length*40*1000,timer:null,done:false};const Uname=TS.u=='all'?'All units':UNITS.find(u=>u.u==TS.u).name.split(' – ')[1];
+  app.innerHTML=`<section class="sec tuq"><div class="w"><div class="card qz"><div class="qzh"><span class="qzt">🦉 ${esc(Uname)} quiz</span><span class="qztime" ${TS.timer?'':'hidden'}>⏱ <b id="tuT"></b></span></div><div class="meter"><i id="tuBar"></i></div>
+  <div class="qzk" id="tuK"></div><div class="qzq" id="tuQ"></div><div class="qzo" id="tuO"></div><div class="qzf"><small id="tuHint">Pick one answer</small><button id="tuC" disabled>Check</button></div></div><div id="tuB"></div></div></section>`;
+  const tick=()=>{if(!TS.timer)return;const l=Math.max(0,S.lim-(Date.now()-S.t0));$('#tuT')&&($('#tuT').textContent=`${String(l/60000|0).padStart(2,'0')}:${String((l/1000|0)%60).padStart(2,'0')}`);if(l<=0&&!S.done)finish()};S.timer=setInterval(tick,500);tick();
+  let sel_=null,brd=null;
+  const show=()=>{const q=Q[S.i];sel_=null;$('#tuK').textContent=`Question ${S.i+1} of ${Q.length} · Lesson ${q.ch}`;$('#tuBar').style.width=(S.i/Q.length*100)+'%';$('#tuQ').innerHTML=q.q;
+   $('#tuO').innerHTML=q.o.map((o,j)=>`<button data-j="${j}"><span class="L">${'ABCD'[j]}</span><span>${o}</span></button>`).join('');$('#tuC').disabled=true;$('#tuC').textContent='Check';$('#tuHint').textContent='Pick one answer';$('#tuB').innerHTML='';if(brd){brd.stop();brd=null}};
+  $('#tuO').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||S.ans[S.i]!=null)return;sel_=+b.dataset.j;$('#tuO').querySelectorAll('button').forEach(x=>x.classList.toggle('pk',x==b));$('#tuC').disabled=false};
+  $('#tuC').onclick=async()=>{const q=Q[S.i];if(S.ans[S.i]!=null){next();return}if(sel_==null)return;S.ans[S.i]=sel_;const ok=sel_==q.a;
+   const qb=qbOf(q.u);qb.ans++;if(ok)qb.ok++;qb.t=Date.now();save();
+   $('#tuO').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==q.a)x.classList.add('ok');else if(j==sel_)x.classList.add('no')});
+   $('#tuC').textContent=S.i+1<Q.length?'Next question →':'See my score →';$('#tuHint').textContent=ok?'✔ Correct!':'✗ Wrong – watch Bolt explain';
+   if(ok&&!TS.always){$('#tuB').innerHTML=`<div class="card tuok"><div class="boltw m-smug">${BOLT}</div><div><b>${esc(pick(P().right))}</b><br><button class="tuexp">🦉 Explain anyway</button></div></div>`;$('#tuB .tuexp').onclick=()=>explain(q,sel_,true);Voice.say(strip(pick(P().right)),P().voice);return}
+   explain(q,sel_,ok)};
+  const explain=async(q,picked,ok)=>{const host=$('#tuB');const bd=Board(host,q,P());brd=bd;host.scrollIntoView({behavior:'smooth',block:'start'});const loc=localScript({...q},picked,P(),ok);
+   const aiP=aiScript(q,picked,P(),ok);
+   if(!window.claude||!claude.use){await bd.play(loc);return}
+   // react instantly while AI draws its plan
+   bd.mood(ok?'smug':'shocked');const r0=ok?pick(P().right):pick(P().react).replace('{X}',strip(q.o[picked]).slice(0,50));bd.showCap(r0+' …wait, let me draw it.',[ok?'':strip(q.o[picked])]);bd.talk(true);const v0=Voice.say(r0,P().voice);
+   const sc=await aiP;await v0;bd.talk(false);if(!host.isConnected)return;
+   if(sc)await bd.play(sc,{silentFirst:true});else await bd.play(loc,{silentFirst:!ok})};
+  const next=()=>{if(brd){brd.stop();brd=null}if(S.i+1<Q.length){S.i++;show();$('.qz').scrollIntoView({block:'start'})}else finish()};
+  const finish=()=>{S.done=true;clearInterval(S.timer);if(brd){brd.stop();brd=null}const n=Q.length,k=Q.filter((q,i)=>S.ans[i]==q.a).length,secs=Math.round((Date.now()-S.t0)/1000);
+   const line=k>=n*.8?P().right[0]:k>=n*.5?P().end[2]:P().end[0];
+   app.innerHTML=`<section class="sec"><div class="w"><div class="card tuend"><div class="boltw big m-${k>=n*.8?'happy':k>=n*.5?'smug':'blush'}">${BOLT}</div><div><h2>You scored ${k} / ${n}</h2><p>${Math.round(k/n*100)}% · ${Math.floor(secs/60)} min ${secs%60} s</p><p class="say"><b>Bolt:</b> ${esc(line)}</p><div class="aibtns"><button id="tuAgain">🔄 New quiz</button><button id="tuSet">⚙️ Change settings</button></div></div></div>
+   <h3 style="margin-top:20px">Review</h3>${Q.map((q,i)=>{const a=S.ans[i],ok=a==q.a;return `<div class="card tq"><div class="qbtag">${ok?'✔':'✗'} Question ${i+1} · Lesson ${q.ch}</div><div class="qq">${q.q}</div>${a==null?'<p>⏭ Not answered</p>':''}${whyHtml({...q},a==null?q.a:a)}<button class="tuexp" data-i="${i}">🦉 Explain on the whiteboard</button><div class="tuexb"></div></div>`}).join('')}</div></section>`;
+   $('#tuAgain').onclick=start;$('#tuSet').onclick=setup;
+   app.querySelectorAll('.tuexp[data-i]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,q=Q[i],a=S.ans[i];if(brd)brd.stop();const host=b.nextElementSibling;brd=Board(host,q,P());const sc=(await aiScript(q,a,P(),a==q.a))||localScript(q,a,P(),a==q.a);brd.play(sc)});scrollTo(0,0)};
+  show()};
+ setup()}
+window.tutorPage=tutorPage;
+
 const svgImg=src=>{src=src.trim();const m=src.match(/<svg[\s\S]*<\/svg>/i);if(!m)return '';let v=m[0];if(!/xmlns=/.test(v))v=v.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
  return `<figure class="aifig"><img alt="Diagram drawn by the AI teacher" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(v)}"></figure>`};
 const mdSafe=t=>{const parts=String(t).split(/```/);if(parts.length>1){let h='';parts.forEach((p,i)=>{if(i%2==0)h+=mdCore(p);else{const lang=(p.match(/^(\w+)/)||[])[1]||'',body=p.replace(/^\w*\n?/,'');
@@ -493,8 +711,27 @@ const AI_TOPIC={
  tamil:`Explain this same topic in simple Tamil (தமிழ்), like a friendly teacher talking to a child. Keep technical terms and formulas in English in brackets, for example அழுத்தம் (pressure). Include a small example and a short recap.`,
  example:`Give 4–6 real-life, everyday examples (Indian home, street or factory) that show the ideas of this topic. For each: the example and one line on which idea it shows.`,
  exam:`Give only the exam points for this topic: the facts and formulas most likely to be asked, common traps, and a quick calculation shortcut if there is a formula. Bullet points.`};
+
+const MYC_SYS=`You are my friendly, patient teacher. I am preparing for the TNPSC Combined Technical Services exam (Mechanical engineering, subject code 399). Explain like teaching a bright 12-year-old: short sentences, everyday Indian examples (kitchen, bicycle, cricket, auto-rickshaw, ceiling fan, pressure cooker), plain meaning before any technical word. Draw simple labelled diagrams to show the idea (as an image, SVG or visual if you can). Give formulas in plain text with what every letter means and a tiny worked example. End with the exam traps and a short recap. Stay on the content below.`;
+function myClaudeURL(prompt){return 'https://claude.ai/new?q='+encodeURIComponent(prompt.slice(0,6500))}
+function myClaudeBtn(prompt,label){const id='mc'+Math.random().toString(36).slice(2,8);setTimeout(()=>{const a=document.getElementById(id);if(!a)return;a.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(prompt).catch(()=>{})}catch(e){}const n=a.nextElementSibling;if(n&&n.classList.contains('mcnote'))n.hidden=false}},0);
+ return `<a id="${id}" class="mcbtn" href="${myClaudeURL(prompt)}" target="_blank" rel="noopener">${label||'📱 Ask in my Claude app'}</a><small class="mcnote" hidden>Opening Claude… The question is also copied – if the box is empty, just paste it and send.</small>`}
+
+const AI_APPS=[{k:'claude',n:'Claude',ic:'<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#d97757" d="M12 2l1.6 6.2L20 6l-4.6 4.6L22 12l-6.6 1.4L20 18l-6.4-2.2L12 22l-1.6-6.2L4 18l4.6-4.4L2 12l6.6-1.4L4 6l6.4 2.2z"/></svg>',url:p=>'https://claude.ai/new?q='+encodeURIComponent(p.slice(0,6500))},
+ {k:'chatgpt',n:'ChatGPT',ic:'<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#10a37f"/><path d="M8 9.5a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z" fill="none" stroke="#fff" stroke-width="2"/></svg>',url:p=>'https://chatgpt.com/?q='+encodeURIComponent(p.slice(0,6500))},
+ {k:'gemini',n:'Gemini',ic:'<svg viewBox="0 0 24 24" width="18" height="18"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset="1" stop-color="#a142f4"/></linearGradient></defs><path fill="url(#gmg)" d="M12 1c.6 5.6 5.4 10.4 11 11-5.6.6-10.4 5.4-11 11-.6-5.6-5.4-10.4-11-11C6.6 11.4 11.4 6.6 12 1z"/></svg>',url:()=>'https://gemini.google.com/app',paste:true}];
+const appPrompts=new WeakMap();
+function aiApps(getPrompt,label){const id='ap'+Math.random().toString(36).slice(2,8);aiApps.q=aiApps.q||{};aiApps.q[id]=getPrompt;
+ return `<div class="apps" data-ap="${id}"><small class="apl">${label}</small><div class="appbtns">${AI_APPS.map(a=>`<a class="appb ap-${a.k}" data-app="${a.k}" href="${a.k=='gemini'?'https://gemini.google.com/app':'#'}" target="_blank" rel="noopener">${a.ic}<span>${a.n}</span></a>`).join('')}</div><small class="mcnote" hidden></small></div>`}
+function wireApps(root){root.querySelectorAll('.apps').forEach(box=>{const gp=(aiApps.q||{})[box.dataset.ap];if(!gp)return;
+ box.querySelectorAll('.appb').forEach(a=>a.onclick=()=>{const app=AI_APPS.find(x=>x.k==a.dataset.app),p=gp();try{navigator.clipboard&&navigator.clipboard.writeText(p).catch(()=>{})}catch(e){}a.href=app.url(p);
+  const n=box.querySelector('.mcnote');n.hidden=false;n.textContent=app.paste?`Opening ${app.n}… Your question is copied – tap the message box, Paste, and send.`:`Opening ${app.n} with your question ready – just press send. (It's also copied, in case the box is empty: Paste it.)`})})}
 function aiBox(host,o){if(!host)return;const key='hmt-ai-'+o.key;let msgs=[],busy=false;const M=o.modes;
- host.innerHTML=`<div class="aibtns"><button class="aigo" style="background:var(--cold);border-color:var(--cold);color:#fff">${o.label}</button><button data-ai="simpler" hidden>🧸 Even simpler</button><button data-ai="tamil" hidden>🗣️ In Tamil</button><button data-ai="example" hidden>🏠 More examples</button><button data-ai="exam" hidden>🎯 Exam points</button></div><div class="aiout" aria-live="polite"></div><div class="aiq" hidden><input placeholder="Ask the AI teacher about this…" aria-label="Your question"><button class="aiask">Ask</button></div>`;
+ const hasAI=!!(window.claude&&claude.use);const mcp=`${MYC_SYS}\n\n${o.ctx()}\n\n${M.main}`;
+ host.innerHTML=`<div class="aibtns"${hasAI?'':' hidden'}><button class="aigo" style="background:var(--cold);border-color:var(--cold);color:#fff">${o.label}</button><button data-ai="simpler" hidden>🧸 Even simpler</button><button data-ai="tamil" hidden>🗣️ In Tamil</button><button data-ai="example" hidden>🏠 More examples</button><button data-ai="exam" hidden>🎯 Exam points</button></div><div class="aiout" aria-live="polite"></div>
+ <div class="aiq"><input placeholder="${hasAI?'Type your question…':'Type your question (optional)…'}" aria-label="Your question"><button class="aiask"${hasAI?'':' hidden'}>Ask</button></div>
+ ${aiApps(()=>{const v=host.querySelector('.aiq input').value.trim();return `${MYC_SYS}\n\n${o.ctx()}\n\n${v?`My question: ${v}\nAnswer it simply, like teaching a kid, with an example and a diagram. Then briefly explain the rest of this ${o.key.includes('-t')?'topic':'lesson'}.`:M.main}`},hasAI?'Or explain it in another AI app:':'Explain it with your AI app:')}`;
+ wireApps(host);if(!hasAI)return;
  const out=host.querySelector('.aiout'),go=host.querySelector('.aigo'),qrow=host.querySelector('.aiq'),q=qrow.querySelector('input');
  const showBtns=()=>{host.querySelectorAll('[data-ai]').forEach(b=>b.hidden=false);qrow.hidden=false;go.textContent='🔄 Explain again'};
  const render=cur=>{out.innerHTML=msgs.map(m=>m.role=='user'?(m.show?`<div class="aiyou">🙋 ${mdSafe(m.show).replace(/^<p>|<\/p>$/g,'')}</div>`:''):mdSafe(m.content)).join('')+(cur!=null?(cur?mdSafe(cur):'<p class="think">🤔 The AI teacher is thinking…</p>'):'')};
@@ -502,7 +739,7 @@ function aiBox(host,o){if(!host)return;const key='hmt-ai-'+o.key;let msgs=[],bus
  const lock=v=>host.querySelectorAll('button').forEach(b=>b.disabled=v);
  const ask=async(prompt,show,fresh)=>{if(busy)return;busy=true;
   let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}
-  if(!sample){out.innerHTML='<p class="think">The AI teacher works when this page is opened in Claude while signed in. Please open the lesson there and try again.</p>';busy=false;return}
+  if(!sample){out.innerHTML=`<p class="think">The built-in AI teacher isn't available in this view – pick Claude, ChatGPT or Gemini below to get the same explanation in your app.</p>`;busy=false;return}
   if(fresh)msgs=[];
   const first=!msgs.length,userMsg={role:'user',content:(first?`${AI_SYS}\n\n${o.ctx()}\n\n`:'')+prompt,show};
   const conv=[...msgs,userMsg];msgs=conv;render('');lock(true);
@@ -521,7 +758,6 @@ function topicText(c,meta,FX,i){const s=c.secs[i],g=(Array.isArray(s.game)?s.gam
  const fs=(s.f||[]).map(f=>strip(f.f)).concat(FX.length?['(lesson formulas, use only those that belong to this topic): '+FX.map(f=>`${strip(f.n)}: ${strip(f.f)}`).join(' ; ')]:[]);
  return `Lesson ${meta[0]}: ${meta[1]}\n<topic>\nTOPIC ${i+1}: ${strip(s.h)}\n${strip(s.html).replace(/\s+/g,' ').trim()}${facts.length?'\nKEY FACTS: '+facts.join(' | '):''}${fs.length?'\nFORMULAS: '+fs.join('\n'):''}\n</topic>`.slice(0,9000)}
 function aiTeach(id,c,meta,FX){
- if(!window.claude||!claude.use){const note=`<p style="margin:8px 0 0">🤖 The AI teacher works in the Claude version of this site. <a href="https://claude.ai/artifact/6p7CRX9DMtp5rPDdxufLSg" target="_blank" rel="noopener">Open this lesson there</a> (sign in to Claude) to use it.</p>`;const l=$('#aiL');if(l)l.innerHTML=note;document.querySelectorAll('.aix').forEach(x=>x.remove());return}
  aiBox($('#aiL'),{key:id,label:'✨ Explain this whole lesson with AI',show:'Explain this lesson to me',modes:AI_MODES,ctx:()=>`Here is the lesson content:\n<lesson>\n${lessonText(c,meta,FX)}\n</lesson>`});
  c.secs.forEach((s,i)=>{const h=document.querySelector(`#s${i} .aix`);if(h)aiBox(h.querySelector('.aibx'),{key:id+'-t'+i,label:`🤖 Explain “${strip(s.n||s.h)}” with AI`,show:`Explain “${strip(s.n||s.h)}” to me`,modes:AI_TOPIC,ctx:()=>topicText(c,meta,FX,i)})})}
 function mcq(id,c,FX){
@@ -539,8 +775,8 @@ function mcq(id,c,FX){
  $('#mrs').onclick=()=>{for(const k in st)delete st[k];page=0;draw();scOk()};scOk()}
 
 /* routing */
-const route=()=>{const h=location.hash.slice(1);const bk=h.match(/^bank-(\d+)$/);if(bk)return bankPage(bk[1]);const m=h.match(/^ch-(\d+)-(\d+)$/),un=h.match(/^unit-(\d+)$/);if(m)chapter(m[1]+'.'+m[2]);else if(un)home(un[1]);else if(h=='progress')progressPage();else if(/^(s\d+|tnpsc|mcq|ms|fbank|fwork|ai)$/.test(h)&&sel.value!='home'){}else home()};
-sel.onchange=()=>{if(sel.value=='bank'){location.hash='bank-'+usel.value;return}location.hash=sel.value=='home'?'home':'ch-'+sel.value.replace('.','-')};
+const route=()=>{const h=location.hash.slice(1);if(h=='tutor')return tutorPage();const bk=h.match(/^bank-(\d+)$/);if(bk)return bankPage(bk[1]);const m=h.match(/^ch-(\d+)-(\d+)$/),un=h.match(/^unit-(\d+)$/);if(m)chapter(m[1]+'.'+m[2]);else if(un)home(un[1]);else if(h=='progress')progressPage();else if(/^(s\d+|tnpsc|mcq|ms|fbank|fwork|ai)$/.test(h)&&sel.value!='home'){}else home()};
+sel.onchange=()=>{if(sel.value=='bank'){location.hash='bank-'+usel.value;return}if(sel.value=='tutor'){TS.u=usel.value;tsave();location.hash='tutor';return}location.hash=sel.value=='home'?'home':'ch-'+sel.value.replace('.','-')};
 const step=d=>{if(sel.value=='bank'){const U=UNITS.find(x=>x.u==usel.value),j=UNITS.indexOf(U);if(d<0)location.hash='ch-'+U.ch[U.ch.length-1][0].replace('.','-');else if(UNITS[j+1])location.hash='ch-'+UNITS[j+1].ch[0][0].replace('.','-');return}const i=CHS.findIndex(c=>c[0]==sel.value);const n=CHS[i+d];if(n)location.hash='ch-'+n[0].replace('.','-');else if(i+d<0)location.hash='home'};
 $('#sub').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
